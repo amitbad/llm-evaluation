@@ -4,13 +4,13 @@
 
 ## Freeze the candidate and stage the package
 
-The verified serving snapshot is commit `a260e3a76af9e14033013187a6c402857be16d18`. Its public files are identical to the earlier tested `3cd4ddb` snapshot. This is an identified candidate awaiting human approval. The final acceptance commit adds reports and a test. If it is the deployment target, pin its full SHA and confirm public-file parity before sign-off.
+The owner identified `c95f660396f7ece0091bed1bf5b04ef107dfbe71` as deployed. Final acceptance independently matched all 85 public files with this revision byte for byte. The public file set also matches the earlier tested `3cd4ddb` snapshot. Browser and human sign-off remain pending.
 
 From a clean review checkout of the intended candidate, in Bash:
 
 ```bash
 set -euo pipefail
-tested=a260e3a76af9e14033013187a6c402857be16d18
+tested=c95f660396f7ece0091bed1bf5b04ef107dfbe71
 candidate=$(git rev-parse HEAD)
 reference=$(mktemp -d)
 stage=$(mktemp -d)
@@ -34,7 +34,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$stage"
 
 The canonical source is tracked at `phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx`. With the current NGINX root, the serving copy belongs at the same relative path under `/var/www/llm-evaluation/docs`. The owner restored the existing URL by copying the file there. A fresh HTTPS GET returned 200 and matched the approved bytes. The [workbook issue record](REMAINING_ISSUES.md#rag-workbook-resolution) records the evidence.
 
-After deploying the approved checkout, run the [workbook publish block](../../DEPLOYMENT.md#publish-the-rag-workbook) using the `app` from the deploy commands below. This refreshes the ignored serving copy without requiring a vhost change. The stage used for local acceptance retains the canonical packaging layout.
+The owner reports that the private VPS deploy procedure now refreshes the workbook. Verify the serving copy after each deploy. Use the [workbook publish block](../../DEPLOYMENT.md#publish-the-rag-workbook) for a manual rollback or if the automated copy needs recovery. The local acceptance stage retains the canonical packaging layout.
 
 ## Back up and deploy on the VPS
 
@@ -74,9 +74,10 @@ test -r "$app/$workbook"
 (cd "$app" && python3 docs/generate_master_curriculum.py --check)
 ```
 
-Run the [workbook publish block](../../DEPLOYMENT.md#publish-the-rag-workbook) before the public smoke checks. Verify the origin at the listener address confirmed in the private runbook. This example assumes loopback.
+Verify the serving copy before the public smoke checks. Verify the origin at the listener address confirmed in the private runbook. This example assumes loopback.
 
 ```bash
+cmp "$app/$workbook" "$app/docs/$workbook"
 curl -fsS --resolve llmacademy.testneural.in:443:127.0.0.1 \
   "https://llmacademy.testneural.in/$workbook" | cmp - "$app/$workbook"
 ```

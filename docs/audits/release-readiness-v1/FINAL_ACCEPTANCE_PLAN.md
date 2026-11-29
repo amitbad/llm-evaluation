@@ -1,25 +1,23 @@
 # V1.0 final acceptance plan
 
-**Status · Pending human execution.** Use the [staged candidate and revision pin](RELEASE_EXECUTION_CHECKLIST.md) in a disposable profile. Test macOS Chrome and Safari on desktop, plus Chrome and Safari on supported mobile devices. Check both themes at narrow and wide widths. Use keyboard navigation on desktop.
+**Automated acceptance passed for `main` at `c95f660`.** The owner identified this as the deployed revision and reports the private VPS deployment script has been updated and verified. Certificate-verified public GETs independently confirmed the serving files. V1.0 sign-off awaits browser acceptance, human teaching review and the beginner pilot.
 
-For every row, record `ID | revision | OS / browser / version | viewport | Pass / Fail / Pending | actual result | evidence or issue`. Mark Pass only when the observed result matches the row. Record a failure with reproducible steps and an owner. A missing device, voice, browser or reviewer leaves the applicable check pending. Keep screenshots and test artifacts free of personal data.
+## Automated results
 
-| ID | Action | Expected result and evidence to record |
+| Check | Status | Evidence |
 | --- | --- | --- |
-| NAV-1 | Open Quick Learning paths A–G one by one. Compare topic totals and open an early and final topic in each. | A 44, B 8, C 7, D 5, E 5, F 15 and G 53. The lesson list stays in order and the last lesson has no out-of-path Next. Record each path result separately. |
-| NAV-2 | Search and filter Complete Course, open M18-T01, navigate to a prerequisite, then open M18-T01 in Quick Learning G and reload. | Clear resets filters. The full lesson has four Python blocks. Deep links, progress state and browser Back/Forward preserve the intended topic and mode. Record final URLs. |
-| NAV-3 | Visit About the Course and Resources. Open the preparation packet, concept reference and instructor run sheet. Choose the homepage workbook download. | Navigation reaches useful content. The workbook downloads from the existing route and opens in a spreadsheet reader. Record status and checksum after deployment. |
-| CODE-1 | Copy the M01-T01 Step 1 block and paste it into the Python editor. Run the baseline and the reorder experiment. | Text and indentation match. Both outputs have five lines. The two reordered lines appear in the predicted positions. Record the transcript and Copy Code feedback. |
-| PROG-1 | Complete a lesson in Quick Learning, reload and open Complete Course. Choose Continue Learning. | Completion agrees across modes and reload. Continue Learning targets the first unfinished required topic in the chosen path. Record the original and resumed topic IDs. |
-| PROG-2 | Export progress. In another profile preview and cancel, then import with merge and replace. Try malformed JSON. | Downloaded version-one backup is usable. Cancel and invalid JSON leave progress intact. Merge and replace give the stated outcomes. Record counts and path after each action. |
-| ROAD-1 | Select M17 from roadmap search, try keyboard navigation, and inspect dependencies. Pan, zoom, enter fullscreen, resize, then exit. | Inspector and graph agree on the selection and dependency types. The graph scales while controls stay visible. Windowed position and focus return after Exit or Escape. Record screenshots before and after. |
-| ROAD-2 | Download selected M17 path, full module graph and full topic graph as SVG and PNG. Repeat after zoom, pan and fullscreen. Try Cancel and Escape. | Selected path shows the target and applicable prerequisite closure. Complete files represent all 18 modules or 53 topics. Downloads are legible and viewport-independent. Cancel/Escape create no file and return focus. Record filenames and format checks. |
-| READ-1 | Check voices in fresh Chrome and Safari profiles. Preview and save an available nondefault voice, reload and change lessons. | Only installed approved voices appear, in order. Samantha is preferred when present. Saved voice persists. With no approved voice, the browser-default message appears and speech still works. Record installed voices and result per browser. |
-| READ-2 | Read a long paragraph with a link, emphasis and repeated words. Listen and observe scrolling. Use a voice with unusable boundary events if available. | No repeatable application-induced mid-sentence pause. Usable events track the words across markup. Without usable events the labeled paragraph highlight remains, and narration continues. Record voice, timing observations and fallback coverage. |
-| READ-3 | Pause mid-sentence, Resume, Stop, change voice and navigate during playback. | Pause/Resume continues the same utterance. Stop, completion and lesson changes clear tracking. Applying a new voice restarts only the current paragraph. Record any doubled or stuck playback. |
-| LAYOUT-1 | Try desktop and mobile at representative widths near 375, 768 and 1366 px. Open dialogs, toggle themes and inspect console/network. | No clipped essential controls or page-wide overflow. Focus is visible and restored. Controls remain usable with touch and keyboard. Record first-party console errors, failed assets and screen evidence. |
+| Curriculum and generated content | Pass | `python3 docs/generate_master_curriculum.py --check` passed. Confirmed 18 modules, 53 authored topics and addresses, seven learning paths and zero outline placeholders. |
+| Static resources and links | Pass | `python3 scripts/validate_static_site.py` passed for 85 files, including internal links, assets and lesson references. A temporary staged package matched the checked-in files. Original-experiment coverage validated 15 experiments across 49 lessons with zero unresolved paths. |
+| Quick Learning, Complete Course, progress and browser-free feature logic | Pass | `node --test scripts/test*.cjs` passed 87 tests with no failures or skips. Guided navigation, backup handling, Roadmap export, Copy Code and Read Aloud coverage used deterministic tests and mocks. |
+| Existing Python regressions | Pass | `python3 -B -m unittest discover -s scripts -p 'test*.py' -v` passed 38 tests. This includes 19 M12, 8 Batch 2, 7 Batch 3 and 4 workbook tests. |
+| Public file parity and workbook | Pass | All 85 allowlisted URLs returned HTTPS 200 and matched the staged files byte for byte. M18-T01 has all four Python blocks. The workbook matched approved SHA-256 `24e5b7d4ead7536c7d8cfd79834355b6ddca4af67b17cbd120899372ac4a320c`. |
+| Change hygiene | Pass | `git diff --check` passed. Changes are confined to acceptance records. |
 
-Approved voices in order are Samantha (en-US), Google US English (en-US), Daniel (en-GB), Google UK English Female (en-GB), Google UK English Male (en-GB), Karen (en-AU) and Tessa (en-ZA). Real narration behavior is a manual result. See the [feature acceptance notes](MANUAL_ACCEPTANCE_CHECKLIST.md) for additional scenarios.
+The first public sweep attempt failed on the local Python certificate store before obtaining HTTP responses. The system curl retry passed with certificate verification enabled. No acceptance failure remains from that attempt.
+
+**Not executed.** The earlier 350 lesson invocations and 56-output reproducibility check remain applicable because all 85 public files match the previously validated snapshot at `3cd4ddb`. This pass used the existing regression suites and staging check. Hosted CI, provider-backed examples and private VPS deployment commands were outside this acceptance run. See the [earlier release evidence](RELEASE_READINESS.md#verification-evidence) and the [issue register](REMAINING_ISSUES.md).
+
+**Requires manual verification.** Run the [numbered checklist](MANUAL_ACCEPTANCE_CHECKLIST.md) from A through E. Browser behavior, actual narration, clipboard access, rendering, downloads, storage and learner outcomes remain unobserved in this run.
 
 ## Teaching review script
 
