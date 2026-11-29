@@ -53,6 +53,8 @@ print_folders_struct.py
 /scripts/llm-evaluation.deploy.sh
 /scripts/llmacademy.nginx-bootstrap.conf
 /scripts/llmacademy.nginx-https.conf
+# Generated serving copy. The canonical workbook is tracked outside docs/.
+/docs/phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx
 
 # ── Local-only learning artifacts ────────────────────────────────────
 docs/genai_eval_learning_plan.xlsx

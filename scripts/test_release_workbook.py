@@ -1,6 +1,7 @@
-"""Regression checks for the one workbook exposed outside the Academy web root."""
+"""Regression checks for packaging and publishing the Academy workbook."""
 
 from html.parser import HTMLParser
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -15,7 +16,8 @@ from validate_static_site import ROOT, public_files
 WORKBOOK = Path("phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx")
 ROUTE = "/" + WORKBOOK.as_posix()
 HOST = "https://llmacademy.testneural.in"
-RELEASE = ROOT / "docs/audits/release-readiness-v1/RELEASE_EXECUTION_CHECKLIST.md"
+DEPLOYMENT_GUIDE = ROOT / "docs/DEPLOYMENT.md"
+SERVING_COPY = Path("docs") / WORKBOOK
 
 
 class Downloads(HTMLParser):
@@ -54,14 +56,40 @@ class WorkbookRouteTests(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 self.assertIn("xl/workbook.xml", archive.namelist())
 
-    def test_runbook_maps_only_the_exact_route_to_the_checkout_artifact(self):
-        proposal = RELEASE.read_text(encoding="utf-8").split("`" * 3 + "nginx\n", 1)[1]
-        proposal = proposal.split("`" * 3, 1)[0]
-        lines = [line.strip() for line in proposal.splitlines()]
-        self.assertEqual([line for line in lines if line.startswith("location ")],
-                         [f"location = {ROUTE} {{"])
-        self.assertEqual([line for line in lines if line.startswith("alias ")],
-                         [f"alias /var/www/llm-evaluation{ROUTE};"])
+    def test_publish_step_creates_and_refreshes_the_exact_serving_copy(self):
+        guide = DEPLOYMENT_GUIDE.read_text(encoding="utf-8")
+        section = guide.split("## Publish the RAG workbook\n", 1)[1]
+        commands = section.split("```bash\n", 1)[1].split("```", 1)[0]
+        approved = (ROOT / WORKBOOK).read_bytes()
+        with TemporaryDirectory() as temporary:
+            checkout = Path(temporary)
+            source = checkout / WORKBOOK
+            source.parent.mkdir(parents=True)
+            source.write_bytes(approved)
+            public = checkout / SERVING_COPY
+            for attempt in ("first publish", "refresh"):
+                with self.subTest(attempt=attempt):
+                    run = subprocess.run(
+                        ["bash", "-s"], input=commands,
+                        env={**os.environ, "app": str(checkout)},
+                        capture_output=True, text=True, timeout=30,
+                    )
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual(public.read_bytes(), approved)
+                    self.assertEqual(public.stat().st_mode & 0o777, 0o644)
+                    self.assertEqual(list(public.parent.iterdir()), [public])
+                    if attempt == "first publish":
+                        public.write_bytes(b"stale deployed copy")
+
+    def test_git_ignores_only_the_generated_workbook_location(self):
+        for candidate, expected in ((SERVING_COPY, 0), (WORKBOOK, 1),
+                                    (SERVING_COPY.with_name("another.xlsx"), 1)):
+            with self.subTest(candidate=candidate):
+                run = subprocess.run(
+                    ["git", "check-ignore", "--no-index", "--quiet", "--", str(candidate)],
+                    cwd=ROOT, capture_output=True, text=True, timeout=10,
+                )
+                self.assertEqual(run.returncode, expected, run.stderr)
 
 
 if __name__ == "__main__":

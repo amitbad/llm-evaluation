@@ -1,6 +1,6 @@
 # V1.0 release execution checklist
 
-**Owner-run only. Current status · NO-GO.** Browser acceptance, human teaching review and the beginner pilot are pending. The workbook route still returns 404 and public M18-T01 still shows the outline. This checklist prepares commands for a scheduled release after sign-off.
+**Owner-run only. Current status · NO-GO.** Browser acceptance, human teaching review and the beginner pilot are pending. The workbook and full M18-T01 lesson have been verified publicly. This checklist prepares commands for a scheduled release after sign-off.
 
 ## Freeze the candidate and stage the package
 
@@ -30,23 +30,11 @@ For desktop acceptance, start a loopback preview of the allowlisted stage and ma
 python3 -m http.server 8000 --bind 127.0.0.1 --directory "$stage"
 ```
 
-## Workbook evidence and proposed correction
+## Workbook publication
 
-- **Existing URL:** `/phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx`.
-- **Expected destination:** `/var/www/llm-evaluation/phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx`.
-- The homepage download resolves to that exact URL. Local validation, staging and XLSX integrity all pass. The workbook SHA-256 is `24e5b7d4ead7536c7d8cfd79834355b6ddca4af67b17cbd120899372ac4a320c`. A new public GET during acceptance preparation returned HTTP 404, consistent with the [readiness assessment](DEPLOYMENT_VERIFICATION.md).
-- The workbook is outside the document root, so normal static lookup from `docs/` cannot reach it. The effective production mapping failure is confirmed. Whether the live cause is an absent or wrong mapping, a missing or unreadable VPS file, or a stale response still needs origin inspection. The local site already uses the correct route and artifact. No local URL or static-file relocation is needed.
+The canonical source is tracked at `phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx`. With the current NGINX root, the serving copy belongs at the same relative path under `/var/www/llm-evaluation/docs`. The owner restored the existing URL by copying the file there. A fresh HTTPS GET returned 200 and matched the approved bytes. The [workbook issue record](REMAINING_ISSUES.md#rag-workbook-resolution) records the evidence.
 
-Inspect the Academy HTTPS vhost and file first using the private runbook. If a mapping is absent or wrong, add or correct this exact location inside the existing `llmacademy.testneural.in` HTTPS server block. If a correct location exists, check its destination, worker access and origin response before editing it. Keep the rest of the allowlist and other vhosts intact. [NGINX location and alias directives](https://nginx.org/en/docs/http/ngx_http_core_module.html#alias)
-
-```nginx
-location = /phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx {
-    alias /var/www/llm-evaluation/phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx;
-    types { application/vnd.openxmlformats-officedocument.spreadsheetml.sheet xlsx; }
-}
-```
-
-The checked-in test exercises the homepage URL, the staged XLSX bytes, and this exact proposed route and destination. It cannot verify the private vhost. [Workbook regression tests](../../../scripts/test_release_workbook.py)
+After deploying the approved checkout, run the [workbook publish block](../../DEPLOYMENT.md#publish-the-rag-workbook) using the `app` from the deploy commands below. This refreshes the ignored serving copy without requiring a vhost change. The stage used for local acceptance retains the canonical packaging layout.
 
 ## Back up and deploy on the VPS
 
@@ -86,15 +74,7 @@ test -r "$app/$workbook"
 (cd "$app" && python3 docs/generate_master_curriculum.py --check)
 ```
 
-If the workbook mapping needs the proposed edit, make that isolated edit now. Check configuration and reload only for an approved change.
-
-```bash
-sudoedit "$vhost"
-sudo nginx -t
-sudo systemctl reload nginx
-```
-
-Verify the origin whether or not a configuration edit was needed. Use the origin listener address confirmed in the private runbook if it differs from loopback.
+Run the [workbook publish block](../../DEPLOYMENT.md#publish-the-rag-workbook) before the public smoke checks. Verify the origin at the listener address confirmed in the private runbook. This example assumes loopback.
 
 ```bash
 curl -fsS --resolve llmacademy.testneural.in:443:127.0.0.1 \
@@ -133,7 +113,7 @@ for filename in ("docs/master-curriculum.html", sys.argv[1]):
 PY
 ```
 
-During this assessment, the local curriculum SHA-256 was `49956fcaf9e39bc29f09f7bdb8c78718ef7313443583e28707f72cb767fd0391`. It has four M18-T01 Python blocks and no outline. The public curriculum returned 200 with SHA-256 `9a99e01160d5be438e10f8ef1556a46c87d53ff70743dee23c3621f4a0c4e8e3`. The M18-T01 alias returned 200 and matched the local alias, but the public target has the outline and zero blocks. **F-001 remains open.**
+During the original assessment, the local curriculum SHA-256 was `49956fcaf9e39bc29f09f7bdb8c78718ef7313443583e28707f72cb767fd0391`. It has four M18-T01 Python blocks and no outline. The public curriculum returned 200 with SHA-256 `9a99e01160d5be438e10f8ef1556a46c87d53ff70743dee23c3621f4a0c4e8e3`. The M18-T01 alias returned 200 and matched the local alias, but the public target has the outline and zero blocks. The later public recheck verified the full lesson. Browser navigation sign-off remains pending.
 
 After deployment, compare all allowlisted files, open M18-T01 in Quick Learning and Complete Course, and walk the previous and next lessons. Use the homepage workbook button to download and open the expected file. Record HTTP status, response hashes, revision and browser results. Recheck analytics if the owner includes it in production acceptance. Close F-001 only once public content and navigation pass.
 
@@ -164,13 +144,13 @@ python3 scripts/validate_static_site.py
 git commit -m "Restore prior Academy serving snapshot"
 ```
 
-Verify the rollback against the recorded previous revision, including HTTPS and workbook behavior. Restoring the prior version can reinstate the original blockers. Keep the release announcement paused and record the actual restored revision and any remaining checks.
+After restoring the prior checkout, run the workbook publish block with its tracked source before comparing the public bytes against the rollback revision. Restoring the prior version can reinstate the original blockers. Keep the release announcement paused and record the actual restored revision and any remaining checks.
 
-## Preparation verification
+## Original preparation verification
 
 | Check | Observed result |
 | --- | --- |
-| `python3 scripts/test_release_workbook.py -v` | 3 passed. The homepage link preserves the exact route, the staged XLSX matches byte for byte and opens as a valid archive, and the proposed mapping targets one file. |
+| `python3 scripts/test_release_workbook.py -v` | 3 passed. The homepage link preserves the exact route, the staged XLSX matches byte for byte and opens as a valid archive, and the original proposed mapping targeted one file. The document-root publish step supersedes that proposal. |
 | Generator, static validation and experiment coverage | All passed. The validator checked 85 public files. The pin and stage commands produced byte-identical packages in temporary directories. Experiment coverage found all 15 experiments mapped with zero unresolved paths. |
 | `node --test scripts/test*.cjs` | 87 passed, zero failures and skips. |
 | Existing audit Python suites | 19 M12, 8 Batch 2 and 7 Batch 3 tests passed. |

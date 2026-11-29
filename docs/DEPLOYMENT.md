@@ -20,9 +20,34 @@ python3 scripts/validate_static_site.py --stage /path/to/empty-release-directory
 
 ## Public file boundary
 
-Expose only the pages, assets and exercise workbook accepted by the validator. A web server serving directly from `docs/` needs an explicit URL allowlist and a mapping for the workbook. Keep site configuration, deployment scripts, SSH keys, certificate material, and internal project files private.
+Expose only the pages, assets and exercise workbook accepted by the validator. Keep the existing URL allowlist and keep site configuration, deployment scripts, SSH keys, certificate material, and internal project files private.
 
 Production uses a dedicated NGINX virtual host and Let's Encrypt. Operators keep the VPS runbook and deployment files outside this repository. Validate NGINX before a reload, verify the academy over HTTPS after a release, and record the release revision for rollback.
+
+## Publish the RAG workbook
+
+NGINX serves `/var/www/llm-evaluation/docs`. The validator stages the canonical workbook at its repository-relative path, outside `docs/`. The direct-checkout deploy therefore has a separate publish step. Set `app=/var/www/llm-evaluation` and run this block as the Academy deploy account after deploying the approved checkout and after restoring a prior revision. Add the same block to the private deploy procedure before its public smoke checks.
+
+```bash
+(
+  set -eu
+  umask 022
+  workbook=phase-3-what-you-are-evaluating/rag-evaluation/rag_test_cases.xlsx
+  source="${app:?Set app to the approved Academy checkout}/$workbook"
+  destination="$app/docs/$workbook"
+  test -f "$source"
+  test ! -d "$destination"
+  mkdir -p "${destination%/*}"
+  temporary=$(mktemp "${destination%/*}/.rag-workbook.XXXXXX")
+  trap 'rm -f "$temporary"' EXIT
+  install -m 0644 "$source" "$temporary"
+  cmp "$source" "$temporary"
+  mv -f "$temporary" "$destination"
+  cmp "$source" "$destination"
+)
+```
+
+The destination is the Git-ignored serving copy. Refresh it from the tracked source on each deploy and rollback. This step uses the existing NGINX configuration. Check for HTTPS 200 and compare the downloaded bytes with the same checkout. [Release workbook probe](audits/release-readiness-v1/RELEASE_EXECUTION_CHECKLIST.md#public-probes-and-f-001-closure)
 
 ## Cloudflare Web Analytics
 
