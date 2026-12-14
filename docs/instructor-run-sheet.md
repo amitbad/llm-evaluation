@@ -7,6 +7,15 @@ Use these timed segments within the existing lessons. They cover the runnable co
 - **15–25 min · Diagnose and assess.** A common mistake is treating successful Python execution as valid message ordering. Have each learner mark the request and result in both transcripts and describe one check that should reject the reversed order.
 - **Offline fallback.** Use local Python 3.10+ if the browser editor is unavailable. Without Python, hand out both saved Step 1 transcripts after predictions. Use the same ordering check as the assessment.
 
+### Prompt compression validation · M01-T01 → M03-T01 → M07-T03
+
+- **0–10 min · Measure first.** Open M01-T01, Step 8. Ask learners to predict whether character count, word count and the named tokenizer will agree. Run the standard-library approximation, then explain that `tiktoken` is optional and model-compatible only when its encoding matches the chosen model.
+- **10–25 min · Test the transformation.** Open M03-T01, Step 8. Run the assertions for `Please reply in English`, `Do not share data`, punctuation, whitespace, empty input and unexpected input. Ask learners to explain why the deliberately incorrect deletion of `not` is an expected failing test.
+- **25–45 min · Compare quality.** Open M07-T03, Prompt compression validation lab. Run the compact report, then the full packet from `phase-3-what-you-are-evaluating/prompt-compression-validation/`. Have learners point to C02, C03 and C04 in the lossy candidate before reading the decision.
+- **45–55 min · Defend the decision.** Require three separate statements: all required unit tests pass; the safe candidate has no unacceptable quality regression on the same five cases; and the tokenizer measured 11 fewer tokens in the fixture. The answer must also state that five fictional cases do not prove equivalence and that held-out/repeated live runs remain.
+- **Common errors.** Learners may accept a shorter prompt without checking protected phrases, compare different questions, treat `lossy` as a model result, or call the approximation exact. Ask which evidence supports each claim.
+- **Offline fallback.** Use the checked-in packet and its README answer key without a model or network. If Python is unavailable, distribute the expected report and have learners annotate the three gates and the C03 critical failure.
+
 ### Defensive evaluation · M12-T02 · Retained-history control
 
 - **0–8 min · Set up.** Open [M12-T02](#m12-t02), Guided Engineering Lab, Run a retained-history control. Identify the fictional note, the independent provenance record and the expected authorization result.

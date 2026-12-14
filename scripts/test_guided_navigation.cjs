@@ -679,14 +679,20 @@ test("lesson chapters and outlines render the reading sequence and relevant disc
       assert.match(markup, /href="test13\.html"/);
     } else if (authoredLessons.has(topic.id)) {
       assert.doesNotMatch(markup, /Lesson outline\.|Module objectives/);
-      assert.equal([...markup.matchAll(/<h5>Example \d\./g)].length, 3);
-      assert.equal([...markup.matchAll(/<h5>Practice \d\./g)].length, 4);
-      assert.equal([...markup.matchAll(/<h5>Solution \d<\/h5>/g)].length, 4);
-      assert.deepEqual([...markup.matchAll(/<h5>Step (\d) — /g)].map(match => Number(match[1])),
-        [1, 2, 3, 4, 5, 6, 7]);
       const lessonSource = read("docs/lessons/" + id + ".md");
+      assert.equal([...markup.matchAll(/<h5>Example \d\./g)].length,
+        [...lessonSource.matchAll(/^### Example \d\./gm)].length);
+      assert.equal([...markup.matchAll(/<h5>Practice \d\./g)].length,
+        [...lessonSource.matchAll(/^### Practice \d\./gm)].length);
+      assert.equal([...markup.matchAll(/<h5>Solution \d<\/h5>/g)].length,
+        [...lessonSource.matchAll(/^### Solution \d$/gm)].length);
+      assert.deepEqual([...markup.matchAll(/<h5>Step (\d) — /g)].map(match => Number(match[1])),
+        [...lessonSource.matchAll(/^### Step (\d) — /gm)].map(match => Number(match[1])));
       const labs = [...markup.matchAll(/<h4>Guided Engineering Lab<\/h4>([\s\S]*?)(?=<h4>)/g)];
       assert.equal(labs.length, /^## Guided Engineering Lab$/m.test(lessonSource) ? 1 : 0);
+      const extraCoreBlocks = ["M01-T01", "M03-T01"].includes(topic.id) ? 1 : 0;
+      const expectedPrograms = 7 + extraCoreBlocks;
+      const expectedOutputs = 14 + extraCoreBlocks;
       const expectedCounts = (section, programs, outputs) => {
         assert.equal([...section.matchAll(/<pre><code class="language-python">/g)].length, programs);
         assert.equal([...section.matchAll(/<pre><code class="language-text">/g)].length, outputs);
@@ -697,12 +703,18 @@ test("lesson chapters and outlines render the reading sequence and relevant disc
         if (topic.id === "M12-T02") {
           assert.match(body, /Run a retained-history control[\s\S]*retained-note: DENY[\s\S]*missing-source: REVIEW/);
           expectedCounts(body, 2, 3);
+        } else if (topic.id === "M07-T03") {
+          expectedCounts(body, 2, 3);
         } else {
           expectedCounts(body, 1, 2);
         }
-        expectedCounts(markup.replace(lab, ""), 7, 14);
+        expectedCounts(
+          markup.replace(lab, ""),
+          7,
+          14,
+        );
       } else {
-        expectedCounts(markup, 7, 14);
+        expectedCounts(markup, expectedPrograms, expectedOutputs);
       }
       assert.equal([...markup.matchAll(/<details class="lesson-disclosure lesson-supplement"(?: data-reading-skip)?>/g)].length,
         topic.id === "M01-T01" ? 2 : 3);

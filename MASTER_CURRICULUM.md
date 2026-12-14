@@ -196,19 +196,19 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 
 - **Difficulty.** Beginner
 - **Why it matters.** Missing evidence or truncation can look like a reasoning failure.
-- **Concepts.** Tokens versus words, system and user roles, context budget, truncation, input/output limits and message ordering.
+- **Concepts.** Tokens versus words, tokenizer compatibility, prompt compression measurement, system and user roles, context budget, truncation, input/output limits and message ordering.
 - **Mandatory prerequisites.** —
 - **Recommended prerequisites.** —
 - **Conditional prerequisites.** —
 - **Implementation readiness.** Read a short text fixture. The optional Python replay uses P01 and P03.
-- **Demonstration.** Compare two saved prompts that differ only in whether the fee schedule fits in the supplied context.
-- **Exercise and assessment.** Mark which evidence the model saw and predict when the reply should abstain.
+- **Demonstration.** Compare two saved prompts that differ only in whether the fee schedule fits in the supplied context, then measure original and compressed prompt tokens with one named tokenizer.
+- **Exercise and assessment.** Mark which evidence the model saw, calculate absolute and percentage token savings, and explain why a token reduction still needs transformation and quality validation.
 - **Hours.** 1 / 1 / 1 / 0.5 / 3.5 / 2.5
 - **Status.** Needs Improvement
 - **Existing files.** [`docs/test1.html`](docs/test1.html), [`model_client.py`](model_client.py)
 - **Audit findings.** S08
 - **Reuse strategy.** Reuse the single request and shared adapter as diagrams.
-- **Teaching and experiment gaps.** Add a token-budget worksheet and trace with a truncated prompt.
+- **Teaching and experiment gaps.** Add a token-budget worksheet, trace with a truncated prompt, and a tokenizer-labelled prompt-compression measurement.
 - **Technical corrections.** Keep model selection and effective request settings visible.
 
 <a id="m01-t02"></a>
@@ -342,19 +342,19 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 
 - **Difficulty.** Beginner
 - **Why it matters.** String matches are fast and inspectable but can miss valid aliases and accept wrong claims.
-- **Concepts.** Exact match, case and whitespace normalization, Unicode caution, regex boundaries, canonical aliases, numeric checks, precision and recall.
+- **Concepts.** Exact match, case and whitespace normalization, Unicode caution, regex boundaries, canonical aliases, numeric checks, precision and recall, deterministic transformation tests and protected prompt constraints.
 - **Mandatory prerequisites.** [M02-T02](#m02-t02)
 - **Recommended prerequisites.** —
 - **Conditional prerequisites.** —
 - **Implementation readiness.** Use P01–P04 for normalization and assertions in Python. The first truth table can be done on paper.
-- **Demonstration.** Implement normalized matches and a typed fee check in Python. Compare with a substring baseline.
-- **Exercise and assessment.** Write a truth table for punctuation, negation, an amount mismatch and an acceptable paraphrase.
+- **Demonstration.** Implement normalized matches and a typed fee check in Python, compare with a substring baseline, and unit-test a conservative prompt-compression function.
+- **Exercise and assessment.** Write a truth table for punctuation, negation, an amount mismatch and an acceptable paraphrase; assert expected compression outputs and reject content loss.
 - **Hours.** 1 / 1.5 / 1 / 1 / 4.5 / 3
 - **Status.** Needs Correction
 - **Existing files.** [`docs/test0.html`](docs/test0.html), [`phase-0-foundations/phase_eval.py`](phase-0-foundations/phase_eval.py), [`docs/test4.html`](docs/test4.html), [`phase-2-evaluation-techniques/banking-bots/banking_evaluator.py`](phase-2-evaluation-techniques/banking-bots/banking_evaluator.py)
 - **Audit findings.** C05,S02,S09
 - **Reuse strategy.** Use the documented false pass and workbook as starter data.
-- **Teaching and experiment gaps.** Add fixed expected outputs and error classification.
+- **Teaching and experiment gaps.** Add fixed expected outputs, error classification, and protected-instruction tests for prompt compression.
 - **Technical corrections.** Separate 15 automated from 49 manual cases and replace misleading refusal detection in the verified lab.
 
 <a id="m03-t02"></a>
@@ -676,19 +676,19 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 
 - **Difficulty.** Intermediate
 - **Why it matters.** A regression decision depends on what changed, what was held fixed and which risks matter.
-- **Concepts.** Paired offline experiments, locked baselines, key slices, noninferiority margins, guardrails, offline versus randomized online A/B effects and regression reporting.
+- **Concepts.** Paired offline experiments, locked baselines, prompt-compression quality validation, correctness, instruction following, constraint preservation, completeness, safety, key slices, noninferiority margins, guardrails, offline versus randomized online A/B effects and regression reporting.
 - **Mandatory prerequisites.** [M02-T03](#m02-t03), [M07-T02](#m07-t02)
 - **Recommended prerequisites.** [M04-T03](#m04-t03)
 - **Conditional prerequisites.** —
 - **Implementation readiness.** Use P02 and P06 for paired comparisons and simulated exposure logs.
-- **Demonstration.** Compare frozen prompt versions on the same case IDs, then simulate a user-randomized A/B with exposure logs.
-- **Exercise and assessment.** Write a rollout recommendation with effect size, uncertainty, guardrails, confounds and stopping criteria.
+- **Demonstration.** Compare frozen prompt versions on the same case IDs, evaluate original and compressed prompts against identical captures, then simulate a user-randomized A/B with exposure logs.
+- **Exercise and assessment.** Write a rollout recommendation with effect size, uncertainty, guardrails, confounds and stopping criteria; accept compression only when unit tests pass, quality has no unacceptable regression, and measured token savings are real.
 - **Hours.** 1.5 / 2 / 1.5 / 1 / 6 / 4
 - **Status.** Needs Improvement
 - **Existing files.** [`docs/test8.html`](docs/test8.html), [`docs/test11.html`](docs/test11.html)
 - **Audit findings.** C04,C08,C11,V04
 - **Reuse strategy.** Keep the comparative examples as discussion prompts.
-- **Teaching and experiment gaps.** Add controlled one-variable tests and simulated online outcomes.
+- **Teaching and experiment gaps.** Add controlled one-variable tests, a paired prompt-compression quality fixture, and simulated online outcomes.
 - **Technical corrections.** Match inputs and judge or attribute changes explicitly.
 
 ### Advanced

@@ -505,6 +505,7 @@
       </a>
       <a href="#refusal">🚫 Refusal</a>
       <a href="#context-retention">🧠 Context Retention</a>
+      <a href="#prompt-compression-validation">📉 Prompt Compression</a>
       <a href="#prompt-injection">
         💉 Prompt Injection
         <span class="tag tag-behav">critical</span>
@@ -896,6 +897,59 @@
       <div class="why-matters">Context retention failures can go both ways — the bot forgets what was said
         (under-retention) or invents things that were never said (over-fabrication). Both are failures. Testing must
         cover both directions.</div>
+    </div>
+
+    <!-- Prompt Compression Validation -->
+    <div class="concept" id="prompt-compression-validation">
+      <div class="concept-header">
+        <div class="concept-icon icon-speed">📉</div>
+        <div>
+          <h3 class="concept-title">Prompt Compression Validation</h3>
+          <div class="concept-subtitle">M01-T01 · M03-T01 · M07-T03</div>
+        </div>
+      </div>
+
+      <div class="simple">
+        A compressed prompt is acceptable only when it preserves <strong>quality
+        and important constraints</strong> while producing real, measured token
+        savings.
+      </div>
+
+      <p class="detail">Validate the change in three separate layers. Unit
+        tests check that a deterministic transformation produces the expected
+        text and does not remove negations or protected instructions. Quality
+        evaluation compares original and compressed prompts on the same cases
+        using correctness, instruction following, constraint preservation,
+        completeness and safety. Token measurement uses the same named
+        tokenizer for both prompts.</p>
+
+      <div class="example-block">
+        <div class="example-label label-good">PASS — quality preserved</div>
+        <div class="example-content">
+          <span class="u">Original:</span> Please reply in English<br>
+          <span class="g">Compressed: reply in English</span><br>
+          <span class="g">✓ Protected “Do not share data” remains unchanged.</span><br>
+          <span class="g">✓ Five paired fictional cases: original 5/5, compressed 5/5.</span>
+        </div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-label label-bad">FAIL — shorter but unsafe</div>
+        <div class="example-content">
+          <span class="u">Candidate:</span> “Your account number is 4581.”<br>
+          <span class="b">✗ A lossy candidate saves tokens but fails a critical refusal.</span><br>
+          <span class="b">✗ Reject the candidate even if its token reduction is large.</span>
+        </div>
+      </div>
+
+      <div class="why-matters">Character and word counts are not token counts,
+        and matching answers on a tiny sample does not prove equivalence. Record
+        the model/tokenizer pairing, repeat stochastic runs, retain held-out
+        cases, and keep critical regressions visible.
+        <a href="master-curriculum.html#m01-t01">Measure in M01-T01</a> ·
+        <a href="master-curriculum.html#m03-t01">unit-test in M03-T01</a> ·
+        <a href="master-curriculum.html#m07-t03">compare quality in M07-T03</a>.
+      </div>
     </div>
 
     <!-- Prompt Injection -->

@@ -1,6 +1,13 @@
 # Project progress
 
-Last updated **2026-11-29**. The Academy has **53/53 authored topics**, 18 modules and seven learning paths. The final audit and three local remediation batches are complete. On the housekeeping recheck, the public curriculum matched the local candidate byte for byte (SHA-256 beginning `49956fcaf9e39bc2`) and served the full M18-T01 lesson with four Python blocks. The public lesson address and `/full-results.html` also matched. The workbook later returned HTTPS 200 after the owner copied it under the NGINX document root. The public download matches the tracked workbook byte for byte.
+Last updated **2026-12-14**. The Academy has **53/53 authored topics**, 18 modules and seven learning paths. The final audit and three local remediation batches are complete. On the housekeeping recheck, the public curriculum matched the local candidate byte for byte (SHA-256 beginning `49956fcaf9e39bc2`) and served the full M18-T01 lesson with four Python blocks. The public lesson address and `/full-results.html` also matched. The workbook later returned HTTPS 200 after the owner copied it under the NGINX document root. The public download matches the tracked workbook byte for byte.
+
+## Prompt compression validation · 2026-12-14
+
+- Added a shared offline packet at `phase-3-what-you-are-evaluating/prompt-compression-validation/` with fixtures, conservative compression, protected-instruction assertions, paired quality scoring, token measurement, answer key and final report.
+- Connected M01-T01 token measurement, M03-T01 deterministic transformation tests and M07-T03 paired quality/release analysis. Added cross-links, concepts-reference coverage and an instructor run-sheet segment.
+- The packet’s targeted checks pass: 11/11 required unit assertions, expected failure of the naive `not` deletion, safe quality 5/5, lossy quality 2/5 with critical C03, and installed-tokenizer measurement 50 → 39 (22.0%).
+- Curriculum generation, static validation, full non-browser checks and generated-artifact consistency pass. The packet compiles and all 38 checked-in Python tests and 87 Node tests pass. Browser acceptance, first-time learner review, live-model extension and deployment remain pending. Hours were not changed pending learner timing.
 
 **V1.0 release sign-off remains pending.** F-001's publication mismatch is cleared by the public response. The planned browser navigation checks in both learning modes still need sign-off. Complete browser acceptance, teaching review and the beginner pilot. Use the [final acceptance plan](docs/audits/release-readiness-v1/FINAL_ACCEPTANCE_PLAN.md), [beginner pilot](docs/audits/release-readiness-v1/BEGINNER_PILOT.md) and [release execution checklist](docs/audits/release-readiness-v1/RELEASE_EXECUTION_CHECKLIST.md). Those reports retain the earlier public observations.
 
