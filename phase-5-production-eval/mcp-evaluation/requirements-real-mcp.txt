@@ -1,0 +1,2 @@
+# Optional extension only; not installed or executed in the Academy fixture lab.
+mcp==1.9.4

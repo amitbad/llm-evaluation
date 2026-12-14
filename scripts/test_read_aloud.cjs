@@ -658,7 +658,7 @@ test("reads standalone lesson content between its subtitle and footer", () => {
 test("generator includes the shared reader for the standalone curriculum and all published experiments", () => {
   assert(html.includes(script));
   const count = (pattern) => [...html.matchAll(pattern)].length;
-  assert.equal(count(/<div class="lesson-layout">\s*<aside class="lesson-reader" data-lesson-reader aria-label="Listen" hidden><\/aside>\s*<div class="topic-material lesson-reading"/g), 53);
+  assert.equal(count(/<div class="lesson-layout">\s*<aside class="lesson-reader" data-lesson-reader aria-label="Listen" hidden><\/aside>\s*<div class="topic-material lesson-reading"/g), 54);
   assert.equal(count(/<div class="lesson-layout">\s*<aside class="lesson-reader" data-guided-reader aria-label="Listen" hidden><\/aside>\s*<div id="guided-material"><\/div>/g), 1);
   assert.match(script, /<select data-reading-speed title="Changing speed restarts the current paragraph\.">/);
   assert.equal(count(/data-reading-hint/g), 0);

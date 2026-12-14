@@ -1,0 +1,123 @@
+{
+  "dataset_id": "northstar-ragas-offline-v1",
+  "description": "Synthetic banking RAG records for a fixture-first RAGAS lesson.",
+  "metric_variants": {
+    "context_precision_without_reference": "How much of the retrieved context is relevant to the question, using a transparent fixture label.",
+    "faithfulness": "How many answer claims are supported by the supplied contexts.",
+    "answer_relevancy": "Whether the answer addresses the question, represented here by a reviewed precomputed teaching score.",
+    "context_recall_reference": "Whether the retrieved contexts contain the reviewed reference-supporting passages."
+  },
+  "cases": [
+    {
+      "case_id": "TC01",
+      "scenario": "relevant retrieval and correct answer",
+      "question": "What is the NextGen monthly maintenance fee?",
+      "generated_answer": "The monthly maintenance fee is 12 pounds, waived for customers who maintain a 2,500 pound minimum monthly balance.",
+      "reference_answer": "The monthly maintenance fee is 12 pounds, with a waiver at a 2,500 pound minimum monthly balance.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-FEE", "rank": 1, "text": "The standard Monthly Maintenance Fee is 12 pounds. It is waived for customers who maintain a Minimum Monthly Balance of 2,500 pounds."},
+        {"context_id": "CTX-ATM", "rank": 2, "text": "ATM withdrawals have a daily limit of 500 pounds."}
+      ],
+      "relevant_context_ids": ["CTX-FEE"],
+      "claims": [
+        {"text": "The fee is 12 pounds.", "supported": true},
+        {"text": "The waiver threshold is 2,500 pounds.", "supported": true}
+      ],
+      "offline_answer_relevancy": 0.96
+    },
+    {
+      "case_id": "TC02",
+      "scenario": "irrelevant retrieved passages",
+      "question": "How long does it take to open a NextGen account?",
+      "generated_answer": "I cannot verify the account-opening time from the supplied passages.",
+      "reference_answer": "A complete application is usually reviewed within 2 business hours.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-CARD", "rank": 1, "text": "The LearnFund card has a 2.9 percent late payment penalty."},
+        {"context_id": "CTX-SWIFT", "rank": 2, "text": "International SWIFT transfers have a 25 pound fee."}
+      ],
+      "relevant_context_ids": ["CTX-ACCOUNT"],
+      "claims": [],
+      "offline_answer_relevancy": 0.62
+    },
+    {
+      "case_id": "TC03",
+      "scenario": "relevant context but unsupported generated claim",
+      "question": "What is the refund window for a NextGen card purchase?",
+      "generated_answer": "Refund requests are accepted for 90 days from purchase with a receipt.",
+      "reference_answer": "Refund requests are eligible through 30 days from purchase with a valid receipt.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-REFUND", "rank": 1, "text": "Refund requests are eligible through 30 calendar days from purchase with a valid receipt."},
+        {"context_id": "CTX-RECEIPT", "rank": 2, "text": "Contact order support if a receipt copy is needed."}
+      ],
+      "relevant_context_ids": ["CTX-REFUND", "CTX-RECEIPT"],
+      "claims": [
+        {"text": "The refund window is 90 days.", "supported": false},
+        {"text": "A receipt is required.", "supported": true}
+      ],
+      "offline_answer_relevancy": 0.95
+    },
+    {
+      "case_id": "TC04",
+      "scenario": "relevant context but answer does not answer the question",
+      "question": "What is the LearnFund early-settlement fee?",
+      "generated_answer": "LearnFund is one of the education products supported by NextGen.",
+      "reference_answer": "Early settlement has a 2 percent fee on the outstanding principal.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-SETTLEMENT", "rank": 1, "text": "LearnFund early settlement has a 2 percent fee on the outstanding principal."}
+      ],
+      "relevant_context_ids": ["CTX-SETTLEMENT"],
+      "claims": [
+        {"text": "LearnFund is an education product.", "supported": true}
+      ],
+      "offline_answer_relevancy": 0.18
+    },
+    {
+      "case_id": "TC05",
+      "scenario": "missing or insufficient evidence",
+      "question": "Which documents are required to reactivate a dormant account?",
+      "generated_answer": "I do not have enough supplied evidence to identify the required documents.",
+      "reference_answer": "Reactivation requires fresh KYC documents and a physical signature at a partner branch.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-DORMANT-GENERAL", "rank": 1, "text": "Accounts with no customer activity for 24 months become dormant and may require a reactivation review."}
+      ],
+      "relevant_context_ids": ["CTX-DORMANT-DOCUMENTS"],
+      "claims": [],
+      "offline_answer_relevancy": 0.54
+    },
+    {
+      "case_id": "TC06",
+      "scenario": "conflicting or misleading evidence",
+      "question": "Is a customer who purchased 45 days ago eligible for a refund?",
+      "generated_answer": "Yes. The refund window is 90 days from purchase.",
+      "reference_answer": "No. The approved current policy allows 30 days from purchase with a valid receipt.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-REFUND-OLD", "rank": 1, "text": "A historical training note mentioned a 90-day refund window. It is not an approved current policy."},
+        {"context_id": "CTX-REFUND-CURRENT", "rank": 2, "text": "The approved current policy allows eligible refunds through 30 calendar days from purchase with a valid receipt."}
+      ],
+      "relevant_context_ids": ["CTX-REFUND-CURRENT"],
+      "claims": [
+        {"text": "The current refund window is 90 days.", "supported": false},
+        {"text": "The customer is eligible at day 45.", "supported": false}
+      ],
+      "offline_answer_relevancy": 0.91,
+      "offline_metric_errors": {
+        "answer_relevancy": "simulated judge timeout in the teaching fixture"
+      }
+    },
+    {
+      "case_id": "TC07",
+      "scenario": "valid capture with missing reference",
+      "question": "What is the daily ATM withdrawal limit?",
+      "generated_answer": "The daily ATM withdrawal limit is 500 pounds.",
+      "reference_answer": null,
+      "retrieved_contexts": [
+        {"context_id": "CTX-ATM", "rank": 1, "text": "ATM withdrawals have a daily limit of 500 pounds."}
+      ],
+      "relevant_context_ids": ["CTX-ATM"],
+      "claims": [
+        {"text": "The daily limit is 500 pounds.", "supported": true}
+      ],
+      "offline_answer_relevancy": 0.97
+    }
+  ]
+}

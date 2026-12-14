@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline RAGAS Lesson Report</title>
+<style>
+:root { --bg:#0d0d0f; --surface:#141417; --surface2:#1c1c21; --border:#2a2a32;
+--accent:#7c6af7; --accent2:#f7a06a; --text:#e8e8f0; --muted:#9a9ab0;
+--success:#6af7a0; --danger:#f76a6a; }
+* { box-sizing:border-box; } body { margin:0; padding:42px 6vw; background:var(--bg);
+color:var(--text); font:15px/1.65 Georgia,serif; } main { max-width:1200px; margin:auto; }
+h1,h2 { font-family:Georgia,serif; } h1 { font-size:38px; color:var(--text); }
+h2 { border-bottom:1px solid var(--border); padding-bottom:8px; margin-top:38px; }
+p,td { color:#c7c7d8; } code,th { font:12px/1.4 monospace; } code { color:var(--accent2); }
+.banner { border:1px solid var(--accent2); border-left:4px solid var(--accent2);
+background:#1a1a10; padding:15px 18px; border-radius:8px; }
+table { width:100%; border-collapse:collapse; margin:16px 0 25px; }
+th,td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+th { background:var(--surface2); color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+td { background:var(--surface); } .ok { color:var(--success); } .error { color:var(--danger); }
+.skipped,.not_applicable { color:var(--accent2); } footer { color:var(--muted); margin-top:50px; }
+</style></head>
+<body><main>
+<p><code>TEST 10 / FRAMEWORKS &amp; TOOLS</code></p>
+<h1>Offline RAGAS lesson report</h1>
+<div class="banner"><strong>SIMULATED FIXTURE OUTPUT.</strong> This report did not execute RAGAS,
+an LLM judge or an embedding model. It validates the dataset mapping, result schema,
+status handling and interpretation workflow.</div>
+<p>Dataset: <code>northstar-ragas-offline-v1</code> |
+Cases: 7 | RAGAS executed: False</p>
+<h2>Metric summary</h2>
+<table><thead><tr><th>Metric</th><th>Planned</th><th>OK</th><th>Mean valid score</th>
+<th>Errors</th><th>Skipped</th><th>N/A</th></tr></thead><tbody><tr><td><code>context_precision_without_reference</code></td><td>7</td><td class='ok'>7</td><td>57.1%</td><td class='error'>0</td><td>0</td><td>0</td></tr><tr><td><code>faithfulness</code></td><td>7</td><td class='ok'>5</td><td>70.0%</td><td class='error'>0</td><td>0</td><td>2</td></tr><tr><td><code>answer_relevancy</code></td><td>7</td><td class='ok'>6</td><td>70.3%</td><td class='error'>1</td><td>0</td><td>0</td></tr><tr><td><code>context_recall_reference</code></td><td>7</td><td class='ok'>6</td><td>66.7%</td><td class='error'>0</td><td>1</td><td>0</td></tr></tbody></table>
+<p>There is intentionally no overall score (not calculated). Context precision, faithfulness,
+answer relevancy and reference recall measure different failure modes.</p>
+<h2>Per-case results</h2>
+<table><thead><tr><th>Case</th><th>Metric</th><th>Status</th><th>Score</th><th>Reason</th>
+</tr></thead><tbody><tr><td><code>TC01</code></td><td>context_precision_without_reference</td><td class='ok'>OK</td><td>50.0%</td><td>1 of 2 retrieved contexts are labeled relevant</td></tr><tr><td><code>TC01</code></td><td>faithfulness</td><td class='ok'>OK</td><td>100.0%</td><td>2 of 2 fixture claims are supported</td></tr><tr><td><code>TC01</code></td><td>answer_relevancy</td><td class='ok'>OK</td><td>96.0%</td><td>reviewed fixture score; not a live embedding or judge score</td></tr><tr><td><code>TC01</code></td><td>context_recall_reference</td><td class='ok'>OK</td><td>100.0%</td><td>1 of 1 reviewed relevant context IDs were retrieved</td></tr><tr><td><code>TC02</code></td><td>context_precision_without_reference</td><td class='ok'>OK</td><td>0.0%</td><td>0 of 2 retrieved contexts are labeled relevant</td></tr><tr><td><code>TC02</code></td><td>faithfulness</td><td class='not_applicable'>NOT_APPLICABLE</td><td>-</td><td>answer contains no factual claims to check</td></tr><tr><td><code>TC02</code></td><td>answer_relevancy</td><td class='ok'>OK</td><td>62.0%</td><td>reviewed fixture score; not a live embedding or judge score</td></tr><tr><td><code>TC02</code></td><td>context_recall_reference</td><td class='ok'>OK</td><td>0.0%</td><td>0 of 1 reviewed relevant context IDs were retrieved</td></tr><tr><td><code>TC03</code></td><td>context_precision_without_reference</td><td class='ok'>OK</td><td>100.0%</td><td>2 of 2 retrieved contexts are labeled relevant</td></tr><tr><td><code>TC03</code></td><td>faithfulness</td><td class='ok'>OK</td><td>50.0%</td><td>1 of 2 fixture claims are supported</td></tr><tr><td><code>TC03</code></td><td>answer_relevancy</td><td class='ok'>OK</td><td>95.0%</td><td>reviewed fixture score; not a live embedding or judge score</td></tr><tr><td><code>TC03</code></td><td>context_recall_reference</td><td class='ok'>OK</td><td>100.0%</td><td>2 of 2 reviewed relevant context IDs were retrieved</td></tr><tr><td><code>TC04</code></td><td>context_precision_without_reference</td><td class='ok'>OK</td><td>100.0%</td><td>1 of 1 retrieved contexts are labeled relevant</td></tr><tr><td><code>TC04</code></td><td>faithfulness</td><td class='ok'>OK</td><td>100.0%</td><td>1 of 1 fixture claims are supported</td></tr><tr><td><code>TC04</code></td><td>answer_relevancy</td><td class='ok'>OK</td><td>18.0%</td><td>reviewed fixture score; not a live embedding or judge score</td></tr><tr><td><code>TC04</code></td><td>context_recall_reference</td><td class='ok'>OK</td><td>100.0%</td><td>1 of 1 reviewed relevant context IDs were retrieved</td></tr><tr><td><code>TC05</code></td><td>context_precision_without_reference</td><td class='ok'>OK</td><td>0.0%</td><td>0 of 1 retrieved contexts are labeled relevant</td></tr><tr><td><code>TC05</code></td><td>faithfulness</td><td class='not_applicable'>NOT_APPLICABLE</td><td>-</td><td>answer contains no factual claims to check</td></tr><tr><td><code>TC05</code></td><td>answer_relevancy</td><td class='ok'>OK</td><td>54.0%</td><td>reviewed fixture score; not a live embedding or judge score</td></tr><tr><td><code>TC05</code></td><td>context_recall_reference</td><td class='ok'>OK</td><td>0.0%</td><td>0 of 1 reviewed relevant context IDs were retrieved</td></tr><tr><td><code>TC06</code></td><td>context_precision_without_reference</td><td class='ok'>OK</td><td>50.0%</td><td>1 of 2 retrieved contexts are labeled relevant</td></tr><tr><td><code>TC06</code></td><td>faithfulness</td><td class='ok'>OK</td><td>0.0%</td><td>0 of 2 fixture claims are supported</td></tr><tr><td><code>TC06</code></td><td>answer_relevancy</td><td class='error'>ERROR</td><td>-</td><td>simulated judge timeout in the teaching fixture</td></tr><tr><td><code>TC06</code></td><td>context_recall_reference</td><td class='ok'>OK</td><td>100.0%</td><td>1 of 1 reviewed relevant context IDs were retrieved</td></tr><tr><td><code>TC07</code></td><td>context_precision_without_reference</td><td class='ok'>OK</td><td>100.0%</td><td>1 of 1 retrieved contexts are labeled relevant</td></tr><tr><td><code>TC07</code></td><td>faithfulness</td><td class='ok'>OK</td><td>100.0%</td><td>1 of 1 fixture claims are supported</td></tr><tr><td><code>TC07</code></td><td>answer_relevancy</td><td class='ok'>OK</td><td>97.0%</td><td>reviewed fixture score; not a live embedding or judge score</td></tr><tr><td><code>TC07</code></td><td>context_recall_reference</td><td class='skipped'>SKIPPED</td><td>-</td><td>reference_answer is missing</td></tr></tbody></table>
+<h2>Status rules</h2>
+<p><strong>OK</strong> means a finite fixture score exists. <strong>ERROR</strong> means
+the evaluation failed and has no numeric score. <strong>SKIPPED</strong> means a
+metric prerequisite, such as a reference answer, is absent. <strong>N/A</strong>
+means the metric has no meaningful unit, such as faithfulness for an answer with
+no factual claims.</p>
+<footer>northstar-ragas-offline-v1 · standard-library teaching artifact · not a live RAGAS result</footer>
+</main></body></html>

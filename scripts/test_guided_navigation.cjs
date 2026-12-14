@@ -466,9 +466,9 @@ test("final authored topic preserves the learning path boundary and shared progr
 
 test("lesson chapters and outlines render the reading sequence and relevant disclosures", () => {
   const sources = [...html.matchAll(/<div class="topic-material lesson-reading" id="material-([^"]+)">([\s\S]*?)\n<\/div>\n    <\/div>\n  <\/div>\n<\/details>/g)];
-  assert.equal(sources.length, 53);
-  assert.equal(new Set(sources.map(([, id]) => id)).size, 53);
-  assert.equal(authoredLessons.size, 53);
+  assert.equal(sources.length, 54);
+  assert.equal(new Set(sources.map(([, id]) => id)).size, 54);
+  assert.equal(authoredLessons.size, 54);
   assert.ok(sources.every(([, , markup]) => !markup.includes("Lesson outline.")));
   assert.equal([...html.matchAll(/id="module-objectives-m\d+"/g)].length, 18);
   for (const [, id, markup] of sources) {
@@ -690,7 +690,8 @@ test("lesson chapters and outlines render the reading sequence and relevant disc
         [...lessonSource.matchAll(/^### Step (\d) — /gm)].map(match => Number(match[1])));
       const labs = [...markup.matchAll(/<h4>Guided Engineering Lab<\/h4>([\s\S]*?)(?=<h4>)/g)];
       assert.equal(labs.length, /^## Guided Engineering Lab$/m.test(lessonSource) ? 1 : 0);
-      const extraCoreBlocks = ["M01-T01", "M03-T01"].includes(topic.id) ? 1 : 0;
+      const extraCoreBlocks = topic.id === "M01-T01" ? 2 :
+        (topic.id === "M03-T01" ? 1 : 0);
       const expectedPrograms = 7 + extraCoreBlocks;
       const expectedOutputs = 14 + extraCoreBlocks;
       const expectedCounts = (section, programs, outputs) => {
@@ -700,7 +701,11 @@ test("lesson chapters and outlines render the reading sequence and relevant disc
       };
       if (labs.length) {
         const [lab, body] = labs[0];
-        if (topic.id === "M12-T02") {
+        if (topic.id === "M10-T04") {
+          // MCP-T04 delegates the runnable lab to one reusable packet rather than
+          // duplicating seven inline programs and fourteen transcripts.
+          expectedCounts(body, 0, 1);
+        } else if (topic.id === "M12-T02") {
           assert.match(body, /Run a retained-history control[\s\S]*retained-note: DENY[\s\S]*missing-source: REVIEW/);
           expectedCounts(body, 2, 3);
         } else if (topic.id === "M07-T03") {
@@ -710,15 +715,16 @@ test("lesson chapters and outlines render the reading sequence and relevant disc
         }
         expectedCounts(
           markup.replace(lab, ""),
-          7,
-          14,
+          topic.id === "M10-T04" ? 0 : 7,
+          topic.id === "M10-T04" ? 0 : 14,
         );
       } else {
         expectedCounts(markup, expectedPrograms, expectedOutputs);
       }
       assert.equal([...markup.matchAll(/<details class="lesson-disclosure lesson-supplement"(?: data-reading-skip)?>/g)].length,
         topic.id === "M01-T01" ? 2 : 3);
-      assert.equal([...markup.matchAll(/class="lesson-evidence"/g)].length, topic.id === "M02-T02" ? 12 : 15);
+      assert.equal([...markup.matchAll(/class="lesson-evidence"/g)].length,
+        topic.id === "M10-T04" ? 0 : (topic.id === "M02-T02" ? 12 : 15));
       if (topic.id === "M01-T01") {
         assert.match(markup, /<h5>Run your first example<\/h5>[\s\S]*?<a href="https:\/\/www\.online-python\.com\/" target="_blank" rel="noopener noreferrer">Open Python Editor<\/a>/);
         assert.doesNotMatch(markup, /language-bash|m01_t01_step\.py|PowerShell/);

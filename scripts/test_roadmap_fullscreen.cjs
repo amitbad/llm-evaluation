@@ -353,7 +353,7 @@ function panelButtons(markup) {
 
 test("module graph projects all authoritative topic edges without dropping direct links", () => {
   const expected = [...new Set(curriculumEdges("modules").map(edgeId))].sort();
-  assert.equal(expected.length, 110);
+  assert.equal(expected.length, 113);
   const overview = graph.graph(curriculum, {mode: "module", optional: true});
   assert.deepEqual(plottedEdges(overview.svg).map(edgeId).sort(), expected);
   for (const id of Object.keys(curriculum.modules)) {
@@ -395,19 +395,19 @@ test("M10 panel separates full module topics, topic prerequisites, and saved pro
   ui.click(ui.viewport, {node: "M10"});
   const details = ui.road("details");
   const panel = details.markup;
-  assert.match(ui.road("estimate").textContent, /Advanced · 3 topics · 18h learner time · 1\/3 completed/);
+  assert.match(ui.road("estimate").textContent, /Advanced · 4 topics · 24h learner time · 1\/4 completed/);
   const upstream = panel.split("Required before starting this module")[1].split("Topics in this module")[0];
   assert.deepEqual(panelButtons(upstream), ["M03-T02", "M02-T01"]);
   assert.match(panel, /What this module prepares you for[\s\S]*?data-select="M17"/);
   assert.match(panel, /Optional preparation[\s\S]*?Required only for this exercise\/path/);
   const [topics, rest] = panel.split('<details class="road-route" data-disclosure="route">');
   const syllabus = topics.split("Topics in this module")[1].split("Optional preparation")[0];
-  assert.deepEqual(panelButtons(syllabus), ["M10-T01", "M10-T02", "M10-T03"]);
+  assert.deepEqual(panelButtons(syllabus), ["M10-T01", "M10-T02", "M10-T03", "M10-T04"]);
   assert.match(syllabus, /Completed · Required for this topic: M03-T02/);
   assert.match(syllabus, /Not completed · Required for this topic: M10-T02/);
   const [route, progress] = rest.split('<details class="road-route" data-disclosure="progress">');
-  assert.match(route, /^<summary>Suggested study order — step by step · 5 topics/);
-  assert.deepEqual(panelButtons(route), ["M02-T01", "M03-T02", "M10-T01", "M10-T02", "M10-T03"]);
+  assert.match(route, /^<summary>Suggested study order — step by step · 6 topics/);
+  assert.deepEqual(panelButtons(route), ["M02-T01", "M03-T02", "M10-T01", "M10-T02", "M10-T03", "M10-T04"]);
   assert.equal((route.match(/Required preparation from another module/g) || []).length, 2);
   assert.match(progress, /Available next based on your progress[\s\S]*saved topic completions/);
   const [available, preview] = progress.split("<h5>New if you complete this selection</h5>");
@@ -456,7 +456,7 @@ test("module focus can be disabled without hiding nodes, and Clear restores the 
   const optional = ui.road("optional");
   optional.checked = true;
   ui.event(optional, "change");
-  assert.equal(plottedEdges(ui.viewport.markup).length, 110);
+  assert.equal(plottedEdges(ui.viewport.markup).length, 113);
   optional.checked = false;
   ui.event(optional, "change");
   ui.click(ui.road("details"), {select: "M02", moduleReference: ""});
@@ -504,7 +504,7 @@ test("fullscreen module geometry uses spare space and keeps cards and connectors
       assert.ok(x + w < model.width && y + h < model.height);
     }
     const links = plottedEdges(model.svg);
-    assert.equal(links.length, 110);
+    assert.equal(links.length, 113);
     for (const {from, to, attrs} of links) {
       const xy = / d="([^"]+)"/.exec(attrs)[1].split(" ").map(Number).filter(Number.isFinite);
       const [ax, ay, aw, ah] = nodes[from], [bx, by, bw, bh] = nodes[to];
@@ -642,8 +642,8 @@ function curriculumEdges(scope = "topics") {
 }
 
 test("complete image choices contain every authoritative node and dependency type", () => {
-  assert.equal(curriculumEdges().length, 183);
-  for (const [scope, count] of [["modules", 18], ["topics", 53]]) {
+  assert.equal(curriculumEdges().length, 188);
+  for (const [scope, count] of [["modules", 18], ["topics", 54]]) {
     const model = graph.imageExport(curriculum, scope, "M17");
     const moduleLevel = scope === "modules";
     const expectedIds = Object.keys(moduleLevel ? curriculum.modules : curriculum.topics);
@@ -657,7 +657,7 @@ test("complete image choices contain every authoritative node and dependency typ
     assert.match(model.svg, /TestNeural LLM Academy[\s\S]*LLM Evaluation Engineering/);
     assert.match(model.svg, /Mandatory[\s\S]*Recommended[\s\S]*Conditional extension/);
     for (const stage of curriculum.stages) assert.ok(model.svg.includes(stage));
-    if (moduleLevel) assert.doesNotMatch(model.svg, /\b53 topics\b/);
+    if (moduleLevel) assert.doesNotMatch(model.svg, /\b54 topics\b/);
     else assert.match(model.svg, /M13-T03 → M18-T02 · required for the live rollout governance extension/);
   }
 });

@@ -527,7 +527,7 @@
       "configuration": "The script specifies gpt-4o-mini via OpenAI for judging and text-embedding-3-small for embeddings.",
       "results": null,
       "findings": "The implementation defines context precision, faithfulness, and answer relevancy, and prints a comparison with the Test 9 baseline when run.",
-      "limitations": "No completed Test 10 report or saved scores were found. Test 9 comparison constants in the script are not Test 10 results.",
+      "limitations": "The historical provider-backed script has no completed live score in this checkout. The new standalone lesson has verified offline simulated outputs; those are not RAGAS scores. Test 9 comparison constants in the historical script are not Test 10 results.",
       "artifacts": [
         {
           "path": "phase-4-frameworks-and-tools/ragas-evaluation/ragas_test_cases.xlsx",

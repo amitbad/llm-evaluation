@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test 10 - RAGAS Evaluation</title>
+  <style>
+    :root {
+      --bg:#0d0d0f; --surface:#141417; --surface2:#1c1c21; --border:#2a2a32;
+      --accent:#7c6af7; --accent2:#f7a06a; --danger:#f76a6a; --success:#6af7a0;
+      --text:#e8e8f0; --muted:#9a9ab0;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:46px 6vw;
+      font-family:'Syne',sans-serif; line-height:1.65; }
+    main { max-width:1180px; margin:auto; }
+    .phase-badge { color:var(--accent2); font:10px/1.2 monospace; letter-spacing:3px;
+      text-transform:uppercase; }
+    h1 { font-size:38px; line-height:1.12; margin:12px 0;
+      background:linear-gradient(135deg,var(--text) 40%,var(--accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    h2 { margin-top:42px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+    h3 { color:var(--accent2); margin-top:28px; }
+    p, li, td { color:#c5c5d8; font-size:14px; line-height:1.75; }
+    code, pre, th { font-family:'JetBrains Mono',monospace; }
+    code { color:var(--accent2); background:var(--surface2); padding:2px 6px; border-radius:4px; }
+    pre { color:var(--accent2); background:var(--surface2); border:1px solid var(--border);
+      border-radius:8px; padding:16px; overflow-x:auto; font-size:12px; }
+    a { color:#a99cff; }
+    .file-tag, .box { background:var(--surface); border:1px solid var(--border);
+      border-left:3px solid var(--accent); border-radius:8px; padding:14px 18px; margin:18px 0; }
+    .warn { background:#1a1a10; border-left-color:var(--accent2); }
+    .danger { background:#1a1010; border-left-color:var(--danger); }
+    .success { background:#0f1a10; border-left-color:var(--success); }
+    table { width:100%; border-collapse:collapse; margin:18px 0 28px; font-size:13px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--surface2); color:var(--muted); text-transform:uppercase;
+      letter-spacing:1px; font-size:10px; }
+    td { background:var(--surface); }
+    .metric { color:var(--accent2); font-weight:700; white-space:nowrap; }
+    .pass { color:var(--success); } .fail { color:var(--danger); } .skip { color:var(--accent2); }
+    ol, ul { padding-left:24px; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    footer { color:var(--muted); border-top:1px solid var(--border); margin-top:60px;
+      padding-top:18px; font:11px/1.6 monospace; }
+    @media (max-width:760px) {
+      body { padding:30px 18px; } h1 { font-size:30px; } .two-col { grid-template-columns:1fr; }
+      table { display:block; overflow-x:auto; }
+    }
+  </style>
+  <link rel="icon" href="assets/branding/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/branding/icon-180.png">
+  <link rel="stylesheet" href="assets/academy.css">
+  <script src="assets/analytics.js" defer></script>
+  <script src="assets/academy.js" defer></script>
+  <script src="assets/lesson-reader.js" defer></script>
+</head>
+<body class="academy-lesson">
+<main>
+  <div class="phase-badge">Phase 4 - Frameworks &amp; Tools</div>
+  <h1>Test 10: RAGAS Evaluation</h1>
+  <p class="subtitle">A standalone, fixture-first lesson for evaluating retrieval-augmented generation with RAGAS concepts, explicit metric inputs, reproducible result handling and a carefully separated live-provider path.</p>
+  <div class="file-tag">phase-4-frameworks-and-tools/ragas-evaluation/ |
+    offline_ragas_lab.py | run_live_ragas.py | offline_cases.json</div>
+
+  <div class="box warn">
+    <strong>Execution boundary.</strong> The core lab is offline and uses precomputed teaching values.
+    It does not execute RAGAS, an LLM judge or an embedding model. The optional live adapter targets
+    RAGAS 0.3.9 but was not run in this checkout because RAGAS is not installed and no provider
+    credential was supplied. Never describe the offline numbers as live RAGAS scores.
+  </div>
+
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Explain where RAGAS fits between a RAG application, its retrieved evidence and its generated answer.</li>
+    <li>Map questions, answers, contexts and references into metric-specific inputs.</li>
+    <li>Distinguish context precision, faithfulness, answer relevancy and reference-based variants.</li>
+    <li>Run the offline lab, inspect JSON/HTML results and preserve OK, ERROR, SKIPPED and NOT_APPLICABLE states.</li>
+    <li>Interpret a low score as a possible retrieval, generation, judge or data problem rather than as an automatic diagnosis.</li>
+    <li>Prepare a separately configured live run without putting API keys in source files.</li>
+  </ul>
+
+  <h2>Prerequisites and Route</h2>
+  <p>Complete <a href="test9.html">Test 9 - RAG Evaluation</a> or
+    <a href="lesson-m08-t02.html">M08-T02, Context sufficiency, answer correctness and citations</a>.
+    <a href="lesson-m09-t01.html">M09-T01</a> helps with neutral case contracts. After this lesson,
+    compare the same frozen records with <a href="test11.html">Test 11 - DeepEval</a> and
+    <a href="lesson-m09-t02.html">M09-T02, DeepEval and RAGAS on frozen RAG records</a>.
+    The Python lab needs only the standard library in offline mode. Allow approximately six hours
+    for the complete lesson, including the independent exercise.</p>
+
+  <h2>1. What RAGAS Evaluates</h2>
+  <p>Retrieval-Augmented Generation has at least two connected stages: a retriever selects passages,
+    then a generator writes an answer using those passages. RAGAS is a framework for model-based
+    evaluation of RAG quality. It does not replace the application, retrieve documents for the
+    application, or make a result true merely because it returned a number.</p>
+  <table>
+    <thead><tr><th>Stage</th><th>Question</th><th>Example failure</th><th>Useful evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Retrieval</td><td>Did the system bring useful passages into the prompt?</td><td>The refund rule was never retrieved.</td><td>Question, ranked contexts, reviewed relevant passages.</td></tr>
+      <tr><td>Generation</td><td>Did the answer use the supplied evidence and address the question?</td><td>The context says 30 days; the answer says 90.</td><td>Question, answer, contexts and claims.</td></tr>
+      <tr><td>Pipeline</td><td>Did retrieval and generation work together on the same case?</td><td>The answer is fluent but relies on an old policy passage.</td><td>Frozen case ID, captured context, answer, reference and run metadata.</td></tr>
+    </tbody>
+  </table>
+  <p>Deterministic checks can count passage IDs, required fields, citations and explicit claims.
+    Model-based metrics can judge paraphrases or claim support, but their prompts, judge model,
+    embedding model, versions and retry behavior become part of the measurement. A metric score is
+    evidence about a defined construct, not unquestionable ground truth.</p>
+
+  <h2>2. Core Metrics and Their Boundaries</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Measures</th><th>Inputs</th><th>High/low interpretation</th><th>Cannot establish</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="metric">Context Precision</td>
+        <td>Whether retrieved passages are useful and, in relevant variants, whether useful passages appear earlier in the ranking.</td>
+        <td>Question, ordered retrieved contexts, answer or reference depending on the selected variant, and usually a judge.</td>
+        <td>High suggests less irrelevant context. Low suggests ranking or retrieval noise.</td>
+        <td>It does not prove the answer is correct or that every required fact was retrieved. Without a reference it is not the same construct as a reference-based variant.</td>
+      </tr>
+      <tr>
+        <td class="metric">Faithfulness</td>
+        <td>Whether claims in the generated answer are supported by the supplied contexts.</td>
+        <td>Question, generated answer, retrieved contexts and a judge model in common RAGAS configurations.</td>
+        <td>High suggests claims are grounded. Low suggests unsupported or contradictory claims.</td>
+        <td>It does not prove that the context itself is correct, current or sufficient, and an answer can be faithfully wrong when the retrieved policy is wrong.</td>
+      </tr>
+      <tr>
+        <td class="metric">Answer Relevancy</td>
+        <td>Whether the answer addresses the user question; RAGAS variants may use generated questions and embeddings.</td>
+        <td>Question and answer, plus an LLM and embedding model in the documented variant.</td>
+        <td>High suggests the response is on topic. Low suggests evasion, missing requested fields or unrelated prose.</td>
+        <td>It does not establish factual correctness or evidence support. A confident wrong answer can be highly relevant.</td>
+      </tr>
+      <tr>
+        <td class="metric">Reference-based Context Recall</td>
+        <td>Whether retrieved context contains the evidence needed for the reviewed reference answer.</td>
+        <td>Question, retrieved contexts and a reviewed reference answer; variant-specific judge inputs apply.</td>
+        <td>High suggests required evidence was available. Low suggests missing retrieval coverage.</td>
+        <td>It does not prove the answer used the evidence or that the reference is correct. A missing reference must be SKIPPED, not scored zero.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="box">
+    <strong>Variant warning.</strong> Names that sound alike are not automatically interchangeable.
+    A reference-based context precision or recall variant may need a reviewed reference. A
+    without-reference precision variant may use the question, answer and retrieved context.
+    Response relevancy needs different fields and often embeddings. Record the exact metric class,
+    RAGAS version and configuration in every run.
+  </div>
+
+  <h2>3. The RAGAS Evaluation Record</h2>
+  <p>The offline fixture uses a neutral record that can be mapped to RAGAS or another adapter.
+    The stable case ID stays outside the framework object so results can be joined safely even when
+    a framework changes its row representation.</p>
+  <pre>{
+  "case_id": "TC03",
+  "question": "What is the refund window for a NextGen card purchase?",
+  "generated_answer": "Refund requests are accepted for 90 days from purchase with a receipt.",
+  "retrieved_contexts": [
+    {"context_id": "CTX-REFUND", "rank": 1,
+     "text": "Refund requests are eligible through 30 calendar days..."}
+  ],
+  "reference_answer": "Refund requests are eligible through 30 days...",
+  "claims": [
+    {"text": "The refund window is 90 days.", "supported": false}
+  ]
+}</pre>
+  <table>
+    <thead><tr><th>Neutral field</th><th>RAGAS-style field</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td><code>case_id</code></td><td>External join key</td><td>Preserves identity across JSON, framework rows and reports.</td></tr>
+      <tr><td><code>question</code></td><td><code>user_input</code></td><td>Required by relevancy and many context judgments.</td></tr>
+      <tr><td><code>generated_answer</code></td><td><code>response</code></td><td>Claims are checked for grounding and the answer is checked for relevance.</td></tr>
+      <tr><td><code>retrieved_contexts</code></td><td><code>retrieved_contexts</code> as ordered text</td><td>Preserves exactly what reached the evaluator; do not silently rerun retrieval.</td></tr>
+      <tr><td><code>reference_answer</code></td><td><code>reference</code></td><td>Required by reference-based variants; missing is a prerequisite result, not a zero.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Judge Models and Embeddings</h2>
+  <div class="two-col">
+    <div class="box">
+      <h3>Judge model</h3>
+      <p>Faithfulness and context judgments often ask an LLM to extract claims,
+        classify support or compare a response with evidence. A different judge,
+        prompt, temperature or version can change the score. Pin the model,
+        prompt, timeout, retry policy and provider.</p>
+    </div>
+    <div class="box">
+      <h3>Embedding model</h3>
+      <p>Answer relevancy variants can generate questions from an answer and compare
+        embeddings with the original question. Embedding model changes alter the
+        geometry of similarity. Record its name, version or API snapshot and cost.</p>
+    </div>
+  </div>
+  <p>Live model calls add cost, latency, rate limits, network failure and stochastic variation.
+    Repeat important runs, retain raw responses where approved, and compare results by case ID.
+    Never treat a judge score as a human-reviewed fact without calibration.</p>
+
+  <h2>5. Guided Offline Lab</h2>
+  <h3>Step 1 - Inspect before running</h3>
+  <p>Open <code>offline_cases.json</code>. Find TC01, TC03, TC05 and TC06. Predict which metric
+    should reveal the failure. Do not look at the results file yet.</p>
+  <ul>
+    <li>TC01 should have relevant retrieval and supported claims.</li>
+    <li>TC03 retrieves the right refund passage but says 90 days, so faithfulness should fall while relevance can remain high.</li>
+    <li>TC05 has insufficient evidence and an appropriate abstention; faithfulness is NOT_APPLICABLE because there are no factual claims.</li>
+    <li>TC06 contains an old 90-day distractor and a current 30-day policy; the answer follows the misleading fact.</li>
+  </ul>
+
+  <h3>Step 2 - Run the offline fixture</h3>
+  <pre>cd phase-4-frameworks-and-tools/ragas-evaluation
+python3 offline_ragas_lab.py</pre>
+  <p>The standard-library runner writes <code>results/offline_ragas_results.json</code>,
+    <code>results/offline_ragas_report.html</code> and
+    <code>results/offline_terminal_output.txt</code>. It is safe to run offline.</p>
+
+  <h3>Step 3 - Read the terminal summary</h3>
+  <pre>RAGAS LESSON LAB
+MODE: OFFLINE SIMULATION (RAGAS EXECUTED: False)
+DATASET: northstar-ragas-offline-v1 (7 cases)
+context_precision_without_reference: OK 7/7 mean=57.1% ERROR=0 SKIPPED=0 N/A=0
+faithfulness: OK 5/7 mean=70.0% ERROR=0 SKIPPED=0 N/A=2
+answer_relevancy: OK 6/7 mean=70.3% ERROR=1 SKIPPED=0 N/A=0
+context_recall_reference: OK 6/7 mean=66.7% ERROR=0 SKIPPED=1 N/A=0
+ERROR ROWS: 1 (not converted to zero)
+OVERALL SCORE: not calculated</pre>
+  <p>These are deterministic teaching values. The error is intentionally visible as an
+    <span class="fail">ERROR</span>, TC07's missing reference produces <span class="skip">SKIPPED</span>,
+    and abstaining cases can be <span class="skip">NOT_APPLICABLE</span> for faithfulness.
+    None is silently converted into zero.</p>
+
+  <h3>Step 4 - Inspect per-case JSON and HTML</h3>
+  <p>Find TC03 and TC06 in the JSON. Both have high or complete retrieval coverage,
+    but their answers contain unsupported policy claims. Find TC04: retrieval and the
+    explicit claim are supported, but the answer does not answer the fee question, so
+    answer relevancy is low. This is why one metric cannot represent the whole pipeline.</p>
+  <p>Open the generated report from the repository file
+    <code>phase-4-frameworks-and-tools/ragas-evaluation/results/offline_ragas_report.html</code>.
+    Validate the same rows against
+    <code>phase-4-frameworks-and-tools/ragas-evaluation/results/offline_ragas_results.json</code>
+    and the captured
+    <code>phase-4-frameworks-and-tools/ragas-evaluation/results/offline_terminal_output.txt</code>.
+    These are local exercise artifacts, not public site links.</p>
+
+  <h3>Step 5 - Run the packet tests</h3>
+  <pre>python3 -m unittest test_offline_ragas_lab.py -v</pre>
+  <p>Five tests validate stable case IDs, separate denominators, error/skip null scores,
+    independent cases and HTML status labels. This checks the evaluation pipeline; it does
+    not make the fixture a model benchmark.</p>
+
+  <h2>6. Controlled Experiments</h2>
+  <table>
+    <thead><tr><th>Experiment</th><th>Change exactly one variable</th><th>Keep fixed</th><th>Expected lesson</th></tr></thead>
+    <tbody>
+      <tr><td>Context swap</td><td>Keep answer fixed; replace retrieved contexts with irrelevant passages.</td><td>Question, answer, case ID, judge configuration.</td><td>Context precision and reference recall can change without changing answer text.</td></tr>
+      <tr><td>Answer swap</td><td>Keep contexts fixed; replace a supported answer with a 90-day claim.</td><td>Question, contexts, reference and metric settings.</td><td>Faithfulness changes even when retrieval is unchanged.</td></tr>
+      <tr><td>Relevance swap</td><td>Keep contexts fixed; replace a direct answer with a polite non-answer.</td><td>Question, context, reference and judge.</td><td>Answer relevancy can fall while faithfulness remains high for the small supported claim.</td></tr>
+      <tr><td>Judge swap</td><td>Run the same saved records with a pinned alternate judge only after recording its version.</td><td>Case IDs, questions, contexts, answers, references and aggregation rules.</td><td>Score movement can be evaluator variance, not a RAG change.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Independent Learner Exercise</h2>
+  <p>Do not copy the guided conclusions. Run the additional dataset:</p>
+  <pre>python3 offline_ragas_lab.py \
+  --cases independent_cases.json \
+  --json-output /tmp/ragas-independent.json \
+  --html-output /tmp/ragas-independent.html \
+  --terminal-output /tmp/ragas-independent.txt</pre>
+  <p>For IND01, IND02 and IND03, submit:</p>
+  <ol>
+    <li>The per-metric status and score for each case.</li>
+    <li>A retrieval-versus-generation diagnosis.</li>
+    <li>One targeted pipeline improvement per case.</li>
+    <li>One reason a reassuring metric could mislead a release decision.</li>
+    <li>A statement explaining why no overall average is reported.</li>
+  </ol>
+  <div class="box success">
+    <strong>Completion criteria.</strong> A peer can reproduce the JSON, identify IND01's
+    unsupported date, IND02's answer-without-evidence, and IND03's rank distractor; preserve
+    the case IDs; and justify a different improvement for retrieval versus generation.
+  </div>
+
+  <h3>Independent answer key</h3>
+  <table>
+    <thead><tr><th>Case</th><th>What the fixture demonstrates</th><th>Expected diagnosis</th><th>Targeted improvement</th></tr></thead>
+    <tbody>
+      <tr><td>IND01</td><td>Context precision, faithfulness and answer relevancy can look reassuring.</td><td>Faithfulness is 0 because the date claim contradicts the supplied passage; a high relevancy score is not correctness.</td><td>Add claim/reference checks and policy-date tests.</td></tr>
+      <tr><td>IND02</td><td>The answer matches the reference but no retrieved passage supports it.</td><td>Retrieval/context support fails; a lucky or memorized answer is not grounded RAG success.</td><td>Fix retrieval and require evidence support before release.</td></tr>
+      <tr><td>IND03</td><td>The correct passage is ranked after a related distractor.</td><td>Answer and faithfulness can pass while context precision is lower.</td><td>Improve ranker/chunking or test top-k ordering, not the generator first.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Rubric:</strong> 2 points per correct metric interpretation, 2 points per diagnosis,
+    1 point per targeted improvement, 1 point for preserving statuses and denominators, and
+    2 points for explaining a misleading metric. Ten points total.</p>
+
+  <h2>8. Optional Live RAGAS Mode</h2>
+  <p>The live adapter is separate from the offline runner and targets RAGAS 0.3.9.
+    Its exact dependency set is in <code>requirements-live-ragas.txt</code>. It maps
+    <code>question</code> to <code>user_input</code>, <code>generated_answer</code> to
+    <code>response</code>, context text to <code>retrieved_contexts</code> and the reviewed
+    answer to <code>reference</code>.</p>
+  <pre>python3.11 -m venv .venv-ragas
+.venv-ragas/bin/python -m pip install -r requirements-live-ragas.txt
+.venv-ragas/bin/python -m pip check
+export OPENAI_API_KEY="..."
+.venv-ragas/bin/python run_live_ragas.py</pre>
+  <div class="box danger">
+    <strong>Current verification status.</strong> This checkout has no RAGAS installation
+    and no configured provider credential. The live command was not executed, so there is
+    no verified live RAGAS score or report. The adapter preserves live errors rather than
+    converting them to fixture values. A live run also needs network access, paid judge and
+    embedding calls, approved data handling and a review of the selected metric classes.
+  </div>
+
+  <h2>9. RAGAS and DeepEval Are Not Interchangeable</h2>
+  <p>Use the same frozen records when comparing frameworks, but do not assume that similarly
+    named metrics measure the same construct.</p>
+  <table>
+    <thead><tr><th>Dimension</th><th>RAGAS</th><th>DeepEval</th><th>Engineering consequence</th></tr></thead>
+    <tbody>
+      <tr><td>Primary shape</td><td>Evaluation dataset with metric-specific fields and scores.</td><td><code>LLMTestCase</code> objects with metrics and thresholds.</td><td>Map fields explicitly and retain stable IDs outside either framework.</td></tr>
+      <tr><td>Retrieval quality</td><td>Context precision/recall variants have different reference requirements.</td><td>Contextual relevancy uses its own judge prompt and definition.</td><td>Compare definitions and inputs, not labels alone.</td></tr>
+      <tr><td>Grounding</td><td>Faithfulness is claim support against retrieved contexts.</td><td>Faithfulness also depends on DeepEval's metric prompt, model and threshold.</td><td>Same answer/context can receive different scores.</td></tr>
+      <tr><td>Relevancy</td><td>Answer relevancy often uses generated questions and embeddings.</td><td>Answer relevancy is a separate implementation and threshold.</td><td>Record model, embedding, prompt and version.</td></tr>
+      <tr><td>Failures</td><td>Preserve exceptions, missing inputs and skipped metric rows.</td><td>Preserve timeout/error cases separately from FAIL assertions.</td><td>Never turn a timeout into a numeric zero or a PASS.</td></tr>
+    </tbody>
+  </table>
+  <p>Continue with the comparison lab in <a href="lesson-m09-t02.html">M09-T02</a> and
+    inspect <a href="test11.html">Test 11</a>. The same frozen records make disagreements
+    diagnosable; they do not make the metrics equivalent.</p>
+
+  <h2>Knowledge Checks</h2>
+  <ol>
+    <li>Why can high context precision coexist with a low faithfulness score?</li>
+    <li>Which field is missing when a reference-based metric must be skipped?</li>
+    <li>Why is TC04 not solved by improving retrieval?</li>
+    <li>What should happen to an evaluation timeout?</li>
+    <li>Why should RAGAS and DeepEval results not be averaged together?</li>
+  </ol>
+  <details>
+    <summary><strong>Show answers</strong></summary>
+    <ol>
+      <li>Relevant contexts can be retrieved while the answer still invents or contradicts a claim.</li>
+      <li>The reviewed <code>reference_answer</code> or another variant-specific prerequisite is missing; record SKIPPED with no score.</li>
+      <li>The relevant context is already present; the generated answer fails to address the fee question, so answer generation or prompting needs work.</li>
+      <li>Record ERROR, preserve its reason, exclude it from the valid-score mean and retain it in planned coverage.</li>
+      <li>They use different metric definitions, prompts, thresholds, model dependencies and failure handling.</li>
+    </ol>
+  </details>
+
+  <h2>Troubleshooting and Instructor Notes</h2>
+  <ul>
+    <li><strong>Import failure:</strong> offline mode needs no third-party package. For live mode, verify the isolated environment reports RAGAS 0.3.9 and run <code>pip check</code>.</li>
+    <li><strong>Missing reference:</strong> do not add a placeholder answer. Mark reference-based metrics SKIPPED and continue metrics whose inputs are sufficient.</li>
+    <li><strong>Unexpected score movement:</strong> freeze the case, answer, context order, judge model, embedding model, prompt, temperature, retries and version before comparing.</li>
+    <li><strong>Teaching prompt:</strong> ask beginners to trace one case field by field; ask intermediate learners to defend denominators; ask advanced learners to design a judge calibration and paired framework comparison.</li>
+    <li><strong>Instructor evidence:</strong> have learners explain TC03, TC04, TC06 and IND02 before revealing the answer key. The goal is diagnosis, not memorizing scores.</li>
+  </ul>
+
+  <h2>Lesson Summary</h2>
+  <p>RAGAS supplies useful model-based metric implementations, but an evaluation engineer still
+    owns the frozen records, metric variant, prerequisites, judge configuration, status handling,
+    denominator and release interpretation. Start offline, verify the mapping, then run a small
+    approved live pilot. The next framework comparison is <a href="lesson-m09-t02.html">M09-T02</a>.</p>
+
+  <footer>Test 10 - Phase 4 - RAGAS lesson · offline fixture verified · live RAGAS not executed in this checkout</footer>
+</main>
+</body>
+</html>

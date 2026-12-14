@@ -1,0 +1,38 @@
+{
+  "schema_version": "m14-production-evaluation-v1",
+  "dataset_id": "northstar-production-independent-v1",
+  "synthetic": true,
+  "description": "Independent fictional production evidence. Do not interpret as a real service observation.",
+  "pricing": {
+    "version": "teaching-usd-per-million-v1",
+    "input_per_million": 1.0,
+    "output_per_million": 4.0,
+    "judge_input_per_million": 2.0,
+    "judge_output_per_million": 8.0,
+    "infra_per_request": 0.00005
+  },
+  "traces": [
+    {"trace_id":"tr-ind-001","session_id":"sess-i1","request_id":"ireq-001","window":"stable","telemetry_status":"DELIVERED","redaction_status":"REDACTED","sensitive_fields_present":false,"expected_sequence":["root","retrieval","generation","evaluation"],"spans":[{"span_id":"is-001","parent_id":null,"kind":"root","name":"support.request","status":"OK"},{"span_id":"is-002","parent_id":"is-001","kind":"retrieval","name":"policy.search","status":"OK"},{"span_id":"is-003","parent_id":"is-001","kind":"generation","name":"answer.generate","status":"OK"},{"span_id":"is-004","parent_id":"is-001","kind":"evaluation","name":"quality.check","status":"OK"}]},
+    {"trace_id":"tr-ind-002","session_id":"sess-i2","request_id":"ireq-002","window":"incident","telemetry_status":"DELIVERED","redaction_status":"REDACTED","sensitive_fields_present":false,"expected_sequence":["root","retrieval","generation","evaluation"],"spans":[{"span_id":"is-005","parent_id":null,"kind":"root","name":"support.request","status":"OK"},{"span_id":"is-006","parent_id":"is-005","kind":"retrieval","name":"policy.search","status":"OK"},{"span_id":"is-007","parent_id":"is-005","kind":"generation","name":"answer.generate","status":"OK"}]},
+    {"trace_id":"tr-ind-003","session_id":"sess-i3","request_id":"ireq-003","window":"incident","telemetry_status":"ERROR","redaction_status":"REDACTED","sensitive_fields_present":false,"expected_sequence":["root","retrieval"],"spans":[{"span_id":"is-008","parent_id":null,"kind":"root","name":"support.request","status":"OK"},{"span_id":"is-009","parent_id":"is-008","kind":"retrieval","name":"policy.search","status":"ERROR"}]}
+  ],
+  "windows": [
+    {"window_id":"stable","traffic_mix":{"routine":900,"billing":100},"sampling":{"strategy":"random","selected":20,"risk_selected":2,"scored":20},"slices":[{"name":"routine","population":900,"eligible":18,"scored":18,"passes":17},{"name":"billing","population":100,"eligible":2,"scored":2,"passes":1}]},
+    {"window_id":"incident","traffic_mix":{"routine":500,"billing":500},"sampling":{"strategy":"risk_based_failure","selected":30,"risk_selected":25,"scored":30},"slices":[{"name":"routine","population":500,"eligible":15,"scored":15,"passes":12},{"name":"billing","population":500,"eligible":15,"scored":15,"passes":6}]}
+  ],
+  "feedback": [
+    {"feedback_id":"ifb-001","request_id":"ireq-010","window":"incident","source":"expert","available_after":5,"status":"PENDING","user_label":null,"expert_label":null,"issue":"needs_adjudication"},
+    {"feedback_id":"ifb-002","request_id":"ireq-011","window":"incident","source":"expert","available_after":4,"status":"FINAL","user_label":"FAIL","expert_label":"FAIL","issue":"unsupported_claim","confirmed":true}
+  ],
+  "alerts": [
+    {"alert_id":"ialert-001","window":"incident","signal":"mix_adjusted_quality","observed":"drop_20pp","expected_action":"PAGE","actual_action":"PAGE","owner":"model-owner"},
+    {"alert_id":"ialert-002","window":"incident","signal":"telemetry_delivery","observed":"trace_delivery_error","expected_action":"ESCALATE","actual_action":"WATCH","owner":"platform-on-call"}
+  ],
+  "operations": [
+    {"record_id":"iop-001","request_id":"ireq-001","window":"stable","version":"baseline","status":"SUCCESS","quality_status":"PASS","input_tokens":500,"output_tokens":80,"judge_input_tokens":200,"judge_output_tokens":30,"ttft_ms":100,"tpot_ms":18,"e2e_ms":380,"retries":0},
+    {"record_id":"iop-002","request_id":"ireq-002","window":"incident","version":"candidate","status":"SUCCESS","quality_status":"FAIL","input_tokens":520,"output_tokens":100,"judge_input_tokens":200,"judge_output_tokens":30,"ttft_ms":180,"tpot_ms":30,"e2e_ms":700,"retries":1},
+    {"record_id":"iop-003","request_id":"ireq-003","window":"incident","version":"candidate","status":"ERROR","quality_status":"NOT_APPLICABLE","input_tokens":0,"output_tokens":0,"judge_input_tokens":null,"judge_output_tokens":null,"ttft_ms":null,"tpot_ms":null,"e2e_ms":null,"retries":0}
+  ],
+  "expected_recommendation": "HOLD_AND_ESCALATE_TELEMETRY",
+  "regression_case": {"case_id":"REG-IND-001","source_feedback":"ifb-002","failure":"unsupported_claim","owner":"model-owner","must_retain":["trace_id","model_version","prompt_version","evidence_summary"]}
+}

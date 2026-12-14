@@ -1,0 +1,9 @@
+RAGAS LESSON LAB
+MODE: OFFLINE SIMULATION (RAGAS EXECUTED: False)
+DATASET: northstar-ragas-offline-v1 (7 cases)
+context_precision_without_reference: OK 7/7 mean=57.1% ERROR=0 SKIPPED=0 N/A=0
+faithfulness: OK 5/7 mean=70.0% ERROR=0 SKIPPED=0 N/A=2
+answer_relevancy: OK 6/7 mean=70.3% ERROR=1 SKIPPED=0 N/A=0
+context_recall_reference: OK 6/7 mean=66.7% ERROR=0 SKIPPED=1 N/A=0
+ERROR ROWS: 1 (not converted to zero)
+OVERALL SCORE: not calculated; metrics answer different questions

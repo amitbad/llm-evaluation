@@ -18,9 +18,9 @@ Estimates assume a learner who can use a terminal and read simple Python, coachi
 
 | Strand | Modules | Topics | Theory | Guided | Experiment | Exercise | Learner total | Instructor-led |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Core | 15 | 44 | 60.5 | 74 | 60 | 43.5 | 238 | 158 |
+| Core | 15 | 45 | 62 | 76 | 63 | 46 | 247 | 165 |
 | Elective | 3 | 9 | 14.5 | 17 | 14 | 9 | 54.5 | 36 |
-| All | 18 | 53 | 75 | 91 | 74 | 52.5 | 292.5 | 194 |
+| All | 18 | 54 | 76.5 | 93 | 77 | 55 | 301.5 | 201 |
 
 ### One evolving application
 
@@ -60,13 +60,13 @@ Allow **7 learner hours** if all six readiness skills are new. Skip any row once
 
 | Path | Name | Targets | Topics | Learner hours |
 |---|---|---|---:|---:|
-| A | Complete Beginner | Core | 44 | 238 |
+| A | Complete Beginner | Core | 45 | 247 |
 | B | LLM Evaluation Fundamentals | [M01-T01](#m01-t01), [M02-T03](#m02-t03), [M03-T01](#m03-t01), [M03-T02](#m03-t02), [M03-T03](#m03-t03), [M05-T01](#m05-t01) | 8 | 34 |
 | C | LLM-as-a-Judge Specialist | [M06](#m06) | 7 | 34.5 |
 | D | RAG Evaluation Specialist | [M08](#m08) | 5 | 28 |
-| E | Agent Evaluation Specialist | [M10](#m10) | 5 | 27 |
-| F | Production Evaluation Engineer | [M13](#m13), [M14](#m14) | 15 | 78 |
-| G | Complete Expert | All | 53 | 292.5 |
+| E | Agent Evaluation Specialist | [M10](#m10) | 6 | 33 |
+| F | Production Evaluation Engineer | [M13](#m13), [M14](#m14) | 15 | 81 |
+| G | Complete Expert | All | 54 | 301.5 |
 
 - **A — Complete Beginner.** Use the preparation checkpoints first, then follow the full core in curriculum order. Start at [M01](#m01). The capstone verifies a reproducible release decision.
 - **B — LLM Evaluation Fundamentals.** Start with the objective and references, then learn deterministic and structured checks, human review and overlap metrics. Exit by scoring a small frozen set and explaining a false pass.
@@ -196,19 +196,19 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 
 - **Difficulty.** Beginner
 - **Why it matters.** Missing evidence or truncation can look like a reasoning failure.
-- **Concepts.** Tokens versus words, tokenizer compatibility, prompt compression measurement, system and user roles, context budget, truncation, input/output limits and message ordering.
+- **Concepts.** Tokens versus words, tokenizer compatibility, tokenization versus model interpretation, BPE and tokenizer-specific boundaries, misspelling robustness, prompt compression measurement, system and user roles, context budget, truncation, input/output limits and message ordering.
 - **Mandatory prerequisites.** —
 - **Recommended prerequisites.** —
 - **Conditional prerequisites.** —
 - **Implementation readiness.** Read a short text fixture. The optional Python replay uses P01 and P03.
-- **Demonstration.** Compare two saved prompts that differ only in whether the fee schedule fits in the supplied context, then measure original and compressed prompt tokens with one named tokenizer.
-- **Exercise and assessment.** Mark which evidence the model saw, calculate absolute and percentage token savings, and explain why a token reduction still needs transformation and quality validation.
+- **Demonstration.** Compare two saved prompts that differ only in whether the fee schedule fits in the supplied context, measure original and compressed prompt tokens with one named tokenizer, and compare clean and misspelled requests with surrounding context.
+- **Exercise and assessment.** Mark which evidence the model saw, calculate absolute and percentage token savings, predict illustrative misspelling behavior without inventing token splits, and design a paired typo-robustness evaluation.
 - **Hours.** 1 / 1 / 1 / 0.5 / 3.5 / 2.5
 - **Status.** Needs Improvement
 - **Existing files.** [`docs/test1.html`](docs/test1.html), [`model_client.py`](model_client.py)
 - **Audit findings.** S08
 - **Reuse strategy.** Reuse the single request and shared adapter as diagrams.
-- **Teaching and experiment gaps.** Add a token-budget worksheet, trace with a truncated prompt, and a tokenizer-labelled prompt-compression measurement.
+- **Teaching and experiment gaps.** Add a token-budget worksheet, trace with a truncated prompt, a tokenizer-labelled prompt-compression measurement, and a verified-versus-illustrative demonstration of misspelled inputs.
 - **Technical corrections.** Keep model selection and effective request settings visible.
 
 <a id="m01-t02"></a>
@@ -809,14 +809,14 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 - **Recommended prerequisites.** [M06-T01](#m06-t01)
 - **Conditional prerequisites.** [M06-T01](#m06-t01) — required when configuring a custom judge rather than reading recorded adapter results
 - **Implementation readiness.** Use P04 for replay. A live run needs the pinned framework, its compatible model or embedding setup, and P05 if hosted.
-- **Demonstration.** Walk one saved record through both adapters and compare which passages, claims and answers drive scores. Verify known zero, N/A and timeout cases.
-- **Exercise and assessment.** Explain one matched-input metric disagreement, required reference, expected runtime and optional hosted cost.
+- **Demonstration.** Walk one saved record through both adapters and compare which passages, claims and answers drive scores. Verify known zero, N/A, SKIPPED and timeout cases, then open the standalone Test 10 lesson and its offline report.
+- **Exercise and assessment.** Run the offline Test 10 lab and independent cases, then explain one matched-input metric disagreement, required reference, expected runtime, optional hosted cost and why no overall cross-framework average is valid.
 - **Hours.** 1.5 / 2 / 1.5 / 1 / 6 / 4
 - **Status.** Needs Correction
-- **Existing files.** [`docs/test11.html`](docs/test11.html), [`phase-4-frameworks-and-tools/deepeval-evaluation/test11_deepeval_evaluator.py`](phase-4-frameworks-and-tools/deepeval-evaluation/test11_deepeval_evaluator.py), [`phase-4-frameworks-and-tools/ragas-evaluation/test10_ragas_evaluator.py`](phase-4-frameworks-and-tools/ragas-evaluation/test10_ragas_evaluator.py), [`phase-4-frameworks-and-tools/ragas-evaluation/ragas_test_cases.xlsx`](phase-4-frameworks-and-tools/ragas-evaluation/ragas_test_cases.xlsx)
+- **Existing files.** [`docs/test10.html`](docs/test10.html), [`docs/test11.html`](docs/test11.html), [`phase-4-frameworks-and-tools/deepeval-evaluation/test11_deepeval_evaluator.py`](phase-4-frameworks-and-tools/deepeval-evaluation/test11_deepeval_evaluator.py), [`phase-4-frameworks-and-tools/ragas-evaluation/test10_ragas_evaluator.py`](phase-4-frameworks-and-tools/ragas-evaluation/test10_ragas_evaluator.py), [`phase-4-frameworks-and-tools/ragas-evaluation/offline_ragas_lab.py`](phase-4-frameworks-and-tools/ragas-evaluation/offline_ragas_lab.py), [`phase-4-frameworks-and-tools/ragas-evaluation/ragas_test_cases.xlsx`](phase-4-frameworks-and-tools/ragas-evaluation/ragas_test_cases.xlsx)
 - **Audit findings.** C03,C04,S03,S08,S15,V01
-- **Reuse strategy.** Retain Test 11 explanations and use Test 10 code as an adapter candidate.
-- **Teaching and experiment gaps.** Add Test 10 teaching notes, tested variant mapping and saved outputs for replay.
+- **Reuse strategy.** Retain Test 11 explanations and the existing Test 9-style Northstar records; use the historical Test 10 script as an optional adapter candidate and the new offline packet as the lesson's reproducible core.
+- **Teaching and experiment gaps.** Add Test 10 teaching notes, tested variant mapping, saved offline outputs, independent cases and explicit live-run blockers for replay.
 - **Technical corrections.** Pin compatible versions, preflight credentials before calls, join by ID and preserve errors and denominators.
 
 <a id="m09-t03"></a>
@@ -845,12 +845,12 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 - **Difficulty.** Advanced
 - **Track.** Core
 - **Subject.** Agents
-- **Description.** Evaluate what a workflow does, what state it leaves behind and how it recovers under controlled failures.
-- **Objectives.** Measure calls, arguments, outputs, observable planning, task completion and recovery within budgets.
-- **Labs.** Replay frozen traces for fictional account and policy tasks against mock tool results and state.
-- **Competencies.** Score alternative valid paths and reject a plausible answer that leaves an incorrect or unauthorized state.
-- **Completion.** Submit a trace replay scorecard covering arguments, tool results, termination and final state. Pass two equivalent valid paths and reject a wrong-state trace with a plausible answer. An exact-path check alone or an unexplained duplicate action fails.
-- **Hours.** 4.5 / 6 / 4.5 / 3 / 18 / 12
+- **Description.** Evaluate what a workflow does, what state it leaves behind, how it recovers under controlled failures and how it crosses a protocol-bound tool boundary.
+- **Objectives.** Measure calls, arguments, outputs, observable planning, task completion, recovery, MCP discovery, schemas, permissions and structured errors within budgets.
+- **Labs.** Replay frozen traces and run an offline MCP client/server for fictional account and policy tasks against mock tool results and state.
+- **Competencies.** Score alternative valid paths, test protocol contracts and reject a plausible answer that leaves an incorrect or unauthorized state.
+- **Completion.** Submit a trace and MCP scorecard covering arguments, discovery, schemas, tool results, permissions, termination and final state. Pass two equivalent valid paths, detect protocol failures and reject a wrong-state trace with a plausible answer. An exact-path check alone or an unexplained duplicate action fails.
+- **Hours.** 6 / 8 / 6 / 4 / 24 / 16
 
 <a id="m10-t01"></a>
 ##### M10-T01 — Execution model, structured calls and tool contracts
@@ -911,6 +911,26 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 - **Reuse strategy.** Reuse the practical timeout discussion with mock faults.
 - **Teaching and experiment gaps.** Add state snapshots, failure injection, latency and token trace fields.
 - **Technical corrections.** Separate infrastructure errors and test idempotency before discussing writes.
+
+<a id="m10-t04"></a>
+##### M10-T04 — MCP evaluation and testing
+
+- **Difficulty.** Advanced
+- **Why it matters.** A protocol-bound tool can be discoverable and well-described while its schema, permission boundary, transport or agent interpretation still fails.
+- **Concepts.** MCP host/client/server, protocol versioning, capability discovery, tools/resources/prompts, input schemas, structured results, session lifecycle, transport errors, permissions, trust boundaries and agent integration.
+- **Mandatory prerequisites.** [M10-T01](#m10-t01)
+- **Recommended prerequisites.** [M10-T02](#m10-t02), [M12-T01](#m12-t01), [M14-T01](#m14-t01)
+- **Conditional prerequisites.** [M11-T03](#m11-t03) — required when extending the lab with held-out safety and injection cases
+- **Implementation readiness.** Use P02, P03 and P04 to inspect the standard-library mock client/server, JSON fixtures and status denominators.
+- **Demonstration.** Discover fictional Northstar tools, reject invalid arguments, inject transport faults, enforce read/write permissions and compare a grounded agent answer with an invented success.
+- **Exercise and assessment.** Run the independent MCP cases, classify protocol/schema/permission/execution/infrastructure/agent findings, recommend owners and defend release-blocking decisions.
+- **Hours.** 1.5 / 2 / 1.5 / 1 / 6 / 4
+- **Status.** New
+- **Existing files.** [`docs/lessons/m10-t04.md`](docs/lessons/m10-t04.md), [`phase-5-production-eval/mcp-evaluation/mcp_lab.py`](phase-5-production-eval/mcp-evaluation/mcp_lab.py), [`phase-5-production-eval/mcp-evaluation/mcp_cases.json`](phase-5-production-eval/mcp-evaluation/mcp_cases.json), [`phase-5-production-eval/mcp-evaluation/independent_cases.json`](phase-5-production-eval/mcp-evaluation/independent_cases.json), [`phase-5-production-eval/mcp-evaluation/results/mcp_evaluation_results.json`](phase-5-production-eval/mcp-evaluation/results/mcp_evaluation_results.json)
+- **Audit findings.** —
+- **Reuse strategy.** Reuse M10-T01's contract discipline, M10-T02's trace/result separation and M14-T01's evidence-retention pattern; keep the MCP mock protocol-specific.
+- **Teaching and experiment gaps.** Add SDK interoperability only as an optional, version-pinned local extension. The core does not claim full MCP conformance.
+- **Technical corrections.** Preserve infrastructure errors separately from quality failures and require explicit confirmation for fictional writes.
 
 <a id="m11"></a>
 #### M11 — Safety and responsible AI evaluation
@@ -1139,31 +1159,31 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 - **Difficulty.** Advanced
 - **Track.** Core
 - **Subject.** Production Engineering
-- **Description.** Follow live-style evidence from a trace into triage, labeling, drift detection and regression checks.
-- **Objectives.** Instrument traces, sample responsibly, define alerts and understand cost, latency and operational reliability.
-- **Labs.** Simulate a bank support incident using synthetic traces, a dashboard export and an offline score pipeline.
-- **Competencies.** Explain which signal moved, identify the cause and turn it into a versioned regression case with a traceable owner.
-- **Completion.** Submit a trace-based incident brief and new regression case. Correlate a synthetic event, justify a sampling or alert decision and recompute a tail latency or cost measure. Confusing telemetry loss with behavior drift or retaining unnecessary payloads fails.
-- **Hours.** 4.5 / 6 / 4 / 3 / 17.5 / 12
+- **Description.** Follow shared evidence from a trace into sampling, human review, drift detection, alert triage, cost, latency and regression decisions.
+- **Objectives.** Instrument and audit traces, sample responsibly, define alerts, distinguish telemetry loss from quality drift and defend operational trade-offs.
+- **Labs.** Investigate a synthetic support incident using trace trees, sampling windows, delayed feedback, alert events and token/latency/cost records in one reproducible offline packet.
+- **Competencies.** Explain which signal moved, identify the owner and evidence gap, calculate weighted and tail metrics and turn a confirmed failure into a versioned regression case.
+- **Completion.** Submit an evidence-based incident brief and regression case. Correlate IDs across traces and operations, justify a sampling or alert decision, separate FAIL/ERROR/SKIPPED/NOT_APPLICABLE and defend hold, rollback, escalation or monitoring. Confusing telemetry loss with behavior drift or retaining unnecessary payloads fails.
+- **Hours.** 4.5 / 6 / 5.5 / 4.5 / 20.5 / 15
 
 <a id="m14-t01"></a>
 ##### M14-T01 — Traces, monitoring and Langfuse
 
 - **Difficulty.** Advanced
 - **Why it matters.** Observability makes eval context inspectable across stages and repeated incidents.
-- **Concepts.** Trace/span/generation concepts, correlation IDs, tags, scored observations, telemetry loss and redaction. Choose Langfuse for inspectable LLM traces and scores with suitable deployment/data controls. Consider OpenTelemetry for cross-service context, with application-specific quality scoring elsewhere.
+- **Concepts.** Trace/span/generation concepts, parent-child trees, trace/session/request IDs, correlation, tags, scored observations, sampling, retention, telemetry loss, de-identification and replay. Choose Langfuse for inspectable LLM traces and scores with suitable deployment/data controls. Consider OpenTelemetry for cross-service context, with application-specific quality scoring elsewhere.
 - **Mandatory prerequisites.** [M02-T03](#m02-t03)
 - **Recommended prerequisites.** [M04-T01](#m04-t01), [M11-T02](#m11-t02), [M13-T01](#m13-t01)
 - **Conditional prerequisites.** [M11-T02](#m11-t02) — required when designing privacy controls for your own trace pipeline
-- **Implementation readiness.** Use P04 to read saved traces. The optional dashboard needs local Docker and Langfuse configured.
-- **Demonstration.** Follow a bank request through a saved trace and associate outcome, case ID, model and latency. Optionally reproduce with local Langfuse.
-- **Exercise and assessment.** Annotate a trace and show which fields to retain, redact or drop before collection.
-- **Hours.** 1.5 / 2 / 1 / 1 / 5.5 / 4
+- **Implementation readiness.** Use P04 to read saved traces. The standard-library M14 packet is offline; the optional dashboard needs local Docker and Langfuse configured.
+- **Demonstration.** Follow a bank request through a saved trace, associate outcome, case ID, model and latency, then diagnose missing spans, broken parents, delivery errors and redaction failures.
+- **Exercise and assessment.** Annotate, de-identify and replay synthetic traces; show which fields to retain, redact or drop before collection and whether each trace supports quality evaluation.
+- **Hours.** 1.5 / 2 / 1.5 / 1.5 / 6.5 / 5
 - **Status.** Needs Correction
-- **Existing files.** [`docs/test14.html`](docs/test14.html), [`phase-5-production-eval/langfuse-observability/test14_langfuse_evaluator.py`](phase-5-production-eval/langfuse-observability/test14_langfuse_evaluator.py), [`phase-5-production-eval/langfuse-observability/docker-compose.yml`](phase-5-production-eval/langfuse-observability/docker-compose.yml)
+- **Existing files.** [`docs/test14.html`](docs/test14.html), [`phase-5-production-eval/langfuse-observability/test14_langfuse_evaluator.py`](phase-5-production-eval/langfuse-observability/test14_langfuse_evaluator.py), [`phase-5-production-eval/langfuse-observability/docker-compose.yml`](phase-5-production-eval/langfuse-observability/docker-compose.yml), [`phase-5-production-eval/production-evaluation/m14_production_eval.py`](phase-5-production-eval/production-evaluation/m14_production_eval.py)
 - **Audit findings.** C05,S07,S08,S12,S16,V02
 - **Reuse strategy.** Preserve the walkthrough and dashboard exploration.
-- **Teaching and experiment gaps.** Add de-identified export/replay, telemetry failure and trace coverage example.
+- **Teaching and experiment gaps.** Hosted dashboards, real production retention and live model telemetry remain optional and unverified; the offline packet supplies de-identified export/replay, telemetry failure and trace coverage examples.
 - **Technical corrections.** Correct provider/range claims and use loopback, safe credentials and payload controls.
 
 <a id="m14-t02"></a>
@@ -1171,19 +1191,19 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 
 - **Difficulty.** Advanced
 - **Why it matters.** Trace populations, user feedback and evaluator behavior can change independently.
-- **Concepts.** Representative trace sampling, consent and retention, label delays, human-in-the-loop triage, selection bias, input/answer/evaluator drift, control charts and alert triage.
+- **Concepts.** Random, stratified, risk-based and failure-based sampling, weights, consent and retention, label delays, human-in-the-loop triage, selection bias, input/answer/evaluator drift, version changes, control charts and alert ownership.
 - **Mandatory prerequisites.** [M04-T03](#m04-t03), [M07-T02](#m07-t02), [M14-T01](#m14-t01)
 - **Recommended prerequisites.** [M11-T02](#m11-t02), [M13-T03](#m13-t03)
 - **Conditional prerequisites.** —
-- **Implementation readiness.** Use P02, P04 and P06 to inspect sampled synthetic traces and delayed labels.
-- **Demonstration.** Compare synthetic weeks with changing traffic mix and delayed labels. Produce an alert and review queue.
-- **Exercise and assessment.** Distinguish drift from instrumentation loss and promote reviewed cases into an offline suite.
-- **Hours.** 1.5 / 2 / 1.5 / 1 / 6 / 4
+- **Implementation readiness.** Use P02, P04 and P06 to inspect weighted samples, synthetic traces and delayed labels in the shared packet.
+- **Demonstration.** Compare four synthetic windows with changing traffic mix, within-slice degradation, delayed labels and owned alerts. Produce a review queue and regression case.
+- **Exercise and assessment.** Choose a sampling strategy, calculate weighted rates, distinguish composition from quality drift, triage alerts and promote reviewed cases into an offline suite.
+- **Hours.** 1.5 / 2 / 2 / 1.5 / 7 / 5
 - **Status.** New
-- **Existing files.** —
+- **Existing files.** [`docs/lessons/m14-t02.md`](docs/lessons/m14-t02.md), [`phase-5-production-eval/production-evaluation/guided_fixture.json`](phase-5-production-eval/production-evaluation/guided_fixture.json), [`phase-5-production-eval/production-evaluation/independent_fixture.json`](phase-5-production-eval/production-evaluation/independent_fixture.json)
 - **Audit findings.** S12,V04
 - **Reuse strategy.** Use Test 14 categories as context for a synthetic monitoring dataset.
-- **Teaching and experiment gaps.** Add trace sampling weights, dashboards, feedback routing and alert scenarios.
+- **Teaching and experiment gaps.** Hosted dashboards, annotation queues and alert delivery remain optional; the offline packet supplies sampling weights, feedback routing and alert scenarios.
 - **Technical corrections.** —
 
 <a id="m14-t03"></a>
@@ -1191,19 +1211,19 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 
 - **Difficulty.** Advanced
 - **Why it matters.** Per-call averages can hide long waits, retry spend and the cost of an evaluation pipeline itself.
-- **Concepts.** TTFT, TPOT, duration, latency percentiles, tokens, cost per valid case, concurrency, error budget, SLOs and degradation modes.
+- **Concepts.** TTFT, TPOT, end-to-end duration, p50/p90/p95/p99, tokens, cost per request and successful case, retries, timeouts, concurrency, warm-up, error budgets, SLOs, fallbacks and quality/operations trade-offs.
 - **Mandatory prerequisites.** [M07-T01](#m07-t01), [M14-T01](#m14-t01)
 - **Recommended prerequisites.** [M10-T03](#m10-t03)
 - **Conditional prerequisites.** —
-- **Implementation readiness.** Use P02 and P06 for percentiles and per-outcome costs. All timings and rates are supplied.
-- **Demonstration.** Compute p50/p95 and cost per valid outcome from a trace export that includes warm-ups, retries and judge calls.
-- **Exercise and assessment.** Defend a cost and latency budget and diagnose an incident where quality improved but reliability worsened.
-- **Hours.** 1.5 / 2 / 1.5 / 1 / 6 / 4
+- **Implementation readiness.** Use P02 and P06 for percentiles and per-outcome costs. The shared packet supplies token, latency, retry, timeout and quality records, including missing values.
+- **Demonstration.** Compute TTFT, TPOT, p50/p90/p95/p99, SLO rates and cost per quality pass from matched model/prompt versions.
+- **Exercise and assessment.** Defend a cost and latency budget, classify failed/poor/unknown/infra records and diagnose an incident where quality, reliability and cost disagree.
+- **Hours.** 1.5 / 2 / 2 / 1.5 / 7 / 5
 - **Status.** Needs Improvement
-- **Existing files.** [`docs/concepts.html`](docs/concepts.html), [`docs/test8.html`](docs/test8.html), [`docs/test11.html`](docs/test11.html), [`docs/test14.html`](docs/test14.html)
+- **Existing files.** [`docs/concepts.html`](docs/concepts.html), [`docs/test8.html`](docs/test8.html), [`docs/test11.html`](docs/test11.html), [`docs/test14.html`](docs/test14.html), [`phase-5-production-eval/production-evaluation/m14_production_eval.py`](phase-5-production-eval/production-evaluation/m14_production_eval.py)
 - **Audit findings.** C08,S03,V04
 - **Reuse strategy.** Reuse the performance definitions and real latency anomalies as prompts.
-- **Teaching and experiment gaps.** Add token and percentile calculations, load profiles and cost model.
+- **Teaching and experiment gaps.** Real provider billing, streaming arrival data and repeated production load remain unverified; the offline packet supplies token/percentile calculations, missing-measurement cases, matched versions and a cost model.
 - **Technical corrections.** Separate inference, evaluation and end-to-end timing and record failed attempts.
 
 <a id="m15"></a>
@@ -1319,19 +1339,19 @@ The Markdown is authoritative. Run `python3 docs/generate_master_curriculum.py` 
 
 - **Difficulty.** Expert
 - **Why it matters.** More context can degrade evidence use or change which policy applies.
-- **Concepts.** Position sensitivity, interference, distractors, multi-document synthesis, recency, context budget and memory consistency.
+- **Concepts.** Needle-in-a-haystack testing, position sensitivity, interference, distractors, context-length stress, multi-document synthesis, recency, current context versus application memory, conflict precedence and memory consistency.
 - **Mandatory prerequisites.** [M01-T01](#m01-t01), [M07-T01](#m07-t01)
 - **Recommended prerequisites.** [M07-T03](#m07-t03), [M08-T03](#m08-t03)
 - **Conditional prerequisites.** [M08-T03](#m08-t03) — required when experimenting with reranked retrieval context
-- **Implementation readiness.** Use P02 and P04 to inspect saved context variants.
-- **Demonstration.** Use saved prompts with the same evidence in different positions and label unsupported conclusions.
-- **Exercise and assessment.** Report controlled position and context-length effects across slices.
+- **Implementation readiness.** Use P02 and P04 to inspect saved context variants, JSON fixtures and deterministic reports.
+- **Demonstration.** Use saved prompts with the same evidence in different positions and lengths, simulate memory updates and deletions, and label unsupported or conflicting conclusions.
+- **Exercise and assessment.** Run the offline long-context/memory packet and report exact recall, normalized recall, per-position and per-length denominators, unsupported-fabrication rate, memory lifecycle handling and conflict precedence.
 - **Hours.** 1.5 / 2 / 1.5 / 1 / 6 / 4
 - **Status.** New
 - **Existing files.** —
 - **Audit findings.** —
-- **Reuse strategy.** Reuse the RAG evidence and oracle-control structure.
-- **Teaching and experiment gaps.** Add controlled contexts, staged difficulty and held-out document families.
+- **Reuse strategy.** Reuse the RAG evidence and oracle-control structure with the existing Northstar synthetic records; keep the new packet separate from live RAG or model calls.
+- **Teaching and experiment gaps.** Add controlled contexts, staged difficulty, held-out document families, application-memory lifecycle cases and calibrated judge guidance.
 - **Technical corrections.** —
 
 <a id="m17"></a>

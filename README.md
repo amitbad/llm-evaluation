@@ -209,7 +209,7 @@ Key things to know:
 | Phase 4 | Frameworks & Tools — RAGAS, DeepEval | 2–4 days |
 | Phase 5 | Production Eval — agent evaluation, trajectory evaluation | 3–5 days |
 
-> **Current status:** Phases 0–5 are present in the repository today, and more topics may be added over time. Test 10 RAGAS requires OpenAI credits. Test 14 Langfuse requires Docker (see `docs/test14.html` for full setup instructions).
+> **Current status:** Phases 0–5 are present in the repository today, and more topics may be added over time. Test 10 has a standard-library offline lesson; its optional live RAGAS adapter requires a pinned environment, network access and approved OpenAI credits. Test 14 Langfuse requires Docker (see `docs/test14.html` for full setup instructions).
 
 **Total: approximately 3–5 weeks** depending on your pace.
 
@@ -246,7 +246,7 @@ llm-evaluation/
 │       └── results/             ← sample_rag_evaluation_report.html for reference
 │
 ├── phase-4-frameworks-and-tools/
-│   ├── ragas-evaluation/        ← Test 10 — RAGAS framework (requires OpenAI judge)
+│   ├── ragas-evaluation/        ← Test 10 — RAGAS framework (offline core; optional OpenAI judge)
 │   └── deepeval-evaluation/     ← Test 11 — DeepEval framework (fully local via Ollama)
 │       ├── documents/
 │       └── results/             ← sample_deepeval_report.html for reference
@@ -255,6 +255,10 @@ llm-evaluation/
     ├── agent-evaluation/        ← Test 12 — Tool-calling agent eval (15 cases, qwen3.5:9b)
     │   ├── agent_test_cases.xlsx
     │   └── results/             ← sample_agent_evaluation_report.html + sample JSON
+    ├── mcp-evaluation/          ← M10-T04 — Offline MCP discovery, schema, security and agent evaluation
+    │   └── results/             ← verified mock MCP JSON, HTML and terminal outputs
+    ├── production-evaluation/  ← M14 — Integrated offline traces, sampling, drift, alerts, cost and latency
+    │   └── results/             ← synthetic production-evaluation JSON, HTML and terminal outputs
     ├── trajectory-evaluation/   ← Test 13 — Trajectory judge scoring (mistral, 4 dimensions)
     │   └── results/             ← sample_trajectory_evaluation_report.html + sample JSON
     └── langfuse-observability/  ← Test 14 — Langfuse self-hosted observability (Docker)
@@ -351,7 +355,7 @@ This repository does **not** currently teach every GenAI evaluation topic. For e
 | Test 7 | Groundedness Scoring | Source traceability — did the bot say this from source, or invent it? |
 | Test 8 | Temperature Sensitivity | Does temperature affect pass rates? Same suite at T=0.0/0.5/1.0/1.5 across two models. |
 | Test 9 | RAG Evaluation | Context Relevance, Answer Faithfulness, Answer Relevance — 21 cases across 6 categories. |
-| Test 10 | RAGAS Framework | Framework-based RAG evaluation — requires OpenAI judge. Direct comparison against hand-rolled Test 9. |
+| Test 10 | RAGAS Framework | Standalone fixture-first RAGAS lesson with offline report artifacts and an optional pinned live adapter. Direct comparison against hand-rolled Test 9. |
 | Test 11 | DeepEval Framework | Pytest-style LLM evaluation fully local via Ollama. 25 cases, 1 refusal (TC19). Overall 62%, CTX 24%, Faithfulness 82%, Answer Rel. 81%. 1/25 full PASS (TC15). Calibration analysis vs Test 9. |
 | Test 12 | Agent Trajectory Eval (Deterministic) | Tool-calling agent with observable trajectories. 15 test cases. Checks tool-path match, argument correctness, stop behavior. 14/15 PASS (TC10 behaviour gap). |
 | Test 13 | Agent Trajectory Eval (Judge-Scored) | Reads Test 12 JSON traces. Judge scores 4 dimensions per trajectory: tool selection, argument quality, answer groundedness, stop appropriateness. 15/15 PASS with mistral. |

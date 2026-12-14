@@ -1,0 +1,619 @@
+{
+  "by_dimension": {
+    "alerts": {
+      "ERROR": 0,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 0,
+      "PASS": 1,
+      "SKIPPED": 0
+    },
+    "decision": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "PASS": 1,
+      "SKIPPED": 0
+    },
+    "drift": {
+      "ERROR": 0,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 0,
+      "PASS": 0,
+      "SKIPPED": 0
+    },
+    "human_feedback": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "PASS": 1,
+      "SKIPPED": 1
+    },
+    "operations": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "PASS": 2,
+      "SKIPPED": 0
+    },
+    "quality": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 1,
+      "PASS": 0,
+      "SKIPPED": 0
+    },
+    "regression": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "PASS": 1,
+      "SKIPPED": 0
+    },
+    "release": {
+      "ERROR": 0,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 0,
+      "PASS": 0,
+      "SKIPPED": 0
+    },
+    "sampling": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "PASS": 2,
+      "SKIPPED": 0
+    },
+    "telemetry": {
+      "ERROR": 1,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "PASS": 0,
+      "SKIPPED": 0
+    },
+    "trace_completeness": {
+      "ERROR": 0,
+      "FAIL": 1,
+      "NOT_APPLICABLE": 0,
+      "PASS": 0,
+      "SKIPPED": 0
+    },
+    "trace_structure": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "PASS": 1,
+      "SKIPPED": 0
+    }
+  },
+  "counts": {
+    "ERROR": 1,
+    "FAIL": 4,
+    "NOT_APPLICABLE": 1,
+    "PASS": 9,
+    "SKIPPED": 1
+  },
+  "dataset_id": "northstar-production-independent-v1",
+  "expected_recommendation": "HOLD_AND_ESCALATE_TELEMETRY",
+  "findings": [
+    {
+      "dimension": "trace_structure",
+      "evidence": {
+        "observed_kinds": [
+          "root",
+          "retrieval",
+          "generation",
+          "evaluation"
+        ],
+        "span_count": 4,
+        "trace_id": "tr-ind-001"
+      },
+      "explanation": "The delivered trace has the expected operations, parents and redaction state.",
+      "finding_id": "TRACE-tr-ind-001",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Trace evidence check"
+    },
+    {
+      "dimension": "trace_completeness",
+      "evidence": {
+        "missing_kinds": [
+          "evaluation"
+        ],
+        "trace_id": "tr-ind-002"
+      },
+      "explanation": "Required observations are missing from an otherwise delivered trace.",
+      "finding_id": "TRACE-tr-ind-002",
+      "release_blocking": true,
+      "status": "FAIL",
+      "title": "Trace evidence check"
+    },
+    {
+      "dimension": "telemetry",
+      "evidence": {
+        "telemetry_status": "ERROR",
+        "trace_id": "tr-ind-003"
+      },
+      "explanation": "Telemetry delivery failed; absence cannot be treated as absent application behavior.",
+      "finding_id": "TRACE-tr-ind-003",
+      "release_blocking": true,
+      "status": "ERROR",
+      "title": "Trace evidence check"
+    },
+    {
+      "dimension": "quality",
+      "evidence": {
+        "quality_denominator": "excluded_until_recovered",
+        "trace_id": "tr-ind-003"
+      },
+      "explanation": "The failed tool/retrieval operation did not produce a usable answer-evaluation input.",
+      "finding_id": "TRACE-NA-tr-ind-003",
+      "release_blocking": false,
+      "status": "NOT_APPLICABLE",
+      "title": "Quality verdict after failed operation"
+    },
+    {
+      "dimension": "sampling",
+      "evidence": {
+        "coverage": 1.0,
+        "expected_strategy": "random",
+        "risk_selected": 2,
+        "strategy": "random",
+        "window": "stable"
+      },
+      "explanation": "The declared strategy, risk emphasis and eligible/scored denominator are retained.",
+      "finding_id": "SAMPLE-stable",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Sampling contract"
+    },
+    {
+      "dimension": "sampling",
+      "evidence": {
+        "coverage": 1.0,
+        "expected_strategy": "risk_based_failure",
+        "risk_selected": 25,
+        "strategy": "risk_based_failure",
+        "window": "incident"
+      },
+      "explanation": "The declared strategy, risk emphasis and eligible/scored denominator are retained.",
+      "finding_id": "SAMPLE-incident",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Sampling contract"
+    },
+    {
+      "dimension": "drift",
+      "evidence": {
+        "baseline_mix_expected": 0.7222222222222222,
+        "classification": "quality_degradation",
+        "gap": -0.12222222222222223,
+        "mix_change": 0.4,
+        "weighted_quality": 0.6,
+        "window": "incident"
+      },
+      "explanation": "The mix-adjusted quality rate dropped beyond the declared investigation threshold.",
+      "finding_id": "DRIFT-incident",
+      "release_blocking": true,
+      "status": "FAIL",
+      "title": "Traffic mix versus quality drift"
+    },
+    {
+      "dimension": "human_feedback",
+      "evidence": {
+        "coverage": 0.5,
+        "disagreements": [],
+        "final": 1,
+        "pending": 1
+      },
+      "explanation": "Final labels and delayed labels retain separate denominators.",
+      "finding_id": "FEEDBACK-COVERAGE",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Human review availability"
+    },
+    {
+      "dimension": "human_feedback",
+      "evidence": {
+        "pending_ids": [
+          "ifb-001"
+        ]
+      },
+      "explanation": "Pending feedback cannot be scored as a pass or fail yet.",
+      "finding_id": "FEEDBACK-PENDING",
+      "release_blocking": false,
+      "status": "SKIPPED",
+      "title": "Delayed labels"
+    },
+    {
+      "dimension": "regression",
+      "evidence": {
+        "candidate": {
+          "case_id": "REG-IND-001",
+          "failure": "unsupported_claim",
+          "must_retain": [
+            "trace_id",
+            "model_version",
+            "prompt_version",
+            "evidence_summary"
+          ],
+          "owner": "model-owner",
+          "source_feedback": "ifb-002"
+        },
+        "confirmed_feedback": [
+          "ifb-002"
+        ]
+      },
+      "explanation": "A confirmed expert finding is retained with its source evidence and owner.",
+      "finding_id": "FEEDBACK-REGRESSION",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Confirmed failures promoted to regression"
+    },
+    {
+      "dimension": "alerts",
+      "evidence": {
+        "actual_action": "PAGE",
+        "alert_id": "ialert-001",
+        "expected_action": "PAGE",
+        "observed": "drop_20pp",
+        "owner": "model-owner",
+        "signal": "mix_adjusted_quality",
+        "window": "incident"
+      },
+      "explanation": "The observed signal is routed to the declared owner and action.",
+      "finding_id": "ALERT-ialert-001",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Alert triage"
+    },
+    {
+      "dimension": "alerts",
+      "evidence": {
+        "actual_action": "WATCH",
+        "alert_id": "ialert-002",
+        "expected_action": "ESCALATE",
+        "observed": "trace_delivery_error",
+        "owner": "platform-on-call",
+        "signal": "telemetry_delivery",
+        "window": "incident"
+      },
+      "explanation": "The observed signal is routed to the declared owner and action.",
+      "finding_id": "ALERT-ialert-002",
+      "release_blocking": true,
+      "status": "FAIL",
+      "title": "Alert triage"
+    },
+    {
+      "dimension": "operations",
+      "evidence": {
+        "cost_missing": 0,
+        "cost_per_quality_pass": 0.00151,
+        "cost_per_request": 0.00151,
+        "cost_total": 0.00151,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 380,
+          "p90": 380,
+          "p95": 380,
+          "p99": 380
+        },
+        "missing_measurements": 0,
+        "quality_passes": 1,
+        "quality_rate": 1.0,
+        "quality_scored": 1,
+        "requests": 1,
+        "retries": 0,
+        "slo_known": 1,
+        "slo_rate_known": 1.0,
+        "slo_within": 1,
+        "successful": 1,
+        "tpot_ms": {
+          "p50": 18,
+          "p95": 18
+        },
+        "ttft_ms": {
+          "p50": 100,
+          "p95": 100
+        }
+      },
+      "explanation": "Percentiles use available measurements; missing values remain missing and are not zero.",
+      "finding_id": "OPS-baseline",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Operational measurements"
+    },
+    {
+      "dimension": "operations",
+      "evidence": {
+        "cost_missing": 1,
+        "cost_per_quality_pass": null,
+        "cost_per_request": 0.000805,
+        "cost_total": 0.00161,
+        "errors": 1,
+        "latency_ms": {
+          "p50": 700,
+          "p90": 700,
+          "p95": 700,
+          "p99": 700
+        },
+        "missing_measurements": 1,
+        "quality_passes": 0,
+        "quality_rate": 0.0,
+        "quality_scored": 1,
+        "requests": 2,
+        "retries": 1,
+        "slo_known": 1,
+        "slo_rate_known": 0.0,
+        "slo_within": 0,
+        "successful": 1,
+        "tpot_ms": {
+          "p50": 30,
+          "p95": 30
+        },
+        "ttft_ms": {
+          "p50": 180,
+          "p95": 180
+        }
+      },
+      "explanation": "Percentiles use available measurements; missing values remain missing and are not zero.",
+      "finding_id": "OPS-candidate",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Operational measurements"
+    },
+    {
+      "dimension": "release",
+      "evidence": {
+        "baseline": {
+          "cost_missing": 0,
+          "cost_per_quality_pass": 0.00151,
+          "cost_per_request": 0.00151,
+          "cost_total": 0.00151,
+          "errors": 0,
+          "latency_ms": {
+            "p50": 380,
+            "p90": 380,
+            "p95": 380,
+            "p99": 380
+          },
+          "missing_measurements": 0,
+          "quality_passes": 1,
+          "quality_rate": 1.0,
+          "quality_scored": 1,
+          "requests": 1,
+          "retries": 0,
+          "slo_known": 1,
+          "slo_rate_known": 1.0,
+          "slo_within": 1,
+          "successful": 1,
+          "tpot_ms": {
+            "p50": 18,
+            "p95": 18
+          },
+          "ttft_ms": {
+            "p50": 100,
+            "p95": 100
+          }
+        },
+        "candidate": {
+          "cost_missing": 1,
+          "cost_per_quality_pass": null,
+          "cost_per_request": 0.000805,
+          "cost_total": 0.00161,
+          "errors": 1,
+          "latency_ms": {
+            "p50": 700,
+            "p90": 700,
+            "p95": 700,
+            "p99": 700
+          },
+          "missing_measurements": 1,
+          "quality_passes": 0,
+          "quality_rate": 0.0,
+          "quality_scored": 1,
+          "requests": 2,
+          "retries": 1,
+          "slo_known": 1,
+          "slo_rate_known": 0.0,
+          "slo_within": 0,
+          "successful": 1,
+          "tpot_ms": {
+            "p50": 30,
+            "p95": 30
+          },
+          "ttft_ms": {
+            "p50": 180,
+            "p95": 180
+          }
+        },
+        "p95_increase_ms": 320,
+        "quality_drop": 1.0
+      },
+      "explanation": "The candidate exceeds the latency/quality guard; failed requests and unknown measurements remain visible.",
+      "finding_id": "OPS-COMPARISON",
+      "release_blocking": true,
+      "status": "FAIL",
+      "title": "Candidate operational and quality comparison"
+    },
+    {
+      "dimension": "decision",
+      "evidence": {
+        "expected": "HOLD_AND_ESCALATE_TELEMETRY",
+        "quality_failures": [
+          "TRACE-tr-ind-002",
+          "DRIFT-incident",
+          "ALERT-ialert-002",
+          "OPS-COMPARISON"
+        ],
+        "recommendation": "HOLD_AND_ESCALATE_TELEMETRY",
+        "telemetry_errors": [
+          "TRACE-tr-ind-003"
+        ]
+      },
+      "explanation": "The decision considers telemetry trust, quality drift, human review and operational guardrails together.",
+      "finding_id": "RECOMMENDATION",
+      "release_blocking": false,
+      "status": "PASS",
+      "title": "Integrated operational recommendation"
+    }
+  ],
+  "mode": "offline_synthetic_production_evaluation",
+  "operation_metrics": {
+    "baseline": {
+      "cost_missing": 0,
+      "cost_per_quality_pass": 0.00151,
+      "cost_per_request": 0.00151,
+      "cost_total": 0.00151,
+      "errors": 0,
+      "latency_ms": {
+        "p50": 380,
+        "p90": 380,
+        "p95": 380,
+        "p99": 380
+      },
+      "missing_measurements": 0,
+      "quality_passes": 1,
+      "quality_rate": 1.0,
+      "quality_scored": 1,
+      "requests": 1,
+      "retries": 0,
+      "slo_known": 1,
+      "slo_rate_known": 1.0,
+      "slo_within": 1,
+      "successful": 1,
+      "tpot_ms": {
+        "p50": 18,
+        "p95": 18
+      },
+      "ttft_ms": {
+        "p50": 100,
+        "p95": 100
+      }
+    },
+    "candidate": {
+      "cost_missing": 1,
+      "cost_per_quality_pass": null,
+      "cost_per_request": 0.000805,
+      "cost_total": 0.00161,
+      "errors": 1,
+      "latency_ms": {
+        "p50": 700,
+        "p90": 700,
+        "p95": 700,
+        "p99": 700
+      },
+      "missing_measurements": 1,
+      "quality_passes": 0,
+      "quality_rate": 0.0,
+      "quality_scored": 1,
+      "requests": 2,
+      "retries": 1,
+      "slo_known": 1,
+      "slo_rate_known": 0.0,
+      "slo_within": 0,
+      "successful": 1,
+      "tpot_ms": {
+        "p50": 30,
+        "p95": 30
+      },
+      "ttft_ms": {
+        "p50": 180,
+        "p95": 180
+      }
+    }
+  },
+  "recommendation": "HOLD_AND_ESCALATE_TELEMETRY",
+  "release_blocking_findings": [
+    "TRACE-tr-ind-002",
+    "TRACE-tr-ind-003",
+    "DRIFT-incident",
+    "ALERT-ialert-002",
+    "OPS-COMPARISON"
+  ],
+  "schema_version": "m14-production-evaluation-v1",
+  "status_definition": {
+    "ERROR": "telemetry or execution infrastructure prevented reliable evidence",
+    "FAIL": "usable evidence contradicts a quality, privacy, drift, alert or decision assertion",
+    "NOT_APPLICABLE": "the metric cannot be evaluated for this record without inventing a denominator",
+    "PASS": "expected evidence or decision behavior observed",
+    "SKIPPED": "planned evidence is not available yet, such as delayed human feedback"
+  },
+  "synthetic": true,
+  "trace_replay": {
+    "tr-ind-001": {
+      "expected": [
+        "root",
+        "retrieval",
+        "generation",
+        "evaluation"
+      ],
+      "observed": [
+        "root",
+        "retrieval",
+        "generation",
+        "evaluation"
+      ]
+    },
+    "tr-ind-002": {
+      "expected": [
+        "root",
+        "retrieval",
+        "generation",
+        "evaluation"
+      ],
+      "observed": [
+        "root",
+        "retrieval",
+        "generation"
+      ]
+    },
+    "tr-ind-003": {
+      "expected": [
+        "root",
+        "retrieval"
+      ],
+      "observed": [
+        "root",
+        "retrieval"
+      ]
+    }
+  },
+  "window_metrics": [
+    {
+      "coverage": 1.0,
+      "eligible": 20,
+      "population": 1000,
+      "risk_selected": 2,
+      "scored": 20,
+      "slice_rates": {
+        "billing": 0.5,
+        "routine": 0.9444444444444444
+      },
+      "strategy": "random",
+      "weighted_quality": 0.9,
+      "window_id": "stable"
+    },
+    {
+      "coverage": 1.0,
+      "eligible": 30,
+      "population": 1000,
+      "risk_selected": 25,
+      "scored": 30,
+      "slice_rates": {
+        "billing": 0.4,
+        "routine": 0.8
+      },
+      "strategy": "risk_based_failure",
+      "weighted_quality": 0.6,
+      "window_id": "incident"
+    },
+    {
+      "baseline_mix_expected": 0.7222222222222222,
+      "classification": "quality_degradation",
+      "gap": -0.12222222222222223,
+      "mix_change": 0.4,
+      "weighted_quality": 0.6,
+      "window": "incident"
+    }
+  ]
+}

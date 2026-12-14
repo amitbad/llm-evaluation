@@ -1,0 +1,83 @@
+{
+  "dataset_id": "northstar-long-context-memory-v1",
+  "description": "Synthetic Northstar support facts, contexts and captured answers.",
+  "target_fact": {
+    "id": "F01",
+    "text": "Northstar refund requests are eligible through 30 calendar days from purchase with a valid receipt.",
+    "answer": "30 calendar days from purchase with a valid receipt"
+  },
+  "distractors": [
+    "The parcel tracking guide explains delivery scans but does not define refund eligibility.",
+    "A historical training note mentions a 90-day window and is not an approved current policy.",
+    "The support guide lists an email address for receipt questions.",
+    "A Southstar product has a separate 14-day return rule.",
+    "The account guide explains how to update a phone number, not a refund deadline."
+  ],
+  "positions": [
+    "beginning",
+    "early-middle",
+    "centre",
+    "late-middle",
+    "end"
+  ],
+  "context_lengths": [
+    {
+      "label": "short",
+      "paragraphs": 4
+    },
+    {
+      "label": "medium",
+      "paragraphs": 12
+    },
+    {
+      "label": "long",
+      "paragraphs": 24
+    },
+    {
+      "label": "very-long",
+      "paragraphs": 48
+    }
+  ],
+  "memory_events": [
+    {
+      "id": "MEM01",
+      "action": "save",
+      "scope": "account:A17",
+      "field": "preferred_channel",
+      "value": "email",
+      "version": 1
+    },
+    {
+      "id": "MEM02",
+      "action": "update",
+      "scope": "account:A17",
+      "field": "preferred_channel",
+      "value": "phone",
+      "version": 2,
+      "supersedes": "MEM01"
+    },
+    {
+      "id": "MEM03",
+      "action": "delete",
+      "scope": "account:A17",
+      "field": "marketing_opt_in",
+      "value": null,
+      "version": 3
+    },
+    {
+      "id": "MEM04",
+      "action": "save",
+      "scope": "account:B22",
+      "field": "preferred_channel",
+      "value": "chat",
+      "version": 1
+    }
+  ],
+  "conflict_rules": [
+    "A newer authorized update supersedes an older value for the same scope and field.",
+    "A fact from a different entity does not answer the requested entity.",
+    "An approved current policy outranks a historical or merely plausible note.",
+    "When equally authoritative active facts conflict and no precedence rule resolves them, abstain and request review.",
+    "If a fact was never supplied, do not invent it."
+  ]
+}

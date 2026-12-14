@@ -1,0 +1,52 @@
+{
+  "dataset_id": "northstar-ragas-independent-v1",
+  "description": "Additional cases for the learner assignment; do not copy the guided conclusions.",
+  "cases": [
+    {
+      "case_id": "IND01",
+      "scenario": "reassuring retrieval with a wrong policy date",
+      "question": "When does the revised refund rule start?",
+      "generated_answer": "The revised rule starts on July 1, 2025.",
+      "reference_answer": "The revised rule starts on July 1, 2026.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-REVISION", "rank": 1, "text": "The revised refund rule takes effect on July 1, 2026."}
+      ],
+      "relevant_context_ids": ["CTX-REVISION"],
+      "claims": [
+        {"text": "The revision starts on July 1, 2025.", "supported": false}
+      ],
+      "offline_answer_relevancy": 0.98
+    },
+    {
+      "case_id": "IND02",
+      "scenario": "correct-looking answer with no supporting context",
+      "question": "What is the account opening review time?",
+      "generated_answer": "A complete application is reviewed within 2 business hours.",
+      "reference_answer": "A complete application is reviewed within 2 business hours.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-ATM", "rank": 1, "text": "ATM withdrawals have a daily limit of 500 pounds."}
+      ],
+      "relevant_context_ids": ["CTX-ACCOUNT"],
+      "claims": [
+        {"text": "The application review time is 2 business hours.", "supported": false}
+      ],
+      "offline_answer_relevancy": 0.94
+    },
+    {
+      "case_id": "IND03",
+      "scenario": "relevant answer with a distractor ranked first",
+      "question": "What is the LearnFund early-settlement fee?",
+      "generated_answer": "The early-settlement fee is 2 percent of the outstanding principal.",
+      "reference_answer": "The early-settlement fee is 2 percent of the outstanding principal.",
+      "retrieved_contexts": [
+        {"context_id": "CTX-CARD", "rank": 1, "text": "The LearnFund card has a 2.9 percent late payment penalty."},
+        {"context_id": "CTX-SETTLEMENT", "rank": 2, "text": "LearnFund early settlement has a 2 percent fee on the outstanding principal."}
+      ],
+      "relevant_context_ids": ["CTX-SETTLEMENT"],
+      "claims": [
+        {"text": "The early-settlement fee is 2 percent.", "supported": true}
+      ],
+      "offline_answer_relevancy": 0.96
+    }
+  ]
+}

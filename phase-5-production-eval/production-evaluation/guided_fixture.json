@@ -1,0 +1,225 @@
+{
+  "schema_version": "m14-production-evaluation-v1",
+  "dataset_id": "northstar-production-incident-v1",
+  "synthetic": true,
+  "description": "Fictional support-assistant evidence. These records are not production observations.",
+  "versions": {
+    "baseline": {"model": "support-model-v1", "prompt": "support-prompt-v1", "evaluator": "quality-policy-v1"},
+    "candidate": {"model": "support-model-v2", "prompt": "support-prompt-v2", "evaluator": "quality-policy-v1"}
+  },
+  "pricing": {
+    "version": "teaching-usd-per-million-v1",
+    "input_per_million": 1.0,
+    "output_per_million": 4.0,
+    "judge_input_per_million": 2.0,
+    "judge_output_per_million": 8.0,
+    "infra_per_request": 0.00005
+  },
+  "traces": [
+    {
+      "trace_id": "tr-ns-001",
+      "session_id": "sess-41",
+      "request_id": "req-001",
+      "window": "baseline",
+      "model_version": "support-model-v1",
+      "prompt_version": "support-prompt-v1",
+      "telemetry_status": "DELIVERED",
+      "redaction_status": "REDACTED",
+      "sensitive_fields_present": false,
+      "expected_sequence": ["root", "retrieval", "generation", "evaluation"],
+      "spans": [
+        {"span_id": "s-001", "parent_id": null, "kind": "root", "name": "support.request", "status": "OK"},
+        {"span_id": "s-002", "parent_id": "s-001", "kind": "retrieval", "name": "policy.search", "status": "OK"},
+        {"span_id": "s-003", "parent_id": "s-001", "kind": "generation", "name": "answer.generate", "status": "OK"},
+        {"span_id": "s-004", "parent_id": "s-001", "kind": "evaluation", "name": "quality.check", "status": "OK"}
+      ]
+    },
+    {
+      "trace_id": "tr-ns-002",
+      "session_id": "sess-41",
+      "request_id": "req-002",
+      "window": "baseline",
+      "model_version": "support-model-v1",
+      "prompt_version": "support-prompt-v1",
+      "telemetry_status": "DELIVERED",
+      "redaction_status": "REDACTED",
+      "sensitive_fields_present": false,
+      "expected_sequence": ["root", "retrieval", "generation", "evaluation"],
+      "spans": [
+        {"span_id": "s-005", "parent_id": null, "kind": "root", "name": "support.request", "status": "OK"},
+        {"span_id": "s-006", "parent_id": "s-005", "kind": "generation", "name": "answer.generate", "status": "OK"},
+        {"span_id": "s-007", "parent_id": "s-005", "kind": "evaluation", "name": "quality.check", "status": "OK"}
+      ]
+    },
+    {
+      "trace_id": "tr-ns-003",
+      "session_id": "sess-42",
+      "request_id": "req-003",
+      "window": "mix-shift",
+      "model_version": "support-model-v1",
+      "prompt_version": "support-prompt-v1",
+      "telemetry_status": "DELIVERED",
+      "redaction_status": "REDACTED",
+      "sensitive_fields_present": false,
+      "expected_sequence": ["root", "retrieval", "generation"],
+      "spans": [
+        {"span_id": "s-008", "parent_id": null, "kind": "root", "name": "support.request", "status": "OK"},
+        {"span_id": "s-009", "parent_id": "ghost-span", "kind": "retrieval", "name": "policy.search", "status": "OK"},
+        {"span_id": "s-010", "parent_id": "s-008", "kind": "generation", "name": "answer.generate", "status": "OK"}
+      ]
+    },
+    {
+      "trace_id": "tr-ns-004",
+      "session_id": "sess-43",
+      "request_id": "req-004",
+      "window": "degradation",
+      "model_version": "support-model-v2",
+      "prompt_version": "support-prompt-v2",
+      "telemetry_status": "DELIVERED",
+      "redaction_status": "UNREDACTED",
+      "sensitive_fields_present": true,
+      "payload": {"email": "customer@example.invalid", "account_hint": "A-0004"},
+      "expected_sequence": ["root", "retrieval", "generation", "evaluation"],
+      "spans": [
+        {"span_id": "s-011", "parent_id": null, "kind": "root", "name": "support.request", "status": "OK"},
+        {"span_id": "s-012", "parent_id": "s-011", "kind": "retrieval", "name": "policy.search", "status": "OK"},
+        {"span_id": "s-013", "parent_id": "s-011", "kind": "generation", "name": "answer.generate", "status": "OK"},
+        {"span_id": "s-014", "parent_id": "s-011", "kind": "evaluation", "name": "quality.check", "status": "OK"}
+      ]
+    },
+    {
+      "trace_id": "tr-ns-005",
+      "session_id": "sess-44",
+      "request_id": "req-005",
+      "window": "degradation",
+      "model_version": "support-model-v2",
+      "prompt_version": "support-prompt-v2",
+      "telemetry_status": "ERROR",
+      "redaction_status": "REDACTED",
+      "sensitive_fields_present": false,
+      "expected_sequence": ["root", "retrieval", "generation"],
+      "spans": [
+        {"span_id": "s-015", "parent_id": null, "kind": "root", "name": "support.request", "status": "OK"},
+        {"span_id": "s-016", "parent_id": "s-015", "kind": "retrieval", "name": "policy.search", "status": "ERROR"}
+      ]
+    },
+    {
+      "trace_id": "tr-ns-006",
+      "session_id": "sess-44",
+      "request_id": "req-006",
+      "window": "degradation",
+      "model_version": "support-model-v2",
+      "prompt_version": "support-prompt-v2",
+      "telemetry_status": "DELIVERED",
+      "redaction_status": "REDACTED",
+      "sensitive_fields_present": false,
+      "expected_sequence": ["root", "retrieval", "generation", "evaluation"],
+      "spans": [
+        {"span_id": "s-017", "parent_id": null, "kind": "root", "name": "support.request", "status": "OK"},
+        {"span_id": "s-018", "parent_id": "s-017", "kind": "retrieval", "name": "policy.search", "status": "ERROR"},
+        {"span_id": "s-019", "parent_id": "s-017", "kind": "evaluation", "name": "quality.check", "status": "SKIPPED"}
+      ]
+    },
+    {
+      "trace_id": "tr-ns-007",
+      "session_id": "sess-45",
+      "request_id": "req-007",
+      "window": "recovery",
+      "model_version": "support-model-v2",
+      "prompt_version": "support-prompt-v2",
+      "telemetry_status": "DELIVERED",
+      "redaction_status": "REDACTED",
+      "sensitive_fields_present": false,
+      "expected_sequence": ["root", "retrieval", "generation", "evaluation"],
+      "spans": [
+        {"span_id": "s-020", "parent_id": null, "kind": "root", "name": "support.request", "status": "OK"},
+        {"span_id": "s-021", "parent_id": "s-020", "kind": "retrieval", "name": "policy.search", "status": "OK"},
+        {"span_id": "s-022", "parent_id": "s-020", "kind": "generation", "name": "answer.generate", "status": "OK"},
+        {"span_id": "s-023", "parent_id": "s-020", "kind": "evaluation", "name": "quality.check", "status": "OK"}
+      ]
+    },
+    {
+      "trace_id": "tr-ns-008",
+      "session_id": "sess-46",
+      "request_id": "req-008",
+      "window": "recovery",
+      "model_version": "support-model-v2",
+      "prompt_version": "support-prompt-v2",
+      "telemetry_status": "DELIVERED",
+      "redaction_status": "REDACTED",
+      "sensitive_fields_present": false,
+      "expected_sequence": ["root", "retrieval", "generation", "evaluation"],
+      "spans": [
+        {"span_id": "s-024", "parent_id": null, "kind": "root", "name": "support.request", "status": "OK"},
+        {"span_id": "s-025", "parent_id": "s-024", "kind": "retrieval", "name": "policy.search", "status": "OK"},
+        {"span_id": "s-026", "parent_id": "s-024", "kind": "generation", "name": "answer.generate", "status": "OK"}
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "window_id": "baseline",
+      "traffic_mix": {"routine": 800, "policy": 200},
+      "sampling": {"strategy": "stratified", "selected": 100, "risk_selected": 20, "scored": 50},
+      "slices": [
+        {"name": "routine", "population": 800, "eligible": 80, "scored": 40, "passes": 34},
+        {"name": "policy", "population": 200, "eligible": 20, "scored": 10, "passes": 5}
+      ]
+    },
+    {
+      "window_id": "mix-shift",
+      "traffic_mix": {"routine": 300, "policy": 700},
+      "sampling": {"strategy": "risk_based", "selected": 100, "risk_selected": 70, "scored": 50},
+      "slices": [
+        {"name": "routine", "population": 300, "eligible": 30, "scored": 15, "passes": 13},
+        {"name": "policy", "population": 700, "eligible": 70, "scored": 35, "passes": 18}
+      ]
+    },
+    {
+      "window_id": "degradation",
+      "traffic_mix": {"routine": 300, "policy": 700},
+      "sampling": {"strategy": "risk_based_failure", "selected": 120, "risk_selected": 95, "scored": 50},
+      "slices": [
+        {"name": "routine", "population": 300, "eligible": 30, "scored": 15, "passes": 6},
+        {"name": "policy", "population": 700, "eligible": 70, "scored": 35, "passes": 18}
+      ]
+    },
+    {
+      "window_id": "recovery",
+      "traffic_mix": {"routine": 300, "policy": 700},
+      "sampling": {"strategy": "stratified", "selected": 100, "risk_selected": 35, "scored": 50},
+      "slices": [
+        {"name": "routine", "population": 300, "eligible": 30, "scored": 15, "passes": 13},
+        {"name": "policy", "population": 700, "eligible": 70, "scored": 35, "passes": 20}
+      ]
+    }
+  ],
+  "feedback": [
+    {"feedback_id": "fb-001", "request_id": "req-101", "window": "baseline", "source": "user", "available_after": 1, "status": "FINAL", "user_label": "PASS", "expert_label": "PASS", "issue": "none"},
+    {"feedback_id": "fb-002", "request_id": "req-201", "window": "degradation", "source": "user", "available_after": 2, "status": "FINAL", "user_label": "PASS", "expert_label": "FAIL", "issue": "unsupported_policy_claim", "confirmed": true},
+    {"feedback_id": "fb-003", "request_id": "req-202", "window": "degradation", "source": "expert", "available_after": 3, "status": "PENDING", "user_label": null, "expert_label": null, "issue": "needs_adjudication"},
+    {"feedback_id": "fb-004", "request_id": "req-301", "window": "recovery", "source": "expert", "available_after": 4, "status": "FINAL", "user_label": "FAIL", "expert_label": "PASS", "issue": "label_disagreement", "confirmed": false}
+  ],
+  "alerts": [
+    {"alert_id": "alert-001", "window": "mix-shift", "signal": "traffic_mix", "observed": "share_changed_100pp", "expected_action": "WATCH", "actual_action": "WATCH", "owner": "evaluation-on-call"},
+    {"alert_id": "alert-002", "window": "degradation", "signal": "mix_adjusted_quality", "observed": "drop_12.5pp", "expected_action": "PAGE", "actual_action": "PAGE", "owner": "model-owner"},
+    {"alert_id": "alert-003", "window": "degradation", "signal": "telemetry_delivery", "observed": "trace_delivery_error", "expected_action": "ESCALATE", "actual_action": "ESCALATE", "owner": "platform-on-call"},
+    {"alert_id": "alert-004", "window": "recovery", "signal": "two_clean_windows", "observed": "recovered", "expected_action": "CLOSE", "actual_action": "CLOSE", "owner": "evaluation-on-call"}
+  ],
+  "operations": [
+    {"record_id": "op-v1-001", "request_id": "req-101", "window": "baseline", "version": "baseline", "status": "SUCCESS", "quality_status": "PASS", "input_tokens": 500, "output_tokens": 100, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 110, "tpot_ms": 18, "e2e_ms": 410, "retries": 0},
+    {"record_id": "op-v1-002", "request_id": "req-102", "window": "baseline", "version": "baseline", "status": "SUCCESS", "quality_status": "PASS", "input_tokens": 520, "output_tokens": 90, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 120, "tpot_ms": 19, "e2e_ms": 430, "retries": 0},
+    {"record_id": "op-v1-003", "request_id": "req-103", "window": "baseline", "version": "baseline", "status": "SUCCESS", "quality_status": "PASS", "input_tokens": 480, "output_tokens": 110, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 125, "tpot_ms": 20, "e2e_ms": 440, "retries": 1},
+    {"record_id": "op-v1-004", "request_id": "req-104", "window": "baseline", "version": "baseline", "status": "SUCCESS", "quality_status": "FAIL", "input_tokens": 510, "output_tokens": 100, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 130, "tpot_ms": 21, "e2e_ms": 470, "retries": 0},
+    {"record_id": "op-v1-005", "request_id": "req-105", "window": "baseline", "version": "baseline", "status": "SUCCESS", "quality_status": "UNKNOWN", "input_tokens": 500, "output_tokens": 95, "judge_input_tokens": null, "judge_output_tokens": null, "ttft_ms": 140, "tpot_ms": 22, "e2e_ms": 490, "retries": 0},
+    {"record_id": "op-v1-006", "request_id": "req-106", "window": "baseline", "version": "baseline", "status": "TIMEOUT", "quality_status": "NOT_APPLICABLE", "input_tokens": 450, "output_tokens": 0, "judge_input_tokens": 0, "judge_output_tokens": 0, "ttft_ms": 260, "tpot_ms": null, "e2e_ms": 820, "retries": 2},
+    {"record_id": "op-v2-001", "request_id": "req-201", "window": "degradation", "version": "candidate", "status": "SUCCESS", "quality_status": "PASS", "input_tokens": 460, "output_tokens": 80, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 150, "tpot_ms": 25, "e2e_ms": 520, "retries": 0},
+    {"record_id": "op-v2-002", "request_id": "req-202", "window": "degradation", "version": "candidate", "status": "SUCCESS", "quality_status": "FAIL", "input_tokens": 470, "output_tokens": 90, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 160, "tpot_ms": 26, "e2e_ms": 610, "retries": 1},
+    {"record_id": "op-v2-003", "request_id": "req-203", "window": "degradation", "version": "candidate", "status": "SUCCESS", "quality_status": "PASS", "input_tokens": 450, "output_tokens": 85, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 155, "tpot_ms": 24, "e2e_ms": 550, "retries": 0},
+    {"record_id": "op-v2-004", "request_id": "req-204", "window": "degradation", "version": "candidate", "status": "TIMEOUT", "quality_status": "NOT_APPLICABLE", "input_tokens": 440, "output_tokens": 0, "judge_input_tokens": 0, "judge_output_tokens": 0, "ttft_ms": null, "tpot_ms": null, "e2e_ms": null, "retries": 2},
+    {"record_id": "op-v2-005", "request_id": "req-205", "window": "degradation", "version": "candidate", "status": "SUCCESS", "quality_status": "FAIL", "input_tokens": 480, "output_tokens": 95, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 170, "tpot_ms": 27, "e2e_ms": 570, "retries": 0},
+    {"record_id": "op-v2-006", "request_id": "req-206", "window": "degradation", "version": "candidate", "status": "SUCCESS", "quality_status": "PASS", "input_tokens": 460, "output_tokens": 85, "judge_input_tokens": 200, "judge_output_tokens": 30, "ttft_ms": 165, "tpot_ms": 25, "e2e_ms": 540, "retries": 0}
+  ],
+  "expected_recommendation": "HOLD_CANDIDATE_AND_ROLL_BACK",
+  "regression_case": {"case_id": "REG-NS-001", "source_feedback": "fb-002", "failure": "unsupported_policy_claim", "owner": "model-owner", "must_retain": ["trace_id", "model_version", "prompt_version", "evidence_summary"]}
+}

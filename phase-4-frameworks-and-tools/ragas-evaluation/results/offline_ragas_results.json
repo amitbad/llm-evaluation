@@ -1,0 +1,286 @@
+{
+  "case_count": 7,
+  "dataset_id": "northstar-ragas-offline-v1",
+  "embedding_model": null,
+  "judge_model": null,
+  "metric_variants": {
+    "answer_relevancy": "Whether the answer addresses the question, represented here by a reviewed precomputed teaching score.",
+    "context_precision_without_reference": "How much of the retrieved context is relevant to the question, using a transparent fixture label.",
+    "context_recall_reference": "Whether the retrieved contexts contain the reviewed reference-supporting passages.",
+    "faithfulness": "How many answer claims are supported by the supplied contexts."
+  },
+  "metrics": {
+    "answer_relevancy": {
+      "error": 1,
+      "mean_valid_score": 0.703,
+      "not_applicable": 0,
+      "ok": 6,
+      "planned": 7,
+      "skipped": 0,
+      "valid_denominator": 6
+    },
+    "context_precision_without_reference": {
+      "error": 0,
+      "mean_valid_score": 0.571,
+      "not_applicable": 0,
+      "ok": 7,
+      "planned": 7,
+      "skipped": 0,
+      "valid_denominator": 7
+    },
+    "context_recall_reference": {
+      "error": 0,
+      "mean_valid_score": 0.667,
+      "not_applicable": 0,
+      "ok": 6,
+      "planned": 7,
+      "skipped": 1,
+      "valid_denominator": 6
+    },
+    "faithfulness": {
+      "error": 0,
+      "mean_valid_score": 0.7,
+      "not_applicable": 2,
+      "ok": 5,
+      "planned": 7,
+      "skipped": 0,
+      "valid_denominator": 5
+    }
+  },
+  "mode": "offline_simulation",
+  "ragas_executed": false,
+  "ragas_version": null,
+  "results": [
+    {
+      "case_id": "TC01",
+      "metric": "context_precision_without_reference",
+      "reason": "1 of 2 retrieved contexts are labeled relevant",
+      "score": 0.5,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC01",
+      "metric": "faithfulness",
+      "reason": "2 of 2 fixture claims are supported",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC01",
+      "metric": "answer_relevancy",
+      "reason": "reviewed fixture score; not a live embedding or judge score",
+      "score": 0.96,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC01",
+      "metric": "context_recall_reference",
+      "reason": "1 of 1 reviewed relevant context IDs were retrieved",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC02",
+      "metric": "context_precision_without_reference",
+      "reason": "0 of 2 retrieved contexts are labeled relevant",
+      "score": 0.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC02",
+      "metric": "faithfulness",
+      "reason": "answer contains no factual claims to check",
+      "score": null,
+      "source": "offline-simulated-precomputed",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "case_id": "TC02",
+      "metric": "answer_relevancy",
+      "reason": "reviewed fixture score; not a live embedding or judge score",
+      "score": 0.62,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC02",
+      "metric": "context_recall_reference",
+      "reason": "0 of 1 reviewed relevant context IDs were retrieved",
+      "score": 0.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC03",
+      "metric": "context_precision_without_reference",
+      "reason": "2 of 2 retrieved contexts are labeled relevant",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC03",
+      "metric": "faithfulness",
+      "reason": "1 of 2 fixture claims are supported",
+      "score": 0.5,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC03",
+      "metric": "answer_relevancy",
+      "reason": "reviewed fixture score; not a live embedding or judge score",
+      "score": 0.95,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC03",
+      "metric": "context_recall_reference",
+      "reason": "2 of 2 reviewed relevant context IDs were retrieved",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC04",
+      "metric": "context_precision_without_reference",
+      "reason": "1 of 1 retrieved contexts are labeled relevant",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC04",
+      "metric": "faithfulness",
+      "reason": "1 of 1 fixture claims are supported",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC04",
+      "metric": "answer_relevancy",
+      "reason": "reviewed fixture score; not a live embedding or judge score",
+      "score": 0.18,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC04",
+      "metric": "context_recall_reference",
+      "reason": "1 of 1 reviewed relevant context IDs were retrieved",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC05",
+      "metric": "context_precision_without_reference",
+      "reason": "0 of 1 retrieved contexts are labeled relevant",
+      "score": 0.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC05",
+      "metric": "faithfulness",
+      "reason": "answer contains no factual claims to check",
+      "score": null,
+      "source": "offline-simulated-precomputed",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "case_id": "TC05",
+      "metric": "answer_relevancy",
+      "reason": "reviewed fixture score; not a live embedding or judge score",
+      "score": 0.54,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC05",
+      "metric": "context_recall_reference",
+      "reason": "0 of 1 reviewed relevant context IDs were retrieved",
+      "score": 0.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC06",
+      "metric": "context_precision_without_reference",
+      "reason": "1 of 2 retrieved contexts are labeled relevant",
+      "score": 0.5,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC06",
+      "metric": "faithfulness",
+      "reason": "0 of 2 fixture claims are supported",
+      "score": 0.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC06",
+      "metric": "answer_relevancy",
+      "reason": "simulated judge timeout in the teaching fixture",
+      "score": null,
+      "source": "offline-simulated-precomputed",
+      "status": "ERROR"
+    },
+    {
+      "case_id": "TC06",
+      "metric": "context_recall_reference",
+      "reason": "1 of 1 reviewed relevant context IDs were retrieved",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC07",
+      "metric": "context_precision_without_reference",
+      "reason": "1 of 1 retrieved contexts are labeled relevant",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC07",
+      "metric": "faithfulness",
+      "reason": "1 of 1 fixture claims are supported",
+      "score": 1.0,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC07",
+      "metric": "answer_relevancy",
+      "reason": "reviewed fixture score; not a live embedding or judge score",
+      "score": 0.97,
+      "source": "offline-simulated-precomputed",
+      "status": "OK"
+    },
+    {
+      "case_id": "TC07",
+      "metric": "context_recall_reference",
+      "reason": "reference_answer is missing",
+      "score": null,
+      "source": "offline-simulated-precomputed",
+      "status": "SKIPPED"
+    }
+  ],
+  "simulated": true,
+  "status_definition": {
+    "ERROR": "the fixture records an execution failure; no score is substituted",
+    "NOT_APPLICABLE": "the metric has no meaningful unit for this case",
+    "OK": "finite score was available in the fixture",
+    "SKIPPED": "metric prerequisites were absent"
+  }
+}

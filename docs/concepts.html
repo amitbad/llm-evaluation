@@ -505,6 +505,7 @@
       </a>
       <a href="#refusal">🚫 Refusal</a>
       <a href="#context-retention">🧠 Context Retention</a>
+      <a href="#long-context-memory">🧵 Long-Context Memory</a>
       <a href="#prompt-compression-validation">📉 Prompt Compression</a>
       <a href="#prompt-injection">
         💉 Prompt Injection
@@ -528,6 +529,14 @@
         <span class="tag tag-speed">perf</span> · Curriculum topic</a>
       <a href="master-curriculum.html#m14-t03">⏱ TPOT
         <span class="tag tag-speed">perf</span> · Curriculum topic</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Production Evaluation</div>
+      <a href="#production-evaluation">🧭 Production Evidence</a>
+      <a href="master-curriculum.html#m14-t01">🧵 Trace Completeness</a>
+      <a href="master-curriculum.html#m14-t02">📊 Weighted Drift</a>
+      <a href="master-curriculum.html#m14-t03">💸 Cost and Tail Latency</a>
     </div>
 
     <div class="nav-section">
@@ -581,6 +590,7 @@
 
     <div class="nav-section">
       <div class="nav-section-label">Evaluation Frameworks</div>
+      <a href="#ragas-evaluation">🧪 RAGAS Evaluation</a>
       <a href="#metric-calibration">📐 Metric Calibration</a>
       <a href="#framework-pass-fail">✅ Framework Pass/Fail</a>
       <a href="#refusal-handling">⊘ Refusal Handling</a>
@@ -588,6 +598,7 @@
 
     <div class="nav-section">
       <div class="nav-section-label">Agents &amp; Evaluation</div>
+      <a href="#mcp-evaluation">🔌 MCP Evaluation</a>
       <a href="#trajectory-evaluation">
         🔁 Trajectory Evaluation
         <span class="tag tag-behav">phase 3</span>
@@ -899,6 +910,56 @@
         cover both directions.</div>
     </div>
 
+    <!-- Long-Context Evidence and Memory -->
+    <div class="concept" id="long-context-memory">
+      <div class="concept-header">
+        <div class="concept-icon icon-behav">🧵</div>
+        <div>
+          <h3 class="concept-title">Long-Context Evidence and Memory</h3>
+          <div class="concept-subtitle">M16-T03 · Retrieval, Recall and Memory</div>
+        </div>
+      </div>
+
+      <div class="simple">
+        Test whether a system can find and use a known fact without confusing
+        <strong>context recall</strong> with application-managed persistence.
+      </div>
+
+      <p class="detail">Needle-in-a-haystack tests place the same known fact at
+        controlled positions among distractors. Position and context-length
+        slices keep their own denominators. A memory test separately records
+        save, update, expiry, deletion, scope and provenance. A later session
+        can use a memory record only when the application retrieves and
+        authorizes it; a model context window does not automatically persist
+        across sessions.</p>
+
+      <div class="example-block">
+        <div class="example-label label-good">PASS — controlled evidence</div>
+        <div class="example-content">
+          <span class="u">Question:</span> What is the Northstar refund window?<br>
+          <span class="g">Expected: 30 calendar days from purchase with a valid receipt.</span><br>
+          <span class="g">✓ Record target position, context length, delivered evidence and normalized recall.</span>
+        </div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-label label-bad">FAIL — false memory or wrong slice</div>
+        <div class="example-content">
+          <span class="u">Context:</span> Southstar has a 14-day rule; Northstar is requested.<br>
+          <span class="b">Bot: Northstar allows 14 days.</span><br>
+          <span class="b">✗ Similar-entity confusion is a conflict failure, not proof of a context-window limit.</span>
+        </div>
+      </div>
+
+      <div class="why-matters">Keep exact recall, normalized recall,
+        unsupported-fabrication rate, position, length, memory lifecycle and
+        conflict handling visible as separate metrics. An LLM judge may score
+        semantic paraphrases after calibration, but it can approve unsupported
+        answers or reject valid wording and is not unquestionable ground truth.
+        <a href="master-curriculum.html#m16-t03">Practice the offline M16-T03 packet</a>.
+      </div>
+    </div>
+
     <!-- Prompt Compression Validation -->
     <div class="concept" id="prompt-compression-validation">
       <div class="concept-header">
@@ -1000,11 +1061,67 @@
     <!-- ════════════════════════════════════════════════════════════════════════ -->
     <div class="section-divider">
       <div class="section-divider-line"></div>
+      <h2 class="section-divider-label">Production Evaluation</h2>
+      <div class="section-divider-line"></div>
+    </div>
+
+    <div class="concept" id="production-evaluation">
+      <div class="concept-header">
+        <div class="concept-icon icon-ground">🧭</div>
+        <div>
+          <h3 class="concept-title">Production Evidence</h3>
+          <div class="concept-subtitle">Production Engineering · M14-T01/T02/T03</div>
+        </div>
+      </div>
+      <div class="simple">A production decision is a chain of evidence, not one dashboard number.</div>
+      <p class="detail">Trace completeness tells you whether the execution can be reconstructed.
+        Sampling and weighting tell you whether the observed population answers the question.
+        Human feedback and versioned regression cases tell you whether a suspected failure is
+        confirmed. TTFT, TPOT, tail latency, cost and error budgets tell you what the system
+        can sustain. Keep these dimensions separate before combining them into a release or
+        operational decision.</p>
+      <p class="detail">The M14 offline packet uses synthetic records with shared trace,
+        session, request, model and prompt identifiers. It includes missing spans, broken
+        parents, telemetry delivery errors, delayed labels, composition-only mix shift,
+        within-slice degradation, missing timings and failed requests. <strong>FAIL</strong>,
+        <strong>ERROR</strong>, <strong>SKIPPED</strong> and <strong>NOT_APPLICABLE</strong>
+        are not silently converted to zero.</p>
+      <div class="why-matters"><a href="lesson-m14-t01.html">Open M14 trace lab</a> ·
+        <a href="lesson-m14-t02.html">Open M14 monitoring lab</a> ·
+        <a href="lesson-m14-t03.html">Open M14 operations lab</a> ·
+        <a href="master-curriculum.html#m14">View Point 5 curriculum</a></div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════════════ -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
       <h2 class="section-divider-label">Agents &amp; Evaluation</h2>
       <div class="section-divider-line"></div>
     </div>
 
     <!-- Trajectory Evaluation -->
+    <div class="concept" id="mcp-evaluation">
+      <div class="concept-header">
+        <div class="concept-icon icon-ground">🔌</div>
+        <div>
+          <h3 class="concept-title">MCP Evaluation</h3>
+          <div class="concept-subtitle">Agents &amp; Evaluation · M10-T04</div>
+        </div>
+      </div>
+      <div class="simple">Evaluate the protocol boundary and the agent using it as separate evidence.</div>
+      <p class="detail">An MCP host owns application policy, a client negotiates and calls a server,
+        and a server advertises tools, resources and prompts. Test discovery, names, descriptions,
+        input schemas, structured results, permission boundaries, session and transport failures,
+        and the agent's interpretation of returned evidence independently.</p>
+      <p class="detail">The M10-T04 offline lab uses a declared <code>2025-06-18</code> fixture
+        contract and standard-library mock. <strong>PASS</strong>, <strong>FAIL</strong>,
+        <strong>ERROR</strong> and <strong>SKIPPED</strong> remain distinct. The mock validates
+        the evaluation workflow; it does not prove full MCP SDK interoperability.</p>
+      <div class="why-matters"><a href="lesson-m10-t04.html">Open M10-T04 MCP Evaluation</a> ·
+        <a href="master-curriculum.html#m10-t04">View the curriculum topic</a> ·
+        <a href="test12.html">Compare the underlying agent tool contract</a></div>
+    </div>
+
     <div class="concept" id="trajectory-evaluation">
       <div class="concept-header">
         <div class="concept-icon icon-behav">🔁</div>
@@ -1330,6 +1447,41 @@
       RAGAS and DeepEval can measure similar qualities with different inputs, rules and judge prompts.
       Check what each score measures, which requests returned a valid score and which could not be evaluated.
     </p>
+
+    <!-- RAGAS Evaluation -->
+    <div class="concept" id="ragas-evaluation">
+      <div class="concept-header">
+        <div class="concept-icon icon-ground">🧪</div>
+        <div>
+          <h3 class="concept-title">RAGAS Evaluation</h3>
+          <div class="concept-subtitle">Evaluation Frameworks · Test 10</div>
+        </div>
+      </div>
+
+      <div class="simple">
+        RAGAS evaluates retrieved evidence and generated answers with
+        metric-specific inputs, judges and sometimes embeddings.
+      </div>
+
+      <p class="detail">Context precision asks whether retrieved passages are
+        useful and ranked well. Faithfulness checks answer claims against the
+        supplied context. Answer relevancy checks whether the answer addresses
+        the question and may use generated questions plus embeddings.
+        Reference-based variants require a reviewed reference answer; a
+        missing prerequisite is SKIPPED, not a zero.</p>
+
+      <p class="detail">The standalone Test 10 lab uses a standard-library
+        offline fixture with explicit <strong>OK</strong>, <strong>ERROR</strong>,
+        <strong>SKIPPED</strong> and <strong>NOT_APPLICABLE</strong> states.
+        Its numbers are simulated teaching values, not live RAGAS scores. A
+        pinned RAGAS 0.3.9 adapter is documented separately for approved live
+        runs.</p>
+
+      <div class="why-matters"><a href="test10.html">Open the standalone Test 10 lesson</a> ·
+        <a href="master-curriculum.html#m09-t02">Compare RAGAS and DeepEval in M09-T02</a>.
+        Keep metric variants, judge/embedding versions, errors and denominators
+        visible before comparing scores.</div>
+    </div>
 
     <!-- Metric Calibration -->
     <div class="concept" id="metric-calibration">
