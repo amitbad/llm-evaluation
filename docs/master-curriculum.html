@@ -69,12 +69,46 @@ summary::before { content:""; width:.45rem; height:.45rem; margin-right:.15rem; 
   border-width:0 2px 2px 0; flex:none; transform:rotate(-45deg); align-self:center; }
 details[open] > summary::before { transform:rotate(45deg); }
 summary:hover { background:#edf5f3; border-radius:.55rem; }
-.stage { margin-bottom:.8rem; }
-.stage > summary { background:var(--soft); padding:.8rem .95rem; }
-.stage-title { font-size:1.13rem; }
-.stage-body,.module-body,.topic-body { padding:.25rem .85rem .85rem; }
-.module { margin-top:.65rem; }
-.topic { margin-top:.55rem; }
+
+/* ── Filter box: compact by default, advanced panel inside a <details> ── */
+.filter-box { padding:.7rem .95rem .6rem; }
+.filter-simple { display:flex; gap:.55rem; align-items:center; flex-wrap:wrap; }
+.filter-simple input[type=search] { flex:1 1 14rem; min-height:2.4rem; padding:.38rem .6rem; }
+.filter-simple button { min-height:2.4rem; padding:.38rem .7rem; white-space:nowrap; }
+.filter-advanced { margin-top:.6rem; border:0; background:transparent; padding:0; }
+.filter-advanced > summary { padding:.3rem 0; font-size:.88rem; color:var(--accent); background:transparent; border-radius:0; }
+.filter-advanced > summary:hover { background:transparent; }
+.filter-advanced > summary::before { width:.35rem; height:.35rem; }
+.filter-advanced-body { padding:.55rem 0 .2rem; }
+#matches { margin-left:auto; color:var(--muted); font-size:.88rem; }
+
+/* ── Stage: plain section divider, no box ── */
+.stage { margin:1.1rem 0 0; border:0 !important; background:transparent !important; overflow:visible; }
+.stage > summary { background:transparent !important; padding:.45rem 0 .55rem !important;
+  border-radius:0 !important; border-bottom:2px solid var(--accent); }
+.stage > summary:hover { background:transparent !important; }
+.stage-title { font-size:1.05rem; font-weight:800; letter-spacing:.01em; color:var(--ink); }
+.stage-body { padding:.65rem 0 0 !important; display:grid; gap:.75rem; }
+
+/* ── Module: clear card with accent left border ── */
+.module { margin-top:0 !important; border:1px solid var(--line) !important;
+  border-left:4px solid var(--accent) !important; border-radius:.75rem !important;
+  background:var(--surface) !important; }
+.module > summary { padding:.8rem .95rem !important; background:var(--surface) !important; }
+.module > summary:hover { background:var(--soft) !important; border-radius:.75rem !important; }
+.module > summary .item-id { display:inline-flex; align-items:center; padding:.06rem .4rem;
+  border-radius:999px; background:var(--soft); font-size:.78rem; font-weight:760;
+  margin-inline-end:.4rem; color:var(--accent); }
+.module-body { padding:.15rem .95rem .85rem !important; }
+
+/* ── Topic: lightweight row, no card border ── */
+.topic { margin-top:0 !important; border:0 !important; border-top:1px solid var(--line) !important;
+  border-radius:0 !important; background:transparent !important; }
+.topic > summary { padding:.65rem 0 !important; background:transparent !important; }
+.topic > summary:hover { background:transparent !important; }
+.topic > summary .item-id { font-size:.78rem; color:var(--muted); font-weight:700; }
+.topic-body { padding:.1rem 0 .85rem 1rem !important; border-left:2px solid var(--line); margin-left:.15rem; }
+
 .item-title { flex:1 1 18rem; overflow-wrap:anywhere; }
 .item-id { font-size:.85em; color:var(--accent); white-space:nowrap; margin-right:.2rem; }
 .topic-meta,.module-progress,.track { color:var(--muted); font-size:.9rem; }
@@ -98,13 +132,14 @@ summary:hover { background:#edf5f3; border-radius:.55rem; }
   .stage-body,.module-body,.topic-body { padding-inline:.6rem; }
   #tabs a { padding:.4rem; }
   #matches { margin-left:0; }
+  .filter-simple { flex-direction:column; align-items:stretch; }
 }
 @media (max-width:360px) {
   .selects { grid-template-columns:1fr; }
 }
 @media print {
   @page { margin:15mm; }
-  body, .hero, th, details, .stage > summary, .time-list div { background:#fff; color:#000; }
+  body, .hero, th, details, .time-list div { background:#fff; color:#000; }
   .shell { width:100%; }
   .hero { padding:0 0 .7rem; border-bottom:1px solid #000; }
   .hero p, .track, .time-list dt, .item-id, .topic-meta { color:#000; }
@@ -445,155 +480,6 @@ body.academy-lesson { font-family:system-ui,sans-serif!important; min-width:0; }
 .academy-page .mode-action { background:#224b9e; color:#fff; }
 .academy-page .mode-action:hover { background:#173576; }
 
-/* Curriculum hierarchy cleanup: stages act as separators, modules act as cards, topics act as rows. */
-.academy-page .curriculum-heading {
-  padding:.7rem .95rem;
-  margin-bottom:.55rem;
-  box-shadow:none;
-}
-.academy-page .study-mode-picker {
-  margin-bottom:.75rem;
-}
-.academy-page .complete-strands {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:.55rem;
-  margin:.45rem 0 .7rem;
-}
-.academy-page .complete-strands a {
-  display:grid;
-  gap:.15rem;
-  padding:.6rem .75rem;
-  border:1px solid var(--stroke);
-  border-radius:.7rem;
-  box-shadow:none;
-}
-.academy-page .complete-strands strong {
-  font-size:.95rem;
-}
-.academy-page .complete-strands span {
-  color:var(--secondary);
-  font-size:.84rem;
-  line-height:1.35;
-}
-.academy-page .filter-box {
-  margin:.8rem 0 1rem;
-  padding:.8rem .95rem;
-  border-radius:.75rem;
-  background:linear-gradient(180deg,var(--surface),var(--panel));
-  box-shadow:none;
-}
-.academy-page .stage {
-  margin:1rem 0 0;
-  border:0;
-  background:transparent;
-  overflow:visible;
-}
-.academy-page .stage > summary {
-  padding:.5rem 0 .65rem;
-  background:transparent;
-  border-radius:0;
-  border-bottom:1px solid var(--stroke);
-}
-.academy-page .stage > summary:hover {
-  background:transparent;
-}
-.academy-page .stage-title {
-  font-size:1.04rem;
-  font-weight:780;
-  letter-spacing:-.01em;
-}
-.academy-page .stage-body {
-  display:grid;
-  gap:.8rem;
-  padding:.7rem 0 0;
-}
-.academy-page .module {
-  margin-top:0;
-  border:1px solid var(--stroke);
-  border-inline-start:.35rem solid var(--blue);
-  border-radius:.85rem;
-  background:var(--surface);
-  box-shadow:none;
-  overflow:hidden;
-}
-.academy-page .stage:nth-of-type(2) .module,
-.academy-page .stage:nth-of-type(4) .module {
-  border-inline-start-color:var(--cyan);
-}
-.academy-page .stage:nth-of-type(3) .module,
-.academy-page .stage:nth-of-type(5) .module {
-  border-inline-start-color:var(--violet);
-}
-.academy-page .module > summary {
-  padding:.85rem .95rem;
-  gap:.35rem .85rem;
-  background:var(--surface);
-}
-.academy-page .module > summary:hover {
-  background:color-mix(in srgb,var(--panel) 72%,var(--surface));
-  border-radius:0;
-}
-.academy-page .module > summary .item-id {
-  display:inline-flex;
-  align-items:center;
-  padding:.08rem .42rem;
-  border-radius:999px;
-  background:var(--blue-wash);
-  font-size:.78rem;
-  font-weight:760;
-  margin-inline-end:.35rem;
-}
-.academy-page .module-body {
-  display:grid;
-  gap:.7rem;
-  padding:.1rem .95rem .95rem;
-}
-.academy-page .module-body > .track {
-  margin:0;
-  color:var(--secondary);
-  font-size:.8rem;
-  font-weight:720;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-}
-.academy-page .module-body > .field-list > div {
-  margin:.3rem 0;
-}
-.academy-page .topic {
-  margin-top:0;
-  border:0;
-  border-top:1px solid color-mix(in srgb,var(--stroke) 82%, transparent);
-  border-radius:0;
-  background:transparent;
-}
-.academy-page .topic:first-of-type {
-  border-top:0;
-}
-.academy-page .topic > summary {
-  padding:.75rem 0;
-}
-.academy-page .topic > summary:hover {
-  background:transparent;
-}
-.academy-page .topic > summary .item-id {
-  color:var(--secondary);
-  font-size:.78rem;
-  font-weight:720;
-}
-.academy-page .topic-body {
-  padding:0 0 .9rem .95rem;
-  margin-left:.15rem;
-  border-left:2px solid var(--stroke);
-}
-.academy-page .topic-controls {
-  padding:.05rem 0 .55rem;
-  border-top:0;
-}
-.academy-page .topic-meta,
-.academy-page .module-progress {
-  font-size:.84rem;
-}
 .study-breadcrumb ol { display:flex; flex-wrap:wrap; gap:.1rem .45rem; list-style:none; padding:0; margin:0 0 .2rem;
   font-size:.9rem; line-height:1.35; }
 .study-breadcrumb li { margin:0; }
@@ -1881,14 +1767,19 @@ unavailable GET /fixture/refund 503 REQUEST_ERROR
 <p><a href="#roadmap-full">Open the full dependency roadmap</a></p>
 <p id="return-to-plan" hidden><a href="#quick">Return to Quick Learning</a></p>
 <div id="filters" class="js-control filter-box" hidden>
-  <label for="search">Search topics<input id="search" type="search" placeholder="Try confidence intervals"></label>
-  <div class="selects"><label for="difficulty">Difficulty<select id="difficulty"><option value="">All</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></label><label for="subject">Subject area<select id="subject"><option value="">All</option><option>Agents</option><option>Dataset Engineering</option><option>Foundations</option><option>Frameworks</option><option>Judges</option><option>Production Engineering</option><option>RAG</option><option>Red Teaming</option><option>Safety</option><option>Specialization</option><option>Statistics</option><option>Techniques</option></select></label><label for="status">Implementation status<select id="status"><option value="">All</option><option>Reusable</option><option>Needs Improvement</option><option>Needs Correction</option><option>New</option><option>Not Assessed</option></select></label><label for="track">Core or elective<select id="track"><option value="">All</option><option>Core</option><option>Elective</option></select></label></div>
-  <div class="actions">
+  <div class="filter-simple">
+    <input id="search" type="search" placeholder="Search topics…" aria-label="Search topics">
     <button type="button" id="expand">Expand all</button>
     <button type="button" id="collapse">Collapse all</button>
-    <button type="button" id="clear-filters">Clear filters</button>
+    <button type="button" id="clear-filters">Clear</button>
     <output id="matches" aria-live="polite"></output>
   </div>
+  <details class="filter-advanced">
+    <summary>Advanced search</summary>
+    <div class="filter-advanced-body">
+      <div class="selects"><label for="difficulty">Difficulty<select id="difficulty"><option value="">All</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></label><label for="subject">Subject area<select id="subject"><option value="">All</option><option>Agents</option><option>Dataset Engineering</option><option>Foundations</option><option>Frameworks</option><option>Judges</option><option>Production Engineering</option><option>RAG</option><option>Red Teaming</option><option>Safety</option><option>Specialization</option><option>Statistics</option><option>Techniques</option></select></label><label for="status">Implementation status<select id="status"><option value="">All</option><option>Reusable</option><option>Needs Improvement</option><option>Needs Correction</option><option>New</option><option>Not Assessed</option></select></label><label for="track">Core or elective<select id="track"><option value="">All</option><option>Core</option><option>Elective</option></select></label></div>
+    </div>
+  </details>
 </div><details class="stage" open>
   <summary><span class="stage-title">Beginner</span><span class="topic-meta">3 modules · 36h 30m</span></summary>
   <div class="stage-body"><details class="module" id="m01">

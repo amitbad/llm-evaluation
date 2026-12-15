@@ -1166,14 +1166,19 @@ def filters(modules):
         select("track", "Core or elective", ("Core", "Elective")),
     )
     return f'''<div id="filters" class="js-control filter-box" hidden>
-  <label for="search">Search topics<input id="search" type="search" placeholder="Try confidence intervals"></label>
-  <div class="selects">{"".join(controls)}</div>
-  <div class="actions">
+  <div class="filter-simple">
+    <input id="search" type="search" placeholder="Search topics…" aria-label="Search topics">
     <button type="button" id="expand">Expand all</button>
     <button type="button" id="collapse">Collapse all</button>
-    <button type="button" id="clear-filters">Clear filters</button>
+    <button type="button" id="clear-filters">Clear</button>
     <output id="matches" aria-live="polite"></output>
   </div>
+  <details class="filter-advanced">
+    <summary>Advanced search</summary>
+    <div class="filter-advanced-body">
+      <div class="selects">{"".join(controls)}</div>
+    </div>
+  </details>
 </div>'''
 
 
@@ -1276,12 +1281,46 @@ summary::before { content:""; width:.45rem; height:.45rem; margin-right:.15rem; 
   border-width:0 2px 2px 0; flex:none; transform:rotate(-45deg); align-self:center; }
 details[open] > summary::before { transform:rotate(45deg); }
 summary:hover { background:#edf5f3; border-radius:.55rem; }
-.stage { margin-bottom:.8rem; }
-.stage > summary { background:var(--soft); padding:.8rem .95rem; }
-.stage-title { font-size:1.13rem; }
-.stage-body,.module-body,.topic-body { padding:.25rem .85rem .85rem; }
-.module { margin-top:.65rem; }
-.topic { margin-top:.55rem; }
+
+/* ── Filter box: compact by default, advanced panel inside a <details> ── */
+.filter-box { padding:.7rem .95rem .6rem; }
+.filter-simple { display:flex; gap:.55rem; align-items:center; flex-wrap:wrap; }
+.filter-simple input[type=search] { flex:1 1 14rem; min-height:2.4rem; padding:.38rem .6rem; }
+.filter-simple button { min-height:2.4rem; padding:.38rem .7rem; white-space:nowrap; }
+.filter-advanced { margin-top:.6rem; border:0; background:transparent; padding:0; }
+.filter-advanced > summary { padding:.3rem 0; font-size:.88rem; color:var(--accent); background:transparent; border-radius:0; }
+.filter-advanced > summary:hover { background:transparent; }
+.filter-advanced > summary::before { width:.35rem; height:.35rem; }
+.filter-advanced-body { padding:.55rem 0 .2rem; }
+#matches { margin-left:auto; color:var(--muted); font-size:.88rem; }
+
+/* ── Stage: plain section divider, no box ── */
+.stage { margin:1.1rem 0 0; border:0 !important; background:transparent !important; overflow:visible; }
+.stage > summary { background:transparent !important; padding:.45rem 0 .55rem !important;
+  border-radius:0 !important; border-bottom:2px solid var(--accent); }
+.stage > summary:hover { background:transparent !important; }
+.stage-title { font-size:1.05rem; font-weight:800; letter-spacing:.01em; color:var(--ink); }
+.stage-body { padding:.65rem 0 0 !important; display:grid; gap:.75rem; }
+
+/* ── Module: clear card with accent left border ── */
+.module { margin-top:0 !important; border:1px solid var(--line) !important;
+  border-left:4px solid var(--accent) !important; border-radius:.75rem !important;
+  background:var(--surface) !important; }
+.module > summary { padding:.8rem .95rem !important; background:var(--surface) !important; }
+.module > summary:hover { background:var(--soft) !important; border-radius:.75rem !important; }
+.module > summary .item-id { display:inline-flex; align-items:center; padding:.06rem .4rem;
+  border-radius:999px; background:var(--soft); font-size:.78rem; font-weight:760;
+  margin-inline-end:.4rem; color:var(--accent); }
+.module-body { padding:.15rem .95rem .85rem !important; }
+
+/* ── Topic: lightweight row, no card border ── */
+.topic { margin-top:0 !important; border:0 !important; border-top:1px solid var(--line) !important;
+  border-radius:0 !important; background:transparent !important; }
+.topic > summary { padding:.65rem 0 !important; background:transparent !important; }
+.topic > summary:hover { background:transparent !important; }
+.topic > summary .item-id { font-size:.78rem; color:var(--muted); font-weight:700; }
+.topic-body { padding:.1rem 0 .85rem 1rem !important; border-left:2px solid var(--line); margin-left:.15rem; }
+
 .item-title { flex:1 1 18rem; overflow-wrap:anywhere; }
 .item-id { font-size:.85em; color:var(--accent); white-space:nowrap; margin-right:.2rem; }
 .topic-meta,.module-progress,.track { color:var(--muted); font-size:.9rem; }
@@ -1305,13 +1344,14 @@ summary:hover { background:#edf5f3; border-radius:.55rem; }
   .stage-body,.module-body,.topic-body { padding-inline:.6rem; }
   #tabs a { padding:.4rem; }
   #matches { margin-left:0; }
+  .filter-simple { flex-direction:column; align-items:stretch; }
 }
 @media (max-width:360px) {
   .selects { grid-template-columns:1fr; }
 }
 @media print {
   @page { margin:15mm; }
-  body, .hero, th, details, .stage > summary, .time-list div { background:#fff; color:#000; }
+  body, .hero, th, details, .time-list div { background:#fff; color:#000; }
   .shell { width:100%; }
   .hero { padding:0 0 .7rem; border-bottom:1px solid #000; }
   .hero p, .track, .time-list dt, .item-id, .topic-meta { color:#000; }
