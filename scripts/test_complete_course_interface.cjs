@@ -15,7 +15,10 @@ test("complete course overview renders one compact card per module with start ac
 });
 
 test("complete course sidebar lists all modules and lessons", () => {
+  assert.match(html, /id="academy-sidebar-main"/);
   assert.match(html, /id="complete-sidebar"/);
+  assert.match(html, /mainSidebar\.hidden = detailMode/);
+  assert.match(html, /courseSidebar\.hidden = !detailMode/);
   assert.equal((html.match(/data-complete-module="M\d{2}"/g) || []).length, 18);
   assert.equal((html.match(/data-complete-lesson-link="M\d{2}-T\d{2}"/g) || []).length, 54);
   assert.match(html, /data-complete-module-link="M01"/);

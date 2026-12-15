@@ -1,5 +1,8 @@
 "use strict";
 
+const mainSidebar = document.getElementById("academy-sidebar-main");
+const courseSidebar = document.getElementById("complete-sidebar");
+
 const guidedLearning = (() => {
   const data = curriculum;
   const catalog = document.getElementById("quick-catalog");
@@ -227,7 +230,7 @@ const guidedLearning = (() => {
 const completeCourse = (() => {
   const data = curriculum;
   const shell = document.getElementById("complete-course");
-  if (!shell) return {resolve: () => null, show: () => null, applyFilters() {}, expandAll() {}};
+  if (!shell) return {resolve: () => null, show: () => null, applyFilters() {}, expandAll() {}, hideDrawer() {}};
   const templates = document.getElementById("complete-course-templates");
   const overview = document.getElementById("complete-overview");
   const moduleView = document.getElementById("complete-module-view");

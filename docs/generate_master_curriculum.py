@@ -875,6 +875,27 @@ def complete_sidebar(stages):
     return "".join(groups)
 
 
+def complete_sidebar_shell(stages):
+    sections = "".join(
+        f'<a href="#{key}" data-complete-section-link="{key}">{label}</a>'
+        for key, label, _, _ in ACADEMY_NAVIGATION if key != "detail"
+    )
+    return f'''<aside id="complete-sidebar" class="complete-sidebar" aria-label="Complete Course navigation" hidden>
+    <div class="complete-sidebar-header">
+      <div>
+        <p class="complete-sidebar-kicker">Complete Course</p>
+        <h3>Module navigation</h3>
+      </div>
+      <button type="button" id="complete-nav-close" class="js-control complete-nav-close" hidden aria-label="Close course navigation">×</button>
+    </div>
+    <div class="complete-sidebar-scroll">{complete_sidebar(stages)}</div>
+    <section class="complete-sidebar-secondary" aria-label="Other academy sections">
+      <h3>Other sections</h3>
+      <nav>{sections}</nav>
+    </section>
+  </aside>'''
+
+
 def complete_cards(stages):
     cards = []
     for stage_name, modules in stages.items():
@@ -898,17 +919,7 @@ def complete_view(data, stages, filters_markup, template_markup):
     modules = [module for group in stages.values() for module in group]
     core, all_topics = data["paths"]["A"], data["paths"]["G"]
     return f'''<div id="complete-course" class="complete-course">
-  <button type="button" id="complete-nav-open" class="js-control complete-nav-open" hidden aria-controls="complete-sidebar" aria-expanded="false">Course navigation</button>
-  <aside id="complete-sidebar" class="complete-sidebar" aria-label="Complete Course navigation">
-    <div class="complete-sidebar-header">
-      <div>
-        <p class="complete-sidebar-kicker">Complete Course</p>
-        <h3>Course navigation</h3>
-      </div>
-      <button type="button" id="complete-nav-close" class="js-control complete-nav-close" hidden aria-label="Close course navigation">×</button>
-    </div>
-    <div class="complete-sidebar-scroll">{complete_sidebar(stages)}</div>
-  </aside>
+  <button type="button" id="complete-nav-open" class="js-control complete-nav-open" hidden aria-controls="complete-sidebar" aria-expanded="false">Module navigation</button>
   <div id="complete-sidebar-backdrop" class="complete-sidebar-backdrop" hidden></div>
   <div class="complete-main">
     <section id="complete-overview" class="complete-overview">
@@ -1231,10 +1242,11 @@ def render(title, sections, stages, data, experiment_catalog):
 {academy_header(embedded=True)}
 <div class="academy-wrap academy-layout">
   <div class="academy-sidebar-column">
-    <details class="academy-sidebar" open>
+    <details id="academy-sidebar-main" class="academy-sidebar" open>
       {ACADEMY_MENU}
       <nav id="tabs" aria-label="Curriculum views">{academy_navigation()}</nav>
     </details>
+    {complete_sidebar_shell(stages)}
     <aside class="navigator-dock" aria-label="Learning Navigator" hidden>
       <button type="button" id="navigator-launch" aria-label="Learning Navigator" aria-haspopup="dialog" aria-controls="navigator-dialog">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -1688,6 +1700,12 @@ function activate(tab) {
     if (link.hash === tab.hash) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
+  const detailMode = tab.hash === "#detail";
+  const mainSidebar = document.getElementById("academy-sidebar-main");
+  const courseSidebar = document.getElementById("complete-sidebar");
+  if (mainSidebar) mainSidebar.hidden = detailMode;
+  if (courseSidebar) courseSidebar.hidden = !detailMode;
+  if (!detailMode) globalThis.completeCourse?.hideDrawer?.();
   document.dispatchEvent(new CustomEvent("curriculum-tab", {detail: tab.hash}));
 }
 

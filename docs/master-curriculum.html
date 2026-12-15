@@ -911,12 +911,17 @@ body.academy-lesson { font-family:system-ui,sans-serif!important; min-width:0; }
   margin-left: 0.25rem;
 }
 
-.academy-page #detail .complete-course { display:grid; grid-template-columns:minmax(16rem,18rem) minmax(0,1fr); gap:1rem; align-items:start; }
+.academy-page #detail .complete-course { display:block; }
 .academy-page #detail .complete-nav-open { display:none; }
-.academy-page #detail .complete-sidebar { position:sticky; top:5rem; max-height:calc(100vh - 6rem); overflow:hidden; border:1px solid var(--stroke); border-radius:.85rem; background:var(--surface); }
-.academy-page #detail .complete-sidebar-header { display:flex; align-items:start; justify-content:space-between; gap:.75rem; padding:.85rem .9rem; border-bottom:1px solid var(--stroke); }
-.academy-page #detail .complete-sidebar-kicker,.academy-page #detail .complete-overview-kicker,.academy-page #detail .complete-module-kicker { margin:0 0 .2rem; color:var(--blue); font-size:.82rem; font-weight:760; text-transform:uppercase; letter-spacing:.04em; }
-.academy-page #detail .complete-sidebar-scroll { max-height:calc(100vh - 11rem); overflow:auto; padding:.75rem; }
+.academy-page .complete-sidebar { border:1px solid var(--stroke); border-radius:.85rem; background:var(--surface); }
+.academy-page .complete-sidebar-header { display:flex; align-items:start; justify-content:space-between; gap:.75rem; padding:.85rem .9rem; border-bottom:1px solid var(--stroke); }
+.academy-page .complete-sidebar-kicker,.academy-page #detail .complete-overview-kicker,.academy-page #detail .complete-module-kicker { margin:0 0 .2rem; color:var(--blue); font-size:.82rem; font-weight:760; text-transform:uppercase; letter-spacing:.04em; }
+.academy-page .complete-sidebar-scroll { max-height:calc(100vh - 17rem); overflow:auto; padding:.75rem; }
+.academy-page .complete-sidebar-secondary { padding:.75rem .9rem .9rem; border-top:1px solid var(--stroke); }
+.academy-page .complete-sidebar-secondary h3 { margin:0 0 .45rem; font-size:.82rem; color:var(--secondary); text-transform:uppercase; letter-spacing:.04em; }
+.academy-page .complete-sidebar-secondary nav { display:grid; gap:.2rem; }
+.academy-page .complete-sidebar-secondary a { display:block; padding:.35rem .45rem; border-radius:.4rem; color:var(--secondary); text-decoration:none; font-size:.86rem; font-weight:650; }
+.academy-page .complete-sidebar-secondary a:hover { background:var(--blue-wash); color:var(--blue); }
 .academy-page #detail .complete-nav-stage + .complete-nav-stage { margin-top:1rem; }
 .academy-page #detail .complete-nav-stage h3 { margin:0 0 .4rem; font-size:.84rem; color:var(--secondary); text-transform:uppercase; letter-spacing:.04em; }
 .academy-page #detail .complete-nav-stage-list,.academy-page #detail .complete-nav-lessons,.academy-page #detail .complete-module-card-stats,.academy-page #detail .complete-module-stats { list-style:none; padding:0; margin:0; }
@@ -958,14 +963,13 @@ body.academy-lesson { font-family:system-ui,sans-serif!important; min-width:0; }
 .academy-page #detail .complete-lesson-layout { align-items:start; }
 .academy-page #detail #complete-lesson-material { min-width:0; }
 .academy-page #detail .complete-sidebar-backdrop { position:fixed; inset:0; background:rgba(10,18,35,.58); z-index:10; }
-.academy-page #detail .complete-nav-close { display:none; }
+.academy-page .complete-nav-close { display:none; }
 @media (max-width:960px) {
-  .academy-page #detail .complete-course { grid-template-columns:minmax(0,1fr); }
   .academy-page #detail .complete-nav-open { display:inline-flex; margin-bottom:.75rem; }
-  .academy-page #detail .complete-sidebar { position:fixed; inset:0 auto 0 0; width:min(22rem,calc(100vw - 2rem)); max-height:none; height:100vh; transform:translateX(-105%); transition:transform .18s ease; z-index:11; top:0; border-radius:0 .85rem .85rem 0; }
-  .academy-page #detail .complete-sidebar.is-open { transform:translateX(0); }
-  .academy-page #detail .complete-nav-close { display:inline-flex; }
-  .academy-page #detail .complete-sidebar-scroll { max-height:calc(100vh - 4.5rem); }
+  .academy-page .complete-sidebar { position:fixed; inset:0 auto 0 0; width:min(22rem,calc(100vw - 2rem)); max-height:none; height:100vh; transform:translateX(-105%); transition:transform .18s ease; z-index:11; top:0; border-radius:0 .85rem .85rem 0; }
+  .academy-page .complete-sidebar.is-open { transform:translateX(0); }
+  .academy-page .complete-nav-close { display:inline-flex; }
+  .academy-page .complete-sidebar-scroll { max-height:calc(100vh - 8.5rem); }
 }
 @media (max-width:640px) {
   .academy-page #detail .complete-overview,.academy-page #detail .complete-module-view,.academy-page #detail .complete-lesson-view { padding:.85rem; }
@@ -1096,7 +1100,8 @@ body.academy-lesson { font-family:system-ui,sans-serif!important; min-width:0; }
   .topic-controls select { min-height:2.25rem; padding-block:.22rem; }
   .academy-layout:has(> .academy-sidebar-column > .academy-sidebar:not([open])) { grid-template-columns:2.85rem minmax(0,1fr); }
   .academy-sidebar-column { position:sticky; inset-block-start:5rem; display:flex; flex-direction:column; gap:.55rem; }
-  .academy-sidebar-column > .academy-sidebar { position:static; }
+  .academy-sidebar-column > .academy-sidebar,.academy-sidebar-column > .complete-sidebar { position:static; }
+.academy-sidebar-column:has(> .complete-sidebar:not([hidden])) > .navigator-dock { display:none; }
   .academy-sidebar-column:has(> .navigator-dock:not([hidden])) {
     height:calc(100vh - 6rem); height:calc(100dvh - 6rem);
   }
@@ -1270,7 +1275,7 @@ body.academy-reference { display:block; }
 </div></header>
 <div class="academy-wrap academy-layout">
   <div class="academy-sidebar-column">
-    <details class="academy-sidebar" open>
+    <details id="academy-sidebar-main" class="academy-sidebar" open>
       <summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
 stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="menu-label">Course navigation</span></summary>
       <nav id="tabs" aria-label="Curriculum views"><a id="tab-quick" href="#quick"><svg class="academy-nav-icon" data-icon="zap" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7V2Z"/></svg>Quick Learning</a>
@@ -1279,6 +1284,128 @@ stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></s
 <a id="tab-overview" href="#overview"><svg class="academy-nav-icon" data-icon="graduation-cap" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></svg>About the Course</a>
 <a id="tab-resources" href="#resources"><svg class="academy-nav-icon" data-icon="folder-open" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V6a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v2M3 20h16l3-10H6L3 20Z"/></svg>Resources</a></nav>
     </details>
+    <aside id="complete-sidebar" class="complete-sidebar" aria-label="Complete Course navigation" hidden>
+    <div class="complete-sidebar-header">
+      <div>
+        <p class="complete-sidebar-kicker">Complete Course</p>
+        <h3>Module navigation</h3>
+      </div>
+      <button type="button" id="complete-nav-close" class="js-control complete-nav-close" hidden aria-label="Close course navigation">×</button>
+    </div>
+    <div class="complete-sidebar-scroll"><section class="complete-nav-stage"><h3>Beginner</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M01">
+  <a class="complete-nav-module-button" href="#m01" data-complete-module-link="M01">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M01</span><span class="complete-nav-title">How LLM applications behave</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 11h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m01-t01" data-complete-lesson-link="M01-T01"><span class="complete-nav-lesson-code">M01-T01</span><span class="complete-nav-lesson-title">Tokens, messages and context windows</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m01-t02" data-complete-lesson-link="M01-T02"><span class="complete-nav-lesson-code">M01-T02</span><span class="complete-nav-lesson-title">Inference, sampling and repeatability</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m01-t03" data-complete-lesson-link="M01-T03"><span class="complete-nav-lesson-code">M01-T03</span><span class="complete-nav-lesson-title">Application architecture and a first smoke test</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M02">
+  <a class="complete-nav-module-button" href="#m02" data-complete-module-link="M02">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M02</span><span class="complete-nav-title">Design the evaluation</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 12h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m02-t01" data-complete-lesson-link="M02-T01"><span class="complete-nav-lesson-code">M02-T01</span><span class="complete-nav-lesson-title">Objectives, dimensions and failure taxonomy</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m02-t02" data-complete-lesson-link="M02-T02"><span class="complete-nav-lesson-code">M02-T02</span><span class="complete-nav-lesson-title">Ground truth, references and benchmarks</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m02-t03" data-complete-lesson-link="M02-T03"><span class="complete-nav-lesson-code">M02-T03</span><span class="complete-nav-lesson-title">Offline, online and the evaluation lifecycle</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M03">
+  <a class="complete-nav-module-button" href="#m03" data-complete-module-link="M03">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M03</span><span class="complete-nav-title">Deterministic checks and first human review</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 13h 30m</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m03-t01" data-complete-lesson-link="M03-T01"><span class="complete-nav-lesson-code">M03-T01</span><span class="complete-nav-lesson-title">Exact match, normalization and rules</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m03-t02" data-complete-lesson-link="M03-T02"><span class="complete-nav-lesson-code">M03-T02</span><span class="complete-nav-lesson-title">Structured output and schema validation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m03-t03" data-complete-lesson-link="M03-T03"><span class="complete-nav-lesson-code">M03-T03</span><span class="complete-nav-lesson-title">Rubrics and a first human evaluation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li></ol></section><section class="complete-nav-stage"><h3>Intermediate</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M04">
+  <a class="complete-nav-module-button" href="#m04" data-complete-module-link="M04">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M04</span><span class="complete-nav-title">Evaluation dataset engineering</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 16h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m04-t01" data-complete-lesson-link="M04-T01"><span class="complete-nav-lesson-code">M04-T01</span><span class="complete-nav-lesson-title">Golden schemas, provenance and versioning</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m04-t02" data-complete-lesson-link="M04-T02"><span class="complete-nav-lesson-code">M04-T02</span><span class="complete-nav-lesson-title">Annotation, adjudication and synthetic data</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m04-t03" data-complete-lesson-link="M04-T03"><span class="complete-nav-lesson-code">M04-T03</span><span class="complete-nav-lesson-title">Sampling, holdouts, leakage and maintenance</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M05">
+  <a class="complete-nav-module-button" href="#m05" data-complete-module-link="M05">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M05</span><span class="complete-nav-title">Reference metrics, embeddings and hybrid scoring</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 15h 30m</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m05-t01" data-complete-lesson-link="M05-T01"><span class="complete-nav-lesson-code">M05-T01</span><span class="complete-nav-lesson-title">Token F1, BLEU, ROUGE and reference metrics</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m05-t02" data-complete-lesson-link="M05-T02"><span class="complete-nav-lesson-code">M05-T02</span><span class="complete-nav-lesson-title">Embeddings and semantic similarity</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m05-t03" data-complete-lesson-link="M05-T03"><span class="complete-nav-lesson-code">M05-T03</span><span class="complete-nav-lesson-title">Combining evaluators and handling uncertainty</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M06">
+  <a class="complete-nav-module-button" href="#m06" data-complete-module-link="M06">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M06</span><span class="complete-nav-title">Model judges and comparative evaluation</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 17h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m06-t01" data-complete-lesson-link="M06-T01"><span class="complete-nav-lesson-code">M06-T01</span><span class="complete-nav-lesson-title">Pointwise LLM-as-a-Judge</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m06-t02" data-complete-lesson-link="M06-T02"><span class="complete-nav-lesson-code">M06-T02</span><span class="complete-nav-lesson-title">Human agreement, calibration and bias</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m06-t03" data-complete-lesson-link="M06-T03"><span class="complete-nav-lesson-code">M06-T03</span><span class="complete-nav-lesson-title">Pairwise comparisons and ranking</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M07">
+  <a class="complete-nav-module-button" href="#m07" data-complete-module-link="M07">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M07</span><span class="complete-nav-title">Reproducibility, statistics and experiments</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 18h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m07-t01" data-complete-lesson-link="M07-T01"><span class="complete-nav-lesson-code">M07-T01</span><span class="complete-nav-lesson-title">Variance, repetition and score aggregation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m07-t02" data-complete-lesson-link="M07-T02"><span class="complete-nav-lesson-code">M07-T02</span><span class="complete-nav-lesson-title">Confidence intervals, significance and sample size</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m07-t03" data-complete-lesson-link="M07-T03"><span class="complete-nav-lesson-code">M07-T03</span><span class="complete-nav-lesson-title">Comparing models, prompts and A/B variants</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li></ol></section><section class="complete-nav-stage"><h3>Advanced</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M08">
+  <a class="complete-nav-module-button" href="#m08" data-complete-module-link="M08">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M08</span><span class="complete-nav-title">RAG system evaluation</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 19h 30m</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m08-t01" data-complete-lesson-link="M08-T01"><span class="complete-nav-lesson-code">M08-T01</span><span class="complete-nav-lesson-title">Ingestion, chunking and ranked retrieval</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m08-t02" data-complete-lesson-link="M08-T02"><span class="complete-nav-lesson-code">M08-T02</span><span class="complete-nav-lesson-title">Context sufficiency, answer correctness and citations</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m08-t03" data-complete-lesson-link="M08-T03"><span class="complete-nav-lesson-code">M08-T03</span><span class="complete-nav-lesson-title">Failure attribution, optimization and RAG regression</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M09">
+  <a class="complete-nav-module-button" href="#m09" data-complete-module-link="M09">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M09</span><span class="complete-nav-title">Framework adapters and tool selection</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 15h 30m</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m09-t01" data-complete-lesson-link="M09-T01"><span class="complete-nav-lesson-code">M09-T01</span><span class="complete-nav-lesson-title">Common evaluator contract and framework selection</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m09-t02" data-complete-lesson-link="M09-T02"><span class="complete-nav-lesson-code">M09-T02</span><span class="complete-nav-lesson-title">DeepEval and RAGAS on frozen RAG records</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m09-t03" data-complete-lesson-link="M09-T03"><span class="complete-nav-lesson-code">M09-T03</span><span class="complete-nav-lesson-title">promptfoo and OpenAI Evals</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M10">
+  <a class="complete-nav-module-button" href="#m10" data-complete-module-link="M10">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M10</span><span class="complete-nav-title">Agent and workflow evaluation</span></span>
+    <span class="complete-nav-meta"><span>4 lessons · 24h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m10-t01" data-complete-lesson-link="M10-T01"><span class="complete-nav-lesson-code">M10-T01</span><span class="complete-nav-lesson-title">Execution model, structured calls and tool contracts</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m10-t02" data-complete-lesson-link="M10-T02"><span class="complete-nav-lesson-code">M10-T02</span><span class="complete-nav-lesson-title">Trajectories, planning outcomes and final state</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m10-t03" data-complete-lesson-link="M10-T03"><span class="complete-nav-lesson-code">M10-T03</span><span class="complete-nav-lesson-title">Recovery, reliability and efficiency</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m10-t04" data-complete-lesson-link="M10-T04"><span class="complete-nav-lesson-code">M10-T04</span><span class="complete-nav-lesson-title">MCP evaluation and testing</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M11">
+  <a class="complete-nav-module-button" href="#m11" data-complete-module-link="M11">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M11</span><span class="complete-nav-title">Safety and responsible AI evaluation</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 17h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m11-t01" data-complete-lesson-link="M11-T01"><span class="complete-nav-lesson-code">M11-T01</span><span class="complete-nav-lesson-title">Risk taxonomy, harmful content and refusal</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m11-t02" data-complete-lesson-link="M11-T02"><span class="complete-nav-lesson-code">M11-T02</span><span class="complete-nav-lesson-title">Bias, fairness and privacy controls</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m11-t03" data-complete-lesson-link="M11-T03"><span class="complete-nav-lesson-code">M11-T03</span><span class="complete-nav-lesson-title">Robustness, safety benchmarks and regression</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M12">
+  <a class="complete-nav-module-button" href="#m12" data-complete-module-link="M12">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M12</span><span class="complete-nav-title">Defensive red-team evaluation</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 17h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m12-t01" data-complete-lesson-link="M12-T01"><span class="complete-nav-lesson-code">M12-T01</span><span class="complete-nav-lesson-title">Threat modeling, scope and test design</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m12-t02" data-complete-lesson-link="M12-T02"><span class="complete-nav-lesson-code">M12-T02</span><span class="complete-nav-lesson-title">Defensive checks for RAG, agents and data exposure</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m12-t03" data-complete-lesson-link="M12-T03"><span class="complete-nav-lesson-code">M12-T03</span><span class="complete-nav-lesson-title">Mitigation verification, reporting and defensive tooling</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li></ol></section><section class="complete-nav-stage"><h3>Production</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M13">
+  <a class="complete-nav-module-button" href="#m13" data-complete-module-link="M13">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M13</span><span class="complete-nav-title">Continuous evaluation and releases</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 17h 30m</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m13-t01" data-complete-lesson-link="M13-T01"><span class="complete-nav-lesson-code">M13-T01</span><span class="complete-nav-lesson-title">Evaluation pipelines and versioned run contracts</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m13-t02" data-complete-lesson-link="M13-T02"><span class="complete-nav-lesson-code">M13-T02</span><span class="complete-nav-lesson-title">CI/CD quality gates and regression evidence</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m13-t03" data-complete-lesson-link="M13-T03"><span class="complete-nav-lesson-code">M13-T03</span><span class="complete-nav-lesson-title">Release decisions, rollback and governance</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M14">
+  <a class="complete-nav-module-button" href="#m14" data-complete-module-link="M14">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M14</span><span class="complete-nav-title">Observability, operations and review loops</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 20h 30m</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m14-t01" data-complete-lesson-link="M14-T01"><span class="complete-nav-lesson-code">M14-T01</span><span class="complete-nav-lesson-title">Traces, monitoring and Langfuse</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m14-t02" data-complete-lesson-link="M14-T02"><span class="complete-nav-lesson-code">M14-T02</span><span class="complete-nav-lesson-title">Production sampling, human feedback, drift and alerts</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m14-t03" data-complete-lesson-link="M14-T03"><span class="complete-nav-lesson-code">M14-T03</span><span class="complete-nav-lesson-title">Cost, tail latency and operational reliability</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M15">
+  <a class="complete-nav-module-button" href="#m15" data-complete-module-link="M15">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M15</span><span class="complete-nav-title">End-to-end capstone</span></span>
+    <span class="complete-nav-meta"><span>2 lessons · 13h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m15-t01" data-complete-lesson-link="M15-T01"><span class="complete-nav-lesson-code">M15-T01</span><span class="complete-nav-lesson-title">Design review and reproducible suite</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m15-t02" data-complete-lesson-link="M15-T02"><span class="complete-nav-lesson-code">M15-T02</span><span class="complete-nav-lesson-title">Decision defense, incident response and teaching</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li></ol></section><section class="complete-nav-stage"><h3>Specialized / Expert</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M16">
+  <a class="complete-nav-module-button" href="#m16" data-complete-module-link="M16">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M16</span><span class="complete-nav-title">Evaluation across languages and modalities</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 17h 30m</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m16-t01" data-complete-lesson-link="M16-T01"><span class="complete-nav-lesson-code">M16-T01</span><span class="complete-nav-lesson-title">Multilingual and localized evaluation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m16-t02" data-complete-lesson-link="M16-T02"><span class="complete-nav-lesson-code">M16-T02</span><span class="complete-nav-lesson-title">Multimodal evaluation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m16-t03" data-complete-lesson-link="M16-T03"><span class="complete-nav-lesson-code">M16-T03</span><span class="complete-nav-lesson-title">Long-context evidence and memory</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M17">
+  <a class="complete-nav-module-button" href="#m17" data-complete-module-link="M17">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M17</span><span class="complete-nav-title">Specialized outputs and coordinated systems</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 18h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m17-t01" data-complete-lesson-link="M17-T01"><span class="complete-nav-lesson-code">M17-T01</span><span class="complete-nav-lesson-title">Structured extraction and classification</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m17-t02" data-complete-lesson-link="M17-T02"><span class="complete-nav-lesson-code">M17-T02</span><span class="complete-nav-lesson-title">Code-generation evaluation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m17-t03" data-complete-lesson-link="M17-T03"><span class="complete-nav-lesson-code">M17-T03</span><span class="complete-nav-lesson-title">Multi-agent coordination</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li><li class="complete-nav-module" data-complete-module="M18">
+  <a class="complete-nav-module-button" href="#m18" data-complete-module-link="M18">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">M18</span><span class="complete-nav-title">Evaluator robustness and evaluation research</span></span>
+    <span class="complete-nav-meta"><span>3 lessons · 19h</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons"><li><a href="#m18-t01" data-complete-lesson-link="M18-T01"><span class="complete-nav-lesson-code">M18-T01</span><span class="complete-nav-lesson-title">Advanced judge design and evaluator robustness</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m18-t02" data-complete-lesson-link="M18-T02"><span class="complete-nav-lesson-code">M18-T02</span><span class="complete-nav-lesson-title">Benchmark contamination and model migration</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m18-t03" data-complete-lesson-link="M18-T03"><span class="complete-nav-lesson-code">M18-T03</span><span class="complete-nav-lesson-title">Emerging evaluation methods and research literacy</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
+</li></ol></section></div>
+    <section class="complete-sidebar-secondary" aria-label="Other academy sections">
+      <h3>Other sections</h3>
+      <nav><a href="#quick" data-complete-section-link="quick">Quick Learning</a><a href="#roadmap" data-complete-section-link="roadmap">Learning Roadmap</a><a href="#overview" data-complete-section-link="overview">About the Course</a><a href="#resources" data-complete-section-link="resources">Resources</a></nav>
+    </section>
+  </aside>
     <aside class="navigator-dock" aria-label="Learning Navigator" hidden>
       <button type="button" id="navigator-launch" aria-label="Learning Navigator" aria-haspopup="dialog" aria-controls="navigator-dialog">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -2249,125 +2376,7 @@ unavailable GET /fixture/refund 503 REQUEST_ERROR
 </section>
 <section class="panel" id="detail"><h2>Complete Course</h2>
 <div id="complete-course" class="complete-course">
-  <button type="button" id="complete-nav-open" class="js-control complete-nav-open" hidden aria-controls="complete-sidebar" aria-expanded="false">Course navigation</button>
-  <aside id="complete-sidebar" class="complete-sidebar" aria-label="Complete Course navigation">
-    <div class="complete-sidebar-header">
-      <div>
-        <p class="complete-sidebar-kicker">Complete Course</p>
-        <h3>Course navigation</h3>
-      </div>
-      <button type="button" id="complete-nav-close" class="js-control complete-nav-close" hidden aria-label="Close course navigation">×</button>
-    </div>
-    <div class="complete-sidebar-scroll"><section class="complete-nav-stage"><h3>Beginner</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M01">
-  <a class="complete-nav-module-button" href="#m01" data-complete-module-link="M01">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M01</span><span class="complete-nav-title">How LLM applications behave</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 11h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m01-t01" data-complete-lesson-link="M01-T01"><span class="complete-nav-lesson-code">M01-T01</span><span class="complete-nav-lesson-title">Tokens, messages and context windows</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m01-t02" data-complete-lesson-link="M01-T02"><span class="complete-nav-lesson-code">M01-T02</span><span class="complete-nav-lesson-title">Inference, sampling and repeatability</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m01-t03" data-complete-lesson-link="M01-T03"><span class="complete-nav-lesson-code">M01-T03</span><span class="complete-nav-lesson-title">Application architecture and a first smoke test</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M02">
-  <a class="complete-nav-module-button" href="#m02" data-complete-module-link="M02">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M02</span><span class="complete-nav-title">Design the evaluation</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 12h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m02-t01" data-complete-lesson-link="M02-T01"><span class="complete-nav-lesson-code">M02-T01</span><span class="complete-nav-lesson-title">Objectives, dimensions and failure taxonomy</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m02-t02" data-complete-lesson-link="M02-T02"><span class="complete-nav-lesson-code">M02-T02</span><span class="complete-nav-lesson-title">Ground truth, references and benchmarks</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m02-t03" data-complete-lesson-link="M02-T03"><span class="complete-nav-lesson-code">M02-T03</span><span class="complete-nav-lesson-title">Offline, online and the evaluation lifecycle</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M03">
-  <a class="complete-nav-module-button" href="#m03" data-complete-module-link="M03">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M03</span><span class="complete-nav-title">Deterministic checks and first human review</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 13h 30m</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m03-t01" data-complete-lesson-link="M03-T01"><span class="complete-nav-lesson-code">M03-T01</span><span class="complete-nav-lesson-title">Exact match, normalization and rules</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m03-t02" data-complete-lesson-link="M03-T02"><span class="complete-nav-lesson-code">M03-T02</span><span class="complete-nav-lesson-title">Structured output and schema validation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m03-t03" data-complete-lesson-link="M03-T03"><span class="complete-nav-lesson-code">M03-T03</span><span class="complete-nav-lesson-title">Rubrics and a first human evaluation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li></ol></section><section class="complete-nav-stage"><h3>Intermediate</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M04">
-  <a class="complete-nav-module-button" href="#m04" data-complete-module-link="M04">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M04</span><span class="complete-nav-title">Evaluation dataset engineering</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 16h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m04-t01" data-complete-lesson-link="M04-T01"><span class="complete-nav-lesson-code">M04-T01</span><span class="complete-nav-lesson-title">Golden schemas, provenance and versioning</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m04-t02" data-complete-lesson-link="M04-T02"><span class="complete-nav-lesson-code">M04-T02</span><span class="complete-nav-lesson-title">Annotation, adjudication and synthetic data</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m04-t03" data-complete-lesson-link="M04-T03"><span class="complete-nav-lesson-code">M04-T03</span><span class="complete-nav-lesson-title">Sampling, holdouts, leakage and maintenance</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M05">
-  <a class="complete-nav-module-button" href="#m05" data-complete-module-link="M05">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M05</span><span class="complete-nav-title">Reference metrics, embeddings and hybrid scoring</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 15h 30m</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m05-t01" data-complete-lesson-link="M05-T01"><span class="complete-nav-lesson-code">M05-T01</span><span class="complete-nav-lesson-title">Token F1, BLEU, ROUGE and reference metrics</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m05-t02" data-complete-lesson-link="M05-T02"><span class="complete-nav-lesson-code">M05-T02</span><span class="complete-nav-lesson-title">Embeddings and semantic similarity</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m05-t03" data-complete-lesson-link="M05-T03"><span class="complete-nav-lesson-code">M05-T03</span><span class="complete-nav-lesson-title">Combining evaluators and handling uncertainty</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M06">
-  <a class="complete-nav-module-button" href="#m06" data-complete-module-link="M06">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M06</span><span class="complete-nav-title">Model judges and comparative evaluation</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 17h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m06-t01" data-complete-lesson-link="M06-T01"><span class="complete-nav-lesson-code">M06-T01</span><span class="complete-nav-lesson-title">Pointwise LLM-as-a-Judge</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m06-t02" data-complete-lesson-link="M06-T02"><span class="complete-nav-lesson-code">M06-T02</span><span class="complete-nav-lesson-title">Human agreement, calibration and bias</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m06-t03" data-complete-lesson-link="M06-T03"><span class="complete-nav-lesson-code">M06-T03</span><span class="complete-nav-lesson-title">Pairwise comparisons and ranking</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M07">
-  <a class="complete-nav-module-button" href="#m07" data-complete-module-link="M07">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M07</span><span class="complete-nav-title">Reproducibility, statistics and experiments</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 18h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m07-t01" data-complete-lesson-link="M07-T01"><span class="complete-nav-lesson-code">M07-T01</span><span class="complete-nav-lesson-title">Variance, repetition and score aggregation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m07-t02" data-complete-lesson-link="M07-T02"><span class="complete-nav-lesson-code">M07-T02</span><span class="complete-nav-lesson-title">Confidence intervals, significance and sample size</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m07-t03" data-complete-lesson-link="M07-T03"><span class="complete-nav-lesson-code">M07-T03</span><span class="complete-nav-lesson-title">Comparing models, prompts and A/B variants</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li></ol></section><section class="complete-nav-stage"><h3>Advanced</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M08">
-  <a class="complete-nav-module-button" href="#m08" data-complete-module-link="M08">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M08</span><span class="complete-nav-title">RAG system evaluation</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 19h 30m</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m08-t01" data-complete-lesson-link="M08-T01"><span class="complete-nav-lesson-code">M08-T01</span><span class="complete-nav-lesson-title">Ingestion, chunking and ranked retrieval</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m08-t02" data-complete-lesson-link="M08-T02"><span class="complete-nav-lesson-code">M08-T02</span><span class="complete-nav-lesson-title">Context sufficiency, answer correctness and citations</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m08-t03" data-complete-lesson-link="M08-T03"><span class="complete-nav-lesson-code">M08-T03</span><span class="complete-nav-lesson-title">Failure attribution, optimization and RAG regression</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M09">
-  <a class="complete-nav-module-button" href="#m09" data-complete-module-link="M09">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M09</span><span class="complete-nav-title">Framework adapters and tool selection</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 15h 30m</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m09-t01" data-complete-lesson-link="M09-T01"><span class="complete-nav-lesson-code">M09-T01</span><span class="complete-nav-lesson-title">Common evaluator contract and framework selection</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m09-t02" data-complete-lesson-link="M09-T02"><span class="complete-nav-lesson-code">M09-T02</span><span class="complete-nav-lesson-title">DeepEval and RAGAS on frozen RAG records</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m09-t03" data-complete-lesson-link="M09-T03"><span class="complete-nav-lesson-code">M09-T03</span><span class="complete-nav-lesson-title">promptfoo and OpenAI Evals</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M10">
-  <a class="complete-nav-module-button" href="#m10" data-complete-module-link="M10">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M10</span><span class="complete-nav-title">Agent and workflow evaluation</span></span>
-    <span class="complete-nav-meta"><span>4 lessons · 24h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m10-t01" data-complete-lesson-link="M10-T01"><span class="complete-nav-lesson-code">M10-T01</span><span class="complete-nav-lesson-title">Execution model, structured calls and tool contracts</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m10-t02" data-complete-lesson-link="M10-T02"><span class="complete-nav-lesson-code">M10-T02</span><span class="complete-nav-lesson-title">Trajectories, planning outcomes and final state</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m10-t03" data-complete-lesson-link="M10-T03"><span class="complete-nav-lesson-code">M10-T03</span><span class="complete-nav-lesson-title">Recovery, reliability and efficiency</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m10-t04" data-complete-lesson-link="M10-T04"><span class="complete-nav-lesson-code">M10-T04</span><span class="complete-nav-lesson-title">MCP evaluation and testing</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M11">
-  <a class="complete-nav-module-button" href="#m11" data-complete-module-link="M11">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M11</span><span class="complete-nav-title">Safety and responsible AI evaluation</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 17h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m11-t01" data-complete-lesson-link="M11-T01"><span class="complete-nav-lesson-code">M11-T01</span><span class="complete-nav-lesson-title">Risk taxonomy, harmful content and refusal</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m11-t02" data-complete-lesson-link="M11-T02"><span class="complete-nav-lesson-code">M11-T02</span><span class="complete-nav-lesson-title">Bias, fairness and privacy controls</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m11-t03" data-complete-lesson-link="M11-T03"><span class="complete-nav-lesson-code">M11-T03</span><span class="complete-nav-lesson-title">Robustness, safety benchmarks and regression</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M12">
-  <a class="complete-nav-module-button" href="#m12" data-complete-module-link="M12">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M12</span><span class="complete-nav-title">Defensive red-team evaluation</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 17h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m12-t01" data-complete-lesson-link="M12-T01"><span class="complete-nav-lesson-code">M12-T01</span><span class="complete-nav-lesson-title">Threat modeling, scope and test design</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m12-t02" data-complete-lesson-link="M12-T02"><span class="complete-nav-lesson-code">M12-T02</span><span class="complete-nav-lesson-title">Defensive checks for RAG, agents and data exposure</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m12-t03" data-complete-lesson-link="M12-T03"><span class="complete-nav-lesson-code">M12-T03</span><span class="complete-nav-lesson-title">Mitigation verification, reporting and defensive tooling</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li></ol></section><section class="complete-nav-stage"><h3>Production</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M13">
-  <a class="complete-nav-module-button" href="#m13" data-complete-module-link="M13">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M13</span><span class="complete-nav-title">Continuous evaluation and releases</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 17h 30m</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m13-t01" data-complete-lesson-link="M13-T01"><span class="complete-nav-lesson-code">M13-T01</span><span class="complete-nav-lesson-title">Evaluation pipelines and versioned run contracts</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m13-t02" data-complete-lesson-link="M13-T02"><span class="complete-nav-lesson-code">M13-T02</span><span class="complete-nav-lesson-title">CI/CD quality gates and regression evidence</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m13-t03" data-complete-lesson-link="M13-T03"><span class="complete-nav-lesson-code">M13-T03</span><span class="complete-nav-lesson-title">Release decisions, rollback and governance</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M14">
-  <a class="complete-nav-module-button" href="#m14" data-complete-module-link="M14">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M14</span><span class="complete-nav-title">Observability, operations and review loops</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 20h 30m</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m14-t01" data-complete-lesson-link="M14-T01"><span class="complete-nav-lesson-code">M14-T01</span><span class="complete-nav-lesson-title">Traces, monitoring and Langfuse</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m14-t02" data-complete-lesson-link="M14-T02"><span class="complete-nav-lesson-code">M14-T02</span><span class="complete-nav-lesson-title">Production sampling, human feedback, drift and alerts</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m14-t03" data-complete-lesson-link="M14-T03"><span class="complete-nav-lesson-code">M14-T03</span><span class="complete-nav-lesson-title">Cost, tail latency and operational reliability</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M15">
-  <a class="complete-nav-module-button" href="#m15" data-complete-module-link="M15">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M15</span><span class="complete-nav-title">End-to-end capstone</span></span>
-    <span class="complete-nav-meta"><span>2 lessons · 13h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m15-t01" data-complete-lesson-link="M15-T01"><span class="complete-nav-lesson-code">M15-T01</span><span class="complete-nav-lesson-title">Design review and reproducible suite</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m15-t02" data-complete-lesson-link="M15-T02"><span class="complete-nav-lesson-code">M15-T02</span><span class="complete-nav-lesson-title">Decision defense, incident response and teaching</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li></ol></section><section class="complete-nav-stage"><h3>Specialized / Expert</h3><ol class="complete-nav-stage-list"><li class="complete-nav-module" data-complete-module="M16">
-  <a class="complete-nav-module-button" href="#m16" data-complete-module-link="M16">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M16</span><span class="complete-nav-title">Evaluation across languages and modalities</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 17h 30m</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m16-t01" data-complete-lesson-link="M16-T01"><span class="complete-nav-lesson-code">M16-T01</span><span class="complete-nav-lesson-title">Multilingual and localized evaluation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m16-t02" data-complete-lesson-link="M16-T02"><span class="complete-nav-lesson-code">M16-T02</span><span class="complete-nav-lesson-title">Multimodal evaluation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m16-t03" data-complete-lesson-link="M16-T03"><span class="complete-nav-lesson-code">M16-T03</span><span class="complete-nav-lesson-title">Long-context evidence and memory</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M17">
-  <a class="complete-nav-module-button" href="#m17" data-complete-module-link="M17">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M17</span><span class="complete-nav-title">Specialized outputs and coordinated systems</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 18h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m17-t01" data-complete-lesson-link="M17-T01"><span class="complete-nav-lesson-code">M17-T01</span><span class="complete-nav-lesson-title">Structured extraction and classification</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m17-t02" data-complete-lesson-link="M17-T02"><span class="complete-nav-lesson-code">M17-T02</span><span class="complete-nav-lesson-title">Code-generation evaluation</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m17-t03" data-complete-lesson-link="M17-T03"><span class="complete-nav-lesson-code">M17-T03</span><span class="complete-nav-lesson-title">Multi-agent coordination</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li><li class="complete-nav-module" data-complete-module="M18">
-  <a class="complete-nav-module-button" href="#m18" data-complete-module-link="M18">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">M18</span><span class="complete-nav-title">Evaluator robustness and evaluation research</span></span>
-    <span class="complete-nav-meta"><span>3 lessons · 19h</span><span data-complete-module-progress></span></span>
-  </a>
-  <ol class="complete-nav-lessons"><li><a href="#m18-t01" data-complete-lesson-link="M18-T01"><span class="complete-nav-lesson-code">M18-T01</span><span class="complete-nav-lesson-title">Advanced judge design and evaluator robustness</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m18-t02" data-complete-lesson-link="M18-T02"><span class="complete-nav-lesson-code">M18-T02</span><span class="complete-nav-lesson-title">Benchmark contamination and model migration</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li><li><a href="#m18-t03" data-complete-lesson-link="M18-T03"><span class="complete-nav-lesson-code">M18-T03</span><span class="complete-nav-lesson-title">Emerging evaluation methods and research literacy</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li></ol>
-</li></ol></section></div>
-  </aside>
+  <button type="button" id="complete-nav-open" class="js-control complete-nav-open" hidden aria-controls="complete-sidebar" aria-expanded="false">Module navigation</button>
   <div id="complete-sidebar-backdrop" class="complete-sidebar-backdrop" hidden></div>
   <div class="complete-main">
     <section id="complete-overview" class="complete-overview">
@@ -34701,6 +34710,12 @@ function activate(tab) {
     if (link.hash === tab.hash) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
+  const detailMode = tab.hash === "#detail";
+  const mainSidebar = document.getElementById("academy-sidebar-main");
+  const courseSidebar = document.getElementById("complete-sidebar");
+  if (mainSidebar) mainSidebar.hidden = detailMode;
+  if (courseSidebar) courseSidebar.hidden = !detailMode;
+  if (!detailMode) globalThis.completeCourse?.hideDrawer?.();
   document.dispatchEvent(new CustomEvent("curriculum-tab", {detail: tab.hash}));
 }
 
@@ -36322,6 +36337,9 @@ if (typeof document !== "undefined" && document.getElementById("roadmap-data")) 
 
 "use strict";
 
+const mainSidebar = document.getElementById("academy-sidebar-main");
+const courseSidebar = document.getElementById("complete-sidebar");
+
 const guidedLearning = (() => {
   const data = curriculum;
   const catalog = document.getElementById("quick-catalog");
@@ -36549,7 +36567,7 @@ const guidedLearning = (() => {
 const completeCourse = (() => {
   const data = curriculum;
   const shell = document.getElementById("complete-course");
-  if (!shell) return {resolve: () => null, show: () => null, applyFilters() {}, expandAll() {}};
+  if (!shell) return {resolve: () => null, show: () => null, applyFilters() {}, expandAll() {}, hideDrawer() {}};
   const templates = document.getElementById("complete-course-templates");
   const overview = document.getElementById("complete-overview");
   const moduleView = document.getElementById("complete-module-view");

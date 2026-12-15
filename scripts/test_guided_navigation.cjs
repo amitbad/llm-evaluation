@@ -855,7 +855,7 @@ test("full map includes only path lessons, real dependency arrows, and separate 
   const css = read("docs/assets/academy.css");
   assert.match(css, /\.navigator-dock\s*\{\s*position:fixed; inset-inline-start:/);
   assert.match(css, /\.academy-layout:has\(\.navigator-dock:not\(\[hidden\]\)\) > \.academy-main\s*\{\s*margin-inline-start:/);
-  assert.match(html, /<div class="academy-sidebar-column">[\s\S]*?<\/details>\s*<aside class="navigator-dock"[^>]* hidden>/);
+  assert.match(html, /<div class="academy-sidebar-column">[\s\S]*?<\/details>[\s\S]*?<aside class="navigator-dock"[^>]* hidden>/);
   assert.match(html, /<span class="navigator-label">Learning Navigator<\/span>/);
   assert.match(css, /@media\(max-width:620px\) \{\s*#navigator-dialog \{ width:calc\(100% - \.75rem\); height:94vh; height:94dvh/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
