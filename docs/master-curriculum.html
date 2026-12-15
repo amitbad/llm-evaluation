@@ -480,6 +480,437 @@ body.academy-lesson { font-family:system-ui,sans-serif!important; min-width:0; }
 .academy-page .mode-action { background:#224b9e; color:#fff; }
 .academy-page .mode-action:hover { background:#173576; }
 
+/* ── Modern Complete Course layout & hierarchy ── */
+.academy-page #detail .plan-resume {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding: 0.85rem 0 1.25rem;
+  margin: 0 0 1.25rem;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--stroke) !important;
+  border-radius: 0 !important;
+}
+.academy-page #detail .plan-resume .plan-resume-status {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--secondary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.academy-page #detail .plan-resume [data-plan-pct] {
+  color: var(--text);
+  font-weight: 750;
+  font-size: 1rem;
+}
+.academy-page #detail .plan-resume [data-plan-status] {
+  color: var(--secondary);
+}
+.academy-page #detail .plan-resume .mode-action {
+  background: #2563eb !important;
+  color: #fff !important;
+  font-size: 0.88rem;
+  font-weight: 650;
+  padding: 0.52rem 1.15rem;
+  border-radius: 0.55rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.15s ease;
+}
+.academy-page #detail .plan-resume .mode-action:hover {
+  background: #1d4ed8 !important;
+}
+
+.academy-page #detail .mode-tagline {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.academy-page #detail .complete-strands {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  margin: 0 0 1.1rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.academy-page #detail .complete-strands a {
+  display: block !important;
+  padding: 0.25rem 1.5rem 0.25rem 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-right: 1px solid var(--stroke) !important;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+}
+.academy-page #detail .complete-strands a:last-child {
+  border-right: 0 !important;
+}
+.academy-page #detail .complete-strands a:not(:first-child) {
+  padding-left: 1.5rem !important;
+}
+.academy-page #detail .complete-strands .strand-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+.academy-page #detail .complete-strands strong {
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.academy-page #detail .complete-strands span:not(.strand-dot) {
+  display: block;
+  color: var(--secondary);
+  font-size: 0.82rem;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+@media (max-width: 768px) {
+  .academy-page #detail .complete-strands {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+  .academy-page #detail .complete-strands a {
+    border-right: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+.academy-page #detail .roadmap-link {
+  margin: 0.6rem 0 1.25rem;
+}
+.academy-page #detail .roadmap-link a {
+  color: #3b82f6;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.academy-page #detail .roadmap-link a:hover {
+  text-decoration: underline;
+}
+
+.academy-page #detail .filter-box {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0.5rem 0 1.25rem !important;
+  border-radius: 0 !important;
+}
+.academy-page #detail .filter-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+}
+.academy-page #detail .filter-search-wrap {
+  position: relative;
+  flex: 1 1 20rem;
+  max-width: 48rem;
+}
+.academy-page #detail .filter-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary);
+  pointer-events: none;
+}
+.academy-page #detail input#search {
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.4rem 0.75rem 0.4rem 2.35rem;
+  background: color-mix(in srgb, var(--surface) 60%, transparent) !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 0.45rem;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+.academy-page #detail input#search::placeholder {
+  color: var(--secondary);
+  opacity: 0.8;
+}
+.academy-page #detail .filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin-left: auto;
+}
+.academy-page #detail .filter-actions button {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 0;
+  min-height: 0;
+}
+.academy-page #detail .filter-actions button:hover {
+  color: #3b82f6 !important;
+  text-decoration: underline;
+}
+.academy-page #detail .filter-dot {
+  color: var(--secondary);
+  opacity: 0.6;
+}
+.academy-page #detail #matches {
+  color: var(--secondary);
+  font-size: 0.85rem;
+  margin-left: 0.2rem;
+}
+.academy-page #detail .filter-advanced {
+  margin-top: 0.45rem;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.academy-page #detail .filter-advanced > summary {
+  padding: 0.2rem 0 !important;
+  font-size: 0.85rem;
+  color: #3b82f6 !important;
+  background: transparent !important;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.academy-page #detail .filter-advanced > summary::before {
+  content: "›" !important;
+  border: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #3b82f6;
+  margin-right: 0.25rem;
+}
+.academy-page #detail .filter-advanced[open] > summary::before {
+  content: "⌄" !important;
+  transform: none !important;
+}
+.academy-page #detail .filter-advanced-body {
+  padding: 0.75rem 0 0.25rem;
+}
+.academy-page #detail .filter-advanced-body .selects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.academy-page #detail .stage {
+  margin: 1.5rem 0 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.academy-page #detail .stage > summary {
+  padding: 0.35rem 0 0.65rem !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 0.45rem !important;
+  cursor: pointer;
+  list-style: none;
+}
+.academy-page #detail .stage > summary:hover {
+  background: transparent !important;
+}
+.academy-page #detail .stage > summary::before {
+  content: "›" !important;
+  border: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  margin-right: 0.25rem;
+  transform: none !important;
+  align-self: baseline;
+}
+.academy-page #detail .stage[open] > summary::before {
+  content: "⌄" !important;
+  transform: none !important;
+}
+.academy-page #detail .stage-title {
+  font-size: 1rem !important;
+  font-weight: 750 !important;
+  color: var(--text);
+}
+.academy-page #detail .stage > summary .topic-meta {
+  font-size: 0.82rem;
+  color: var(--secondary);
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+.academy-page #detail .stage-body {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.35rem 0 0.75rem !important;
+}
+
+.academy-page #detail .module {
+  margin-top: 0 !important;
+  border: 1px solid var(--stroke) !important;
+  border-left: 1px solid var(--stroke) !important;
+  border-radius: 0.55rem !important;
+  background: var(--panel) !important;
+  overflow: hidden;
+}
+.academy-page #detail .module > summary {
+  padding: 0.7rem 0.95rem !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+.academy-page #detail .module > summary:hover {
+  background: color-mix(in srgb, var(--surface) 60%, transparent) !important;
+}
+.academy-page #detail .module > summary::before {
+  content: "›" !important;
+  border: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--secondary);
+  margin-right: 0.15rem;
+  transform: none !important;
+}
+.academy-page #detail .module[open] > summary::before {
+  content: "⌄" !important;
+  transform: none !important;
+}
+.academy-page #detail .module > summary .item-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.55rem;
+  flex: 1 1 auto;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 650;
+  margin: 0;
+}
+.academy-page #detail .module > summary .item-id {
+  display: inline-block !important;
+  padding: 0.12rem 0.45rem !important;
+  border-radius: 0.35rem !important;
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #60a5fa !important;
+  font-size: 0.75rem !important;
+  font-weight: 750 !important;
+  font-family: ui-monospace, monospace;
+  margin: 0 !important;
+}
+.academy-page #detail .module > summary .topic-meta {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.academy-page #detail .module > summary .module-progress {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  margin-left: 0.35rem;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.academy-page #detail .module-body {
+  padding: 0.5rem 0.95rem 0.95rem !important;
+  background: var(--surface);
+  border-top: 1px solid var(--stroke);
+}
+
+.academy-page #detail .topic {
+  margin-top: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--stroke) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.academy-page #detail .topic:first-of-type {
+  border-top: 0 !important;
+}
+.academy-page #detail .topic > summary {
+  padding: 0.65rem 0.45rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem;
+  background: transparent !important;
+}
+.academy-page #detail .topic > summary:hover {
+  background: transparent !important;
+}
+.academy-page #detail .topic > summary::before {
+  content: "›" !important;
+  border: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--secondary);
+  margin-right: 0.15rem;
+  transform: none !important;
+}
+.academy-page #detail .topic[open] > summary::before {
+  content: "⌄" !important;
+  transform: none !important;
+}
+.academy-page #detail .topic > summary .item-id {
+  color: var(--secondary) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  font-family: ui-monospace, monospace;
+}
+.academy-page #detail .topic > summary .item-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.academy-page #detail .topic > summary .topic-meta {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  margin-left: auto;
+}
+.academy-page #detail .topic-body {
+  padding: 0.25rem 0 0.85rem 1rem !important;
+  border-left: 2px solid var(--stroke);
+  margin-left: 0.25rem;
+}
+
 .study-breadcrumb ol { display:flex; flex-wrap:wrap; gap:.1rem .45rem; list-style:none; padding:0; margin:0 0 .2rem;
   font-size:.9rem; line-height:1.35; }
 .study-breadcrumb li { margin:0; }
@@ -1755,24 +2186,32 @@ unavailable GET /fixture/refund 503 REQUEST_ERROR
 <noscript><p>Guided lesson links use JavaScript. Use <a href="#detail">Complete Course</a> to read the same topics.</p></noscript>
 </section>
 <section class="panel" id="detail"><h2>Complete Course</h2>
+<div class="plan-resume" data-plan-progress="A" hidden>
+  <p class="plan-resume-status"><strong data-plan-pct>0% complete</strong> <span role="status" data-plan-status></span></p>
+  <a class="mode-action" data-plan-next href="#m01-t01">Start Learning: Tokens, messages and context windows</a>
+</div>
 <p class="mode-tagline">From beginner to advanced evaluation engineering.</p>
 <div class="complete-strands">
-  <a href="#preparation"><strong>Optional preparation</strong><span>7h · readiness exercises</span></a>
-  <a href="#m01"><strong>Core curriculum</strong><span>247h · 45 topics · foundations to production</span></a>
-  <a href="#m16"><strong>Optional electives</strong><span>54h 30m · 9 specialized topics</span></a>
+  <a href="#preparation"><span class="strand-dot"></span><strong>Optional preparation</strong><span>7h · readiness exercises</span></a>
+  <a href="#m01"><span class="strand-dot"></span><strong>Core curriculum</strong><span>247h · 45 topics · foundations to production</span></a>
+  <a href="#m16"><span class="strand-dot"></span><strong>Optional electives</strong><span>54h 30m · 9 specialized topics</span></a>
 </div>
-<div class="plan-resume" data-plan-progress="A" hidden>
-  <p role="status" data-plan-status></p><a class="mode-action" data-plan-next href="#m01-t01">Start core curriculum</a>
-</div>
-<p><a href="#roadmap-full">Open the full dependency roadmap</a></p>
+<p class="roadmap-link"><a href="#roadmap-full">Open the full dependency roadmap ↗</a></p>
 <p id="return-to-plan" hidden><a href="#quick">Return to Quick Learning</a></p>
 <div id="filters" class="js-control filter-box" hidden>
-  <div class="filter-simple">
-    <input id="search" type="search" placeholder="Search topics…" aria-label="Search topics">
-    <button type="button" id="expand">Expand all</button>
-    <button type="button" id="collapse">Collapse all</button>
-    <button type="button" id="clear-filters">Clear</button>
-    <output id="matches" aria-live="polite"></output>
+  <div class="filter-main">
+    <div class="filter-search-wrap">
+      <svg class="filter-search-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search" type="search" placeholder="Search topics..." aria-label="Search topics">
+    </div>
+    <div class="filter-actions">
+      <button type="button" id="expand">Expand all</button>
+      <span class="filter-dot">·</span>
+      <button type="button" id="collapse">Collapse all</button>
+      <span class="filter-dot">·</span>
+      <button type="button" id="clear-filters">Clear</button>
+      <output id="matches" aria-live="polite">(54 topics)</output>
+    </div>
   </div>
   <details class="filter-advanced">
     <summary>Advanced search</summary>
@@ -33887,8 +34326,8 @@ function applyFilters() {
     if (active && !stage.hidden) stage.open = true;
   });
   document.getElementById("matches").textContent = visible
-    ? visible + " of " + topics.length + " topics"
-    : "No matching topics";
+    ? (visible === topics.length ? "(" + topics.length + " topics)" : "(" + visible + " of " + topics.length + " topics)")
+    : "(0 topics)";
 }
 
 function clearFilters() {
@@ -35500,9 +35939,12 @@ const guidedLearning = (() => {
       const progress = LearningProgress.routeProgress(path, data.topics, statuses);
       const label = indicator.querySelector("[data-resume-path]");
       if (label) label.textContent = selectedPath ? path.title : "Beginner starting point";
+      const pct = Math.round(progress.completed * 100 / path.closure.length);
+      const pctLabel = indicator.querySelector("[data-plan-pct]");
+      if (pctLabel) pctLabel.textContent = pct + "% complete";
       indicator.querySelector("[data-plan-status]").textContent =
-        progress.next ? progress.completed + " completed · " + progress.remaining +
-          " remaining · " + LearningProgress.duration(progress.hours) + " left"
+        progress.next ? (pctLabel ? "(" : "") + progress.completed + " completed · " + progress.remaining +
+          " remaining · " + LearningProgress.duration(progress.hours) + " left" + (pctLabel ? ")" : "")
           : "Path complete. All " + progress.completed + " required lessons are complete.";
       const next = indicator.querySelector("[data-plan-next]");
       next.hidden = !progress.next;

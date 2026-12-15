@@ -64,9 +64,12 @@ const guidedLearning = (() => {
       const progress = LearningProgress.routeProgress(path, data.topics, statuses);
       const label = indicator.querySelector("[data-resume-path]");
       if (label) label.textContent = selectedPath ? path.title : "Beginner starting point";
+      const pct = Math.round(progress.completed * 100 / path.closure.length);
+      const pctLabel = indicator.querySelector("[data-plan-pct]");
+      if (pctLabel) pctLabel.textContent = pct + "% complete";
       indicator.querySelector("[data-plan-status]").textContent =
-        progress.next ? progress.completed + " completed · " + progress.remaining +
-          " remaining · " + LearningProgress.duration(progress.hours) + " left"
+        progress.next ? (pctLabel ? "(" : "") + progress.completed + " completed · " + progress.remaining +
+          " remaining · " + LearningProgress.duration(progress.hours) + " left" + (pctLabel ? ")" : "")
           : "Path complete. All " + progress.completed + " required lessons are complete.";
       const next = indicator.querySelector("[data-plan-next]");
       next.hidden = !progress.next;

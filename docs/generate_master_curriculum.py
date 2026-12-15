@@ -858,16 +858,17 @@ def quick_view(data, learning_paths, titles):
 def complete_view(data, detailed):
     core, all_topics = data["paths"]["A"], data["paths"]["G"]
     elective = all_topics["hours"] - core["hours"]
-    return f'''<p class="mode-tagline">From beginner to advanced evaluation engineering.</p>
+    return f'''<div class="plan-resume" data-plan-progress="A" hidden>
+  <p class="plan-resume-status"><strong data-plan-pct>0% complete</strong> <span role="status" data-plan-status></span></p>
+  <a class="mode-action" data-plan-next href="#m01-t01">Start Learning: Tokens, messages and context windows</a>
+</div>
+<p class="mode-tagline">From beginner to advanced evaluation engineering.</p>
 <div class="complete-strands">
-  <a href="#preparation"><strong>Optional preparation</strong><span>{duration(data["preparation"])} · readiness exercises</span></a>
-  <a href="#m01"><strong>Core curriculum</strong><span>{duration(core["hours"])} · {len(core["closure"])} topics · foundations to production</span></a>
-  <a href="#m16"><strong>Optional electives</strong><span>{duration(elective)} · {len(all_topics["closure"]) - len(core["closure"])} specialized topics</span></a>
+  <a href="#preparation"><span class="strand-dot"></span><strong>Optional preparation</strong><span>{duration(data["preparation"])} · readiness exercises</span></a>
+  <a href="#m01"><span class="strand-dot"></span><strong>Core curriculum</strong><span>{duration(core["hours"])} · {len(core["closure"])} topics · foundations to production</span></a>
+  <a href="#m16"><span class="strand-dot"></span><strong>Optional electives</strong><span>{duration(elective)} · {len(all_topics["closure"]) - len(core["closure"])} specialized topics</span></a>
 </div>
-<div class="plan-resume" data-plan-progress="A" hidden>
-  <p role="status" data-plan-status></p><a class="mode-action" data-plan-next href="#m01-t01">Start core curriculum</a>
-</div>
-<p><a href="#roadmap-full">Open the full dependency roadmap</a></p>
+<p class="roadmap-link"><a href="#roadmap-full">Open the full dependency roadmap ↗</a></p>
 <p id="return-to-plan" hidden><a href="#quick">Return to Quick Learning</a></p>
 {detailed}'''
 
@@ -1166,12 +1167,19 @@ def filters(modules):
         select("track", "Core or elective", ("Core", "Elective")),
     )
     return f'''<div id="filters" class="js-control filter-box" hidden>
-  <div class="filter-simple">
-    <input id="search" type="search" placeholder="Search topics…" aria-label="Search topics">
-    <button type="button" id="expand">Expand all</button>
-    <button type="button" id="collapse">Collapse all</button>
-    <button type="button" id="clear-filters">Clear</button>
-    <output id="matches" aria-live="polite"></output>
+  <div class="filter-main">
+    <div class="filter-search-wrap">
+      <svg class="filter-search-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search" type="search" placeholder="Search topics..." aria-label="Search topics">
+    </div>
+    <div class="filter-actions">
+      <button type="button" id="expand">Expand all</button>
+      <span class="filter-dot">·</span>
+      <button type="button" id="collapse">Collapse all</button>
+      <span class="filter-dot">·</span>
+      <button type="button" id="clear-filters">Clear</button>
+      <output id="matches" aria-live="polite">(54 topics)</output>
+    </div>
   </div>
   <details class="filter-advanced">
     <summary>Advanced search</summary>
@@ -1615,8 +1623,8 @@ function applyFilters() {
     if (active && !stage.hidden) stage.open = true;
   });
   document.getElementById("matches").textContent = visible
-    ? visible + " of " + topics.length + " topics"
-    : "No matching topics";
+    ? (visible === topics.length ? "(" + topics.length + " topics)" : "(" + visible + " of " + topics.length + " topics)")
+    : "(0 topics)";
 }
 
 function clearFilters() {
