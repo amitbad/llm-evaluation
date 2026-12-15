@@ -362,6 +362,21 @@ const completeCourse = (() => {
     const start = document.getElementById("complete-module-start");
     start.href = "#" + progress.next.toLowerCase();
     start.textContent = (progress.completed ? "Continue Lesson" : "Start Lesson") + ": " + data.topics[progress.next].title;
+    /* Render topic list */
+    const topicList = document.getElementById("complete-module-topic-list");
+    if (topicList) {
+      const statuses = progressState.current().statuses;
+      topicList.innerHTML = module.topics.map((topicId, i) => {
+        const topic = data.topics[topicId];
+        const done = statuses[topicId] === "Completed";
+        return `<a class="complete-module-topic-row${done ? " is-complete" : ""}" href="#${topicId.toLowerCase()}">` +
+          `<span class="complete-module-topic-num">${i + 1}</span>` +
+          `<span class="complete-module-topic-id">${topicId}</span>` +
+          `<span class="complete-module-topic-title">${topic.title}</span>` +
+          `<span class="complete-module-topic-check" aria-hidden="true">${done ? "✓" : ""}</span>` +
+          `</a>`;
+      }).join("");
+    }
     sync();
     return moduleView;
   }
@@ -421,6 +436,20 @@ const completeCourse = (() => {
     const {statuses} = progressState.current();
     syncSidebar(statuses);
     syncOverview(statuses);
+    /* Refresh topic-list completion ticks if module view is active */
+    if (activeRoute?.kind === "module") {
+      const topicList = document.getElementById("complete-module-topic-list");
+      if (topicList) {
+        topicList.querySelectorAll(".complete-module-topic-row").forEach(row => {
+          const topicId = row.querySelector(".complete-module-topic-id")?.textContent;
+          if (!topicId) return;
+          const done = statuses[topicId] === "Completed";
+          row.classList.toggle("is-complete", done);
+          const check = row.querySelector(".complete-module-topic-check");
+          if (check) check.textContent = done ? "✓" : "";
+        });
+      }
+    }
   }
 
   function show(hash, route = resolve(hash)) {

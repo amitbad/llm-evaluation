@@ -926,6 +926,10 @@ def complete_view(data, stages, filters_markup, template_markup):
           <h4>Why this module matters</h4>
           <p id="complete-module-outcome"></p>
         </section>
+        <section class="complete-module-topics-section">
+          <h4>Topics in this module</h4>
+          <div id="complete-module-topic-list" class="complete-module-topic-list"></div>
+        </section>
         <nav class="complete-module-actions" aria-label="Module actions">
           <a id="complete-module-start" class="mode-action" href="#m01-t01">Start Lesson</a>
           <a id="complete-module-overview-link" href="#detail">Back to Course Overview</a>

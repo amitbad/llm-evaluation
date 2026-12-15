@@ -621,6 +621,17 @@ body.academy-lesson { font-family:system-ui,sans-serif!important; min-width:0; }
 .academy-page #detail .complete-module-card-actions,.academy-page #detail .complete-module-actions,.academy-page #detail .complete-lesson-actions,.academy-page #detail .complete-overview-actions { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
 .academy-page #detail .complete-module-copy { display:grid; gap:.25rem; }
 .academy-page #detail .complete-module-copy h4 { margin:0; font-size:.92rem; }
+/* Topic list inside module view */
+.academy-page #detail .complete-module-topics-section { margin-top:.25rem; }
+.academy-page #detail .complete-module-topics-section h4 { margin:0 0 .5rem; font-size:.92rem; }
+.academy-page #detail .complete-module-topic-list { display:grid; gap:.2rem; }
+.academy-page #detail .complete-module-topic-row { display:grid; grid-template-columns:1.6rem 5.5rem 1fr auto; align-items:center; gap:.45rem; padding:.5rem .65rem; border:1px solid var(--stroke); border-radius:.5rem; background:var(--panel); color:var(--text); text-decoration:none; }
+.academy-page #detail .complete-module-topic-row:hover { border-color:var(--blue); background:var(--blue-wash); }
+.academy-page #detail .complete-module-topic-row.is-complete { background:color-mix(in srgb,var(--cyan) 6%,var(--panel)); }
+.academy-page #detail .complete-module-topic-num { font-size:.8rem; color:var(--secondary); text-align:right; }
+.academy-page #detail .complete-module-topic-id { font:600 .78rem/1 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--secondary); }
+.academy-page #detail .complete-module-topic-title { font-size:.9rem; font-weight:500; }
+.academy-page #detail .complete-module-topic-check { font-weight:800; color:var(--cyan); font-size:.85rem; min-width:1rem; text-align:center; }
 /* Lesson top navigation bar */
 .academy-page #detail .complete-lesson-topline { display:flex; justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap; align-items:center; padding:.6rem .85rem; margin-bottom:.85rem; border:1px solid var(--stroke); border-radius:.6rem; background:var(--panel); }
 .academy-page #detail .complete-lesson-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; }
