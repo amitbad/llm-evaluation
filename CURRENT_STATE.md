@@ -4,7 +4,8 @@ Last updated **2026-12-14**.
 
 ## Academy
 
-- The static Academy has 53 authored topics, 18 modules and seven learning paths.
+- The static Academy has 54 authored topics, 18 modules and seven learning paths.
+- Complete Course now uses a module-based interface with a persistent sidebar, compact module overview cards, dedicated module views and a shared lesson-reading area backed by hidden generated templates.
 - Markdown lesson sources and `MASTER_CURRICULUM.md` remain authoritative; generated HTML must be regenerated rather than edited directly.
 - Deployment is out of scope for this change. The owner performs browser acceptance and production operations.
 
@@ -19,7 +20,7 @@ Last updated **2026-12-14**.
 ## Verification state
 
 - Targeted packet scripts pass: 11/11 required assertions, safe 5/5 quality, lossy 2/5 with critical C03, and 50 → 39 measured tokens with the installed compatible encoding.
-- Curriculum generation, generated-page synchronization, static-site validation and the full repository suite pass. The checked-in suite is 38 Python tests and 87 Node tests.
+- Curriculum generation, generated-page synchronization, static-site validation and the checked-in regression suites pass. The checked-in suite is 38 Python tests and 90 Node tests, including the new Complete Course interface checks.
 - Manual browser checks, first-time learner teaching review and live-model extension remain pending.
 - Course hours are unchanged until learner timing demonstrates that the new material changes estimates.
 

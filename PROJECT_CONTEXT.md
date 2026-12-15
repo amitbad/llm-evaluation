@@ -52,7 +52,7 @@ Batch 3 addresses F-009 through F-012 locally. The [archive runner guide](docs/o
 The homepage puts Quick Learning and Complete Course first. The homepage and curriculum share this primary order.
 
 1. **Quick Learning** contains focused study plans and the Learning Paths comparison with all seven paths, plus the preparation checklist.
-2. **Complete Course** shows the full sequence and labels preparation and electives as optional.
+2. **Complete Course** now uses a dedicated module-based shell with a persistent sidebar, compact course overview, module cards, dedicated module overview pages, and one shared lesson-reading area. Preparation and electives remain labeled as optional.
 3. **Learning Roadmap** shows dependencies and supports SVG, PNG, and standalone HTML downloads.
 4. **About the Course** contains course outcomes, hour estimates, and progress controls.
 5. **Resources** contains the Original Practical Tests Library and links to the concepts reference and Teaching Plan. The homepage Practical materials section links to the same library.
@@ -67,7 +67,7 @@ For manual roadmap acceptance, check M17 and its first-topic readiness before an
 
 Each scope offers standalone SVG and PNG. Image dimensions come from the export’s cards, connector gutters, header, legend and footer, independently of the live camera or display toggles. For desktop acceptance, export M17 and M17-T01, both complete representations, and a PNG. Repeat after zoom, pan, detail-mode changes and fullscreen. Confirm the filenames, scope, arrow labels, Escape and Cancel behavior, restored focus, and unchanged graph view. Browser downloads remain to be confirmed manually.
 
-Both learning modes use the same topic IDs and content. Quick Learning links carry both the path and the topic in the URL fragment, so reload and browser history retain the exact lesson. The guided view temporarily moves the original topic material from Complete Course and restores it when the learner leaves. Required prerequisites appear in the lesson sequence. Complete Course keeps its existing topic links and provides module breadcrumbs.
+Both learning modes use the same topic IDs and content. Quick Learning links carry both the path and the topic in the URL fragment, so reload and browser history retain the exact lesson. The guided view temporarily moves the original topic material from Complete Course and restores it when the learner leaves. Complete Course now keeps the original generated module/topic DOM in a hidden template bank, mounts the selected lesson material into its main reading area, and preserves direct `#mXX` and `#mXX-TYY` links. Required prerequisites appear in the lesson sequence. Module overviews and lesson navigation are rendered separately from the hidden source markup.
 
 Read Aloud uses native browser speech synthesis in both course modes and in the published experiments. The Listen controls sit in a sticky sidebar from 75rem and use a compact disclosure below that width. Closing the narrow disclosure keeps playback running. The reader skips controls, code blocks, output transcripts and solution sections. Lesson navigation stops playback. Hiding the tab pauses until the learner chooses Resume.
 

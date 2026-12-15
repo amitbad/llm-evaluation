@@ -171,9 +171,9 @@ def roadmap_data(stages, learning_paths, source):
             code, fields = module["id"], module["fields"]
             modules[code] = {
                 "id": code, "title": module["title"], "stage": stage_index, "hours": module["hours"][4],
-                "difficulty": fields["Difficulty"],
-                "track": fields["Track"], "description": fields["Description"], "outcome": fields["Competencies"],
-                "topics": [topic["id"] for topic in module["topics"]],
+                "difficulty": fields["Difficulty"], "track": fields["Track"], "subject": fields["Subject"],
+                "description": fields["Description"], "objectives": fields["Objectives"],
+                "outcome": fields["Competencies"], "topics": [topic["id"] for topic in module["topics"]],
             }
             for topic in module["topics"]:
                 key, info = topic["id"], topic["fields"]
@@ -855,22 +855,143 @@ def quick_view(data, learning_paths, titles):
 <noscript><p>Guided lesson links use JavaScript. Use <a href="#detail">Complete Course</a> to read the same topics.</p></noscript>'''
 
 
-def complete_view(data, detailed):
+def complete_sidebar(stages):
+    groups = []
+    for stage_name, modules in stages.items():
+        items = []
+        for module in modules:
+            lessons = "".join(
+                f'''<li><a href="#{topic["id"].lower()}" data-complete-lesson-link="{topic["id"]}"><span class="complete-nav-lesson-code">{topic["id"]}</span><span class="complete-nav-lesson-title">{escape(topic["title"])}</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li>'''
+                for topic in module["topics"]
+            )
+            items.append(f'''<li class="complete-nav-module" data-complete-module="{module["id"]}">
+  <a class="complete-nav-module-button" href="#{module["id"].lower()}" data-complete-module-link="{module["id"]}">
+    <span class="complete-nav-module-main"><span class="complete-nav-code">{module["id"]}</span><span class="complete-nav-title">{escape(module["title"])}</span></span>
+    <span class="complete-nav-meta"><span>{len(module["topics"])} lessons · {duration(module["hours"][4])}</span><span data-complete-module-progress></span></span>
+  </a>
+  <ol class="complete-nav-lessons">{lessons}</ol>
+</li>''')
+        groups.append(f'''<section class="complete-nav-stage"><h3>{stage_name}</h3><ol class="complete-nav-stage-list">{"".join(items)}</ol></section>''')
+    return "".join(groups)
+
+
+def complete_cards(stages):
+    cards = []
+    for stage_name, modules in stages.items():
+        for module in modules:
+            fields = module["fields"]
+            cards.append(f'''<article class="complete-module-card" data-complete-card="{module["id"]}" data-difficulty="{fields["Difficulty"]}" data-subject="{escape(fields["Subject"])}" data-track="{fields["Track"]}" data-stage="{stage_name}">
+  <p class="complete-module-card-kicker">{stage_name} · {fields["Difficulty"]} · {fields["Track"]}</p>
+  <h3><span class="complete-card-code">{module["id"]}</span> {escape(module["title"])}</h3>
+  <p class="complete-module-card-description">{inline(fields["Description"])}</p>
+  <dl class="complete-module-card-stats">
+    <div><dt>Lessons</dt><dd>{len(module["topics"])} topics</dd></div>
+    <div><dt>Learner hours</dt><dd>{duration(module["hours"][4])}</dd></div>
+    <div><dt>Progress</dt><dd data-complete-card-progress>0% complete</dd></div>
+  </dl>
+  <div class="complete-module-card-actions"><a class="mode-action" href="#{module["id"].lower()}">Start Module</a></div>
+</article>''')
+    return "".join(cards)
+
+
+def complete_view(data, stages, filters_markup, template_markup):
+    modules = [module for group in stages.values() for module in group]
     core, all_topics = data["paths"]["A"], data["paths"]["G"]
-    elective = all_topics["hours"] - core["hours"]
-    return f'''<div class="plan-resume" data-plan-progress="A" hidden>
-  <p class="plan-resume-status"><strong data-plan-pct>0% complete</strong> <span role="status" data-plan-status></span></p>
-  <a class="mode-action" data-plan-next href="#m01-t01">Start Learning: Tokens, messages and context windows</a>
+    return f'''<div id="complete-course" class="complete-course">
+  <button type="button" id="complete-nav-open" class="js-control complete-nav-open" hidden aria-controls="complete-sidebar" aria-expanded="false">Course navigation</button>
+  <aside id="complete-sidebar" class="complete-sidebar" aria-label="Complete Course navigation">
+    <div class="complete-sidebar-header">
+      <div>
+        <p class="complete-sidebar-kicker">Complete Course</p>
+        <h3>Course navigation</h3>
+      </div>
+      <button type="button" id="complete-nav-close" class="js-control complete-nav-close" hidden aria-label="Close course navigation">×</button>
+    </div>
+    <div class="complete-sidebar-scroll">{complete_sidebar(stages)}</div>
+  </aside>
+  <div id="complete-sidebar-backdrop" class="complete-sidebar-backdrop" hidden></div>
+  <div class="complete-main">
+    <section id="complete-overview" class="complete-overview">
+      <header class="complete-overview-header">
+        <div>
+          <p class="complete-overview-kicker">Complete Course</p>
+          <h3>LLM Evaluation Engineering</h3>
+          <p class="complete-overview-description">Study the full curriculum from foundations through advanced and production topics without opening one long page of expanded lesson content.</p>
+        </div>
+        <dl class="complete-overview-stats">
+          <div><dt>Modules</dt><dd>{len(modules)}</dd></div>
+          <div><dt>Topics</dt><dd>{len(data["topics"])} </dd></div>
+          <div><dt>Learner hours</dt><dd>{duration(all_topics["hours"])}</dd></div>
+          <div><dt>Remaining topics</dt><dd id="complete-overview-remaining">{len(data["topics"])} </dd></div>
+        </dl>
+        <div class="complete-overview-progress">
+          <p><strong id="complete-overview-percent">0% complete</strong> <span id="complete-overview-status">0 completed · {len(data["topics"])} remaining</span></p>
+          <progress id="complete-overview-progress" max="{len(data["topics"])}" value="0" aria-labelledby="complete-overview-percent"></progress>
+        </div>
+        <div class="complete-overview-actions">
+          <a id="complete-continue" class="mode-action" href="#m01-t01" hidden>Continue Learning</a>
+        </div>
+      </header>
+      <p class="mode-tagline">All 18 modules stay accessible from the sidebar. Start any module from here, then read lessons in the main learning area.</p>
+      {filters_markup}
+      <div id="complete-module-cards" class="complete-module-cards">{complete_cards(stages)}</div>
+    </section>
+    <section id="complete-module-view" class="complete-module-view" hidden>
+      <nav class="study-breadcrumb" aria-label="Module location"><ol><li><a href="#detail">Complete Course</a></li><li id="complete-module-breadcrumb" aria-current="location"></li></ol></nav>
+      <header class="complete-module-header">
+        <p id="complete-module-kicker" class="complete-module-kicker"></p>
+        <h3 id="complete-module-title" tabindex="-1"></h3>
+        <p id="complete-module-description" class="complete-module-description"></p>
+        <dl class="complete-module-stats">
+          <div><dt>Lessons</dt><dd id="complete-module-lessons"></dd></div>
+          <div><dt>Learner hours</dt><dd id="complete-module-hours"></dd></div>
+          <div><dt>Progress</dt><dd id="complete-module-progress"></dd></div>
+        </dl>
+        <section class="complete-module-copy">
+          <h4>Objectives</h4>
+          <p id="complete-module-objectives"></p>
+        </section>
+        <section class="complete-module-copy">
+          <h4>Why this module matters</h4>
+          <p id="complete-module-outcome"></p>
+        </section>
+        <nav class="complete-module-actions" aria-label="Module actions">
+          <a id="complete-module-start" class="mode-action" href="#m01-t01">Start Lesson</a>
+          <a id="complete-module-overview-link" href="#detail">Back to Course Overview</a>
+        </nav>
+      </header>
+    </section>
+    <article id="complete-lesson-view" class="complete-lesson-view" hidden>
+      <nav class="study-breadcrumb" aria-label="Lesson location"><ol><li><a href="#detail">Complete Course</a></li><li><a id="complete-lesson-module-link" href="#m01"></a></li><li id="complete-lesson-breadcrumb" aria-current="location"></li></ol></nav>
+      <header class="complete-lesson-header">
+        <div class="complete-lesson-topline">
+          <p id="complete-lesson-context" class="path-metrics"></p>
+          <nav class="complete-lesson-nav" aria-label="Lesson navigation">
+            <a id="complete-lesson-back" href="#m01">Back to Module Overview</a>
+            <a id="complete-lesson-previous" href="#detail">Previous Lesson</a>
+            <a id="complete-lesson-next" href="#detail">Next Lesson</a>
+          </nav>
+        </div>
+        <h3 id="complete-lesson-title" tabindex="-1"></h3>
+        <p id="complete-lesson-position"></p>
+        <div class="guided-progress">
+          <label id="complete-lesson-progress-label" for="complete-lesson-progress"></label>
+          <progress id="complete-lesson-progress" value="0"></progress>
+        </div>
+      </header>
+      <div class="lesson-layout complete-lesson-layout">
+        <aside class="lesson-reader" data-lesson-reader aria-label="Listen" hidden></aside>
+        <div id="complete-lesson-material"></div>
+      </div>
+      <p id="complete-lesson-status" role="status"></p>
+      <nav class="complete-lesson-actions" aria-label="Lesson actions">
+        <button id="complete-lesson-complete" class="mode-action" type="button">Mark as Completed</button>
+      </nav>
+    </article>
+  </div>
 </div>
-<p class="mode-tagline">From beginner to advanced evaluation engineering.</p>
-<div class="complete-strands">
-  <a href="#preparation"><span class="strand-dot"></span><strong>Optional preparation</strong><span>{duration(data["preparation"])} · readiness exercises</span></a>
-  <a href="#m01"><span class="strand-dot"></span><strong>Core curriculum</strong><span>{duration(core["hours"])} · {len(core["closure"])} topics · foundations to production</span></a>
-  <a href="#m16"><span class="strand-dot"></span><strong>Optional electives</strong><span>{duration(elective)} · {len(all_topics["closure"]) - len(core["closure"])} specialized topics</span></a>
-</div>
-<p class="roadmap-link"><a href="#roadmap-full">Open the full dependency roadmap ↗</a></p>
 <p id="return-to-plan" hidden><a href="#quick">Return to Quick Learning</a></p>
-{detailed}'''
+<div id="complete-course-templates" hidden>{template_markup}</div>'''
 
 
 def branding_ready():
@@ -1058,10 +1179,11 @@ def render(title, sections, stages, data, experiment_catalog):
     topics = [topic for module in modules for topic in module["topics"]]
     titles = {item["id"]: item["title"] for item in (*modules, *topics)}
     revision, entries = experiment_catalog
-    detailed = filters(modules) + html_stages(stages, titles, original_experiments.by_topic(entries), revision)
+    complete_filters = filters(modules)
+    complete_templates = html_stages(stages, titles, original_experiments.by_topic(entries), revision)
     views = {
         "quick": quick_view(data, sections["Learning paths"], titles),
-        "detail": complete_view(data, detailed),
+        "detail": complete_view(data, stages, complete_filters, complete_templates),
         "roadmap": roadmap_view(data),
         "overview": overview_view(sections["Course overview"], data),
         "resources": f'''<p id="coverage"><a href="index.html#library">Published examples and downloads</a> ·
@@ -1608,11 +1730,15 @@ function applyFilters() {
   const terms = search.value.trim().toLocaleLowerCase().split(/\\s+/).filter(Boolean);
   const active = terms.length > 0 || controls.some(control => control.value);
   let visible = 0;
+  const visibleTopics = new Set();
   topics.forEach(topic => {
     const match = terms.every(term => searchText.get(topic).includes(term)) &&
       controls.every((control, index) => !control.value || control.value === topic.dataset[filterNames[index]]);
     topic.hidden = !match;
-    if (match) visible += 1;
+    if (match) {
+      visible += 1;
+      visibleTopics.add(topic.dataset.topic);
+    }
   });
   modules.forEach(module => {
     module.hidden = !module.querySelector(".topic:not([hidden])");
@@ -1622,6 +1748,7 @@ function applyFilters() {
     stage.hidden = !stage.querySelector(".module:not([hidden])");
     if (active && !stage.hidden) stage.open = true;
   });
+  if (globalThis.completeCourse?.applyFilters) globalThis.completeCourse.applyFilters(visibleTopics);
   document.getElementById("matches").textContent = visible
     ? (visible === topics.length ? "(" + topics.length + " topics)" : "(" + visible + " of " + topics.length + " topics)")
     : "(0 topics)";
@@ -1639,22 +1766,32 @@ document.getElementById("clear-filters").addEventListener("click", clearFilters)
 for (const [id, open] of [["expand", true], ["collapse", false]]) {
   document.getElementById(id).addEventListener("click", () => {
     disclosures.filter(details => !details.hidden).forEach(details => { details.open = open; });
+    if (globalThis.completeCourse?.expandAll) globalThis.completeCourse.expandAll(open);
   });
 }
 
 function followHash(focus, hash = location.hash) {
   const roadRoute = /^#roadmap-(?:[a-g]|full)$/.test(hash);
   const studyRoute = guidedLearning.resolve(hash);
-  const target = document.getElementById(roadRoute ? "roadmap" : studyRoute?.overview.slice(1) || hash.slice(1));
+  const completeRoute = globalThis.completeCourse?.resolve ? globalThis.completeCourse.resolve(hash) : null;
+  const target = document.getElementById(roadRoute ? "roadmap" :
+    studyRoute?.overview.slice(1) || (completeRoute ? "detail" : hash.slice(1)));
   if (!target) return false;
   const panel = target.closest(".panel");
   if (!panel) return false;
   activate(tabs[panels.indexOf(panel)]);
   const lesson = guidedLearning.show(hash, studyRoute);
+  const completeView = !studyRoute && completeRoute ? globalThis.completeCourse.show(hash, completeRoute) : null;
   document.dispatchEvent(new CustomEvent("curriculum-route", {detail: hash}));
   if (lesson) {
     if (focus) lesson.querySelector("h3").focus({preventScroll: true});
     lesson.scrollIntoView({block: "start"});
+    return true;
+  }
+  if (completeView) {
+    const heading = completeView.querySelector("h3") || completeView;
+    if (focus && heading.focus) heading.focus({preventScroll: true});
+    completeView.scrollIntoView({block: "start"});
     return true;
   }
   if (target.matches(".topic, .module") && target.hidden) clearFilters();

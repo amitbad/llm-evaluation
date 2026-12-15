@@ -2,6 +2,13 @@
 
 ## 2026-12-14
 
+### Complete Course Module-Based Learning Interface
+
+- Replaced the long expandable Complete Course document view with a module-based shell that keeps Quick Learning unchanged.
+- Added a persistent module sidebar, compact course overview cards, dedicated module overview pages, and a main lesson-reading area with previous/next/module navigation.
+- Preserved the existing lesson content, direct lesson hashes, shared progress storage, and import/export backup format by reusing hidden generated templates as the Complete Course source of truth.
+
+
 ### M01-T01 Tokenizer Interpretation
 
 - Added beginner-facing coverage of tokenization, BPE, tokenizer-specific boundaries, fallback mechanisms, misspellings and context-based model interpretation.

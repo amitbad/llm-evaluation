@@ -3,7 +3,7 @@
 
 ## TestNeural LLM Academy
 
-The [academy dashboard](docs/index.html) is the starting point for **LLM Evaluation Engineering**. **Quick Learning** gives each focused goal its required topics, hours, exercises and checkpoints. It also contains the Learning Paths comparison and preparation checklist. **Complete Course** follows the core sequence and lists optional preparation and electives separately. **Learning Roadmap** shows dependencies, supports pan and zoom, and offers SVG, PNG and standalone HTML downloads. **About the Course** shows the overview, hours and progress. **Resources** links to published examples, the concepts reference, and the Teaching Plan. Published examples and planned teaching material are distinguished in the curriculum.
+The [academy dashboard](docs/index.html) is the starting point for **LLM Evaluation Engineering**. **Quick Learning** gives each focused goal its required topics, hours, exercises and checkpoints. It also contains the Learning Paths comparison and preparation checklist. **Complete Course** now uses a module-based learning interface: a compact course overview, one Start Module action per module, a persistent module sidebar, dedicated module overviews, and a main lesson-reading area that reuses the existing lesson content without expanding all 18 modules on one page. **Learning Roadmap** shows dependencies, supports pan and zoom, and offers SVG, PNG and standalone HTML downloads. **About the Course** shows the overview, hours and progress. **Resources** links to published examples, the concepts reference, and the Teaching Plan. Published examples and planned teaching material are distinguished in the curriculum.
 
 ### Required project tracking
 
@@ -23,7 +23,7 @@ The [academy dashboard](docs/index.html) is the starting point for **LLM Evaluat
 
 ### Saving and moving progress
 
-**Continue Learning** opens the first unfinished required topic in order. About the Course uses the last selected path, or the beginner path by default. Opening a topic leaves its status unchanged. Both learning modes use the same progress.
+**Continue Learning** opens the first unfinished required topic in order for Quick Learning. In Complete Course, the overview keeps a separate Continue Learning action that resumes the last visited course lesson when one is stored locally. About the Course uses the last selected path, or the beginner path by default. Opening a topic leaves its status unchanged. Both learning modes use the same progress.
 
 Under **About the Course → Your learning progress → Manage progress**, export a JSON backup or choose one to import. A preview lists completed topics added or removed, in-progress marks cleared, and the resulting path. Merge keeps existing marks unless the backup marks the same topic complete. Replace keeps only completed topics listed in the backup. Apply the import after reviewing it, or cancel to keep current progress. Reset requires confirmation.
 

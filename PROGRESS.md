@@ -2,6 +2,15 @@
 
 Last updated **2026-12-14**. The Academy has **54/54 authored topics**, 18 modules and seven learning paths. The final audit and three local remediation batches are complete. On the housekeeping recheck, the public curriculum matched the local candidate byte for byte (SHA-256 beginning `49956fcaf9e39bc2`) and served the full M18-T01 lesson with four Python blocks. The public lesson address and `/full-results.html` also matched. The workbook later returned HTTPS 200 after the owner copied it under the NGINX document root. The public download matches the tracked workbook byte for byte.
 
+## Complete Course module-based interface · 2026-12-14
+
+- Replaced the old long expandable Complete Course page with a dedicated module-based shell while keeping Quick Learning unchanged.
+- Added a compact course overview with 18 module cards, per-module Start Module actions, overall completion stats, and a local Continue Learning action that resumes the last visited Complete Course lesson.
+- Added a persistent module sidebar with module-level progress, compact lesson lists, active/completed states, and dedicated module overview and lesson-reading views.
+- Preserved shared lesson content and progress by reusing the original generated module/topic DOM as a hidden template bank. Direct `#mXX` and `#mXX-TYY` hashes still route correctly.
+- Verified with curriculum regeneration plus targeted Node checks: `scripts/test_complete_course_interface.cjs` and `scripts/test_guided_navigation.cjs` both passed.
+- Final validation also passed: `python3 docs/generate_master_curriculum.py --check`, `python3 scripts/validate_static_site.py`, `python3 -B -m unittest discover -s scripts -p 'test*.py' -v` (38 tests), and `node --test scripts/test_*.cjs` (90 tests).
+
 ## M01-T01 tokenization and typo interpretation · 2026-12-14
 
 - Added a source-authoritative section distinguishing tokenization, BPE, spelling, model interpretation and context-based interpretation.
