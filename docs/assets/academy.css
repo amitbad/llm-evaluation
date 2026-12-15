@@ -599,40 +599,9 @@ body.academy-lesson { font-family:system-ui,sans-serif!important; min-width:0; }
   margin-left: 0.25rem;
 }
 
+/* Complete Course — content area (no sidebar) */
 .academy-page #detail .complete-course { display:block; }
-.academy-page #detail .complete-nav-open { display:none; }
-.academy-page .complete-sidebar { border:1px solid var(--stroke); border-radius:.85rem; background:var(--surface); }
-.academy-page .complete-sidebar-header { display:flex; align-items:start; justify-content:space-between; gap:.75rem; padding:.85rem .9rem; border-bottom:1px solid var(--stroke); }
-.academy-page .complete-sidebar-kicker,.academy-page #detail .complete-overview-kicker,.academy-page #detail .complete-module-kicker { margin:0 0 .2rem; color:var(--blue); font-size:.82rem; font-weight:760; text-transform:uppercase; letter-spacing:.04em; }
-.academy-page .complete-sidebar-scroll { max-height:calc(100vh - 17rem); overflow:auto; padding:.75rem; }
-/* Other sections bar — top of sidebar, below header */
-.academy-page .complete-sidebar-secondary { padding:.45rem .75rem; border-bottom:1px solid var(--stroke); }
-.academy-page .complete-sidebar-secondary nav { display:flex; flex-wrap:wrap; gap:.25rem; }
-.academy-page .complete-sidebar-secondary .complete-section-link { display:inline-block; padding:.28rem .6rem; border:1px solid var(--stroke); border-radius:999px; color:var(--secondary); text-decoration:none; font-size:.8rem; font-weight:600; white-space:nowrap; }
-.academy-page .complete-sidebar-secondary .complete-section-link:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-wash); }
-/* Module navigation rows */
-.academy-page #detail .complete-nav-stage + .complete-nav-stage { margin-top:1rem; }
-.academy-page #detail .complete-nav-stage h3 { margin:0 0 .4rem; font-size:.78rem; color:var(--secondary); text-transform:uppercase; letter-spacing:.06em; padding:0 .4rem; }
-.academy-page #detail .complete-nav-stage-list,.academy-page #detail .complete-module-card-stats,.academy-page #detail .complete-module-stats { padding:0; margin:0; }
-.academy-page #detail .complete-nav-module { margin-top:.2rem; }
-/* Module row: looks like text, not a hyperlink */
-.academy-page #detail .complete-nav-module-row { display:block; padding:.5rem .6rem; border-radius:.5rem; color:var(--text); text-decoration:none; }
-.academy-page #detail .complete-nav-module-row:hover { background:var(--panel); }
-.academy-page #detail .complete-nav-module.is-active > .complete-nav-module-row { background:var(--blue-wash); }
-.academy-page #detail .complete-nav-module-main { display:flex; gap:.4rem; align-items:baseline; }
-.academy-page #detail .complete-nav-code,.academy-page #detail .complete-card-code { display:inline; padding:0; background:none; color:var(--secondary); font:600 .78rem/1 ui-monospace,SFMono-Regular,Consolas,monospace; }
-.academy-page #detail .complete-nav-title { font-size:.86rem; font-weight:650; color:var(--text); }
-.academy-page #detail .complete-nav-meta { display:flex; justify-content:space-between; gap:.55rem; font-size:.74rem; color:var(--secondary); padding-top:.15rem; }
-/* Lesson rows — no indentation, no blue link style */
-.academy-page #detail .complete-nav-lessons { padding:.1rem 0 .3rem 0; display:none; }
-.academy-page #detail .complete-nav-module.is-active .complete-nav-lessons { display:block; }
-.academy-page #detail .complete-nav-lesson { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.35rem; padding:.3rem .6rem; border-radius:.4rem; color:var(--secondary); text-decoration:none; }
-.academy-page #detail .complete-nav-lesson:hover { background:var(--panel); color:var(--text); }
-.academy-page #detail .complete-nav-lesson[aria-current=page],.academy-page #detail .complete-nav-lesson.is-active { background:var(--blue-wash); color:var(--blue); }
-.academy-page #detail .complete-nav-lesson-code { font:600 .73rem/1 ui-monospace,SFMono-Regular,Consolas,monospace; color:inherit; }
-.academy-page #detail .complete-nav-lesson-title { font-size:.82rem; color:inherit; }
-.academy-page #detail .complete-nav-lesson-check { opacity:0; color:var(--cyan); font-weight:800; font-size:.8rem; }
-.academy-page #detail .complete-nav-lesson.is-complete .complete-nav-lesson-check { opacity:1; }
+.academy-page #detail .complete-overview-kicker,.academy-page #detail .complete-module-kicker { margin:0 0 .2rem; color:var(--blue); font-size:.82rem; font-weight:760; text-transform:uppercase; letter-spacing:.04em; }
 .academy-page #detail .complete-main { min-width:0; }
 .academy-page #detail .complete-overview,.academy-page #detail .complete-module-view,.academy-page #detail .complete-lesson-view { border:1px solid var(--stroke); border-radius:.9rem; background:var(--surface); padding:1rem 1.05rem; }
 .academy-page #detail .complete-overview-header,.academy-page #detail .complete-module-header { display:grid; gap:1rem; }
@@ -646,24 +615,18 @@ body.academy-lesson { font-family:system-ui,sans-serif!important; min-width:0; }
 .academy-page #detail .complete-module-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:.85rem; margin-top:.9rem; }
 .academy-page #detail .complete-module-card { display:grid; gap:.75rem; min-width:0; padding:1rem; border:1px solid var(--stroke); border-radius:.8rem; background:var(--panel); }
 .academy-page #detail .complete-module-card h3,.academy-page #detail .complete-module-header h3,.academy-page #detail .complete-lesson-header h3 { margin:0; }
+.academy-page #detail .complete-card-code { color:var(--secondary); font:600 .78rem/1 ui-monospace,SFMono-Regular,Consolas,monospace; }
 .academy-page #detail .complete-module-card-kicker { margin:0; color:var(--secondary); font-size:.8rem; }
 .academy-page #detail .complete-module-card-description,.academy-page #detail .complete-module-copy p { margin:0; color:var(--secondary); }
 .academy-page #detail .complete-module-card-actions,.academy-page #detail .complete-module-actions,.academy-page #detail .complete-lesson-actions,.academy-page #detail .complete-overview-actions { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
 .academy-page #detail .complete-module-copy { display:grid; gap:.25rem; }
 .academy-page #detail .complete-module-copy h4 { margin:0; font-size:.92rem; }
-.academy-page #detail .complete-lesson-topline { display:flex; justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap; align-items:center; }
-.academy-page #detail .complete-lesson-nav { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
+/* Lesson top navigation bar */
+.academy-page #detail .complete-lesson-topline { display:flex; justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap; align-items:center; padding:.6rem .85rem; margin-bottom:.85rem; border:1px solid var(--stroke); border-radius:.6rem; background:var(--panel); }
+.academy-page #detail .complete-lesson-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; }
+.academy-page #detail .complete-lesson-nav a { font-size:.88rem; }
 .academy-page #detail .complete-lesson-layout { align-items:start; }
 .academy-page #detail #complete-lesson-material { min-width:0; }
-.academy-page #detail .complete-sidebar-backdrop { position:fixed; inset:0; background:rgba(10,18,35,.58); z-index:10; }
-.academy-page .complete-nav-close { display:none; }
-@media (max-width:960px) {
-  .academy-page #detail .complete-nav-open { display:inline-flex; margin-bottom:.75rem; }
-  .academy-page .complete-sidebar { position:fixed; inset:0 auto 0 0; width:min(22rem,calc(100vw - 2rem)); max-height:none; height:100vh; transform:translateX(-105%); transition:transform .18s ease; z-index:11; top:0; border-radius:0 .85rem .85rem 0; }
-  .academy-page .complete-sidebar.is-open { transform:translateX(0); }
-  .academy-page .complete-nav-close { display:inline-flex; }
-  .academy-page .complete-sidebar-scroll { max-height:calc(100vh - 8.5rem); }
-}
 @media (max-width:640px) {
   .academy-page #detail .complete-overview,.academy-page #detail .complete-module-view,.academy-page #detail .complete-lesson-view { padding:.85rem; }
   .academy-page #detail .complete-module-cards { grid-template-columns:1fr; }

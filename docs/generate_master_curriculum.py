@@ -855,44 +855,7 @@ def quick_view(data, learning_paths, titles):
 <noscript><p>Guided lesson links use JavaScript. Use <a href="#detail">Complete Course</a> to read the same topics.</p></noscript>'''
 
 
-def complete_sidebar(stages):
-    groups = []
-    for stage_name, modules in stages.items():
-        items = []
-        for module in modules:
-            lessons = "".join(
-                f'''<a class="complete-nav-lesson" href="#{topic["id"].lower()}" data-complete-lesson-link="{topic["id"]}"><span class="complete-nav-lesson-code">{topic["id"]}</span><span class="complete-nav-lesson-title">{escape(topic["title"])}</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a>'''
-                for topic in module["topics"]
-            )
-            items.append(f'''<div class="complete-nav-module" data-complete-module="{module["id"]}">
-  <a class="complete-nav-module-row" href="#{module["id"].lower()}" data-complete-module-link="{module["id"]}">
-    <span class="complete-nav-module-main"><span class="complete-nav-code">{module["id"]}</span><span class="complete-nav-title">{escape(module["title"])}</span></span>
-    <span class="complete-nav-meta"><span>{len(module["topics"])} lessons · {duration(module["hours"][4])}</span><span data-complete-module-progress></span></span>
-  </a>
-  <div class="complete-nav-lessons">{lessons}</div>
-</div>''')
-        groups.append(f'''<section class="complete-nav-stage"><h3>{stage_name}</h3><div class="complete-nav-stage-list">{"".join(items)}</div></section>''')
-    return "".join(groups)
 
-
-def complete_sidebar_shell(stages):
-    sections = "".join(
-        f'<a class="complete-section-link" href="#{key}" data-complete-section-link="{key}">{label}</a>'
-        for key, label, _, _ in ACADEMY_NAVIGATION if key != "detail"
-    )
-    return f'''<aside id="complete-sidebar" class="complete-sidebar" aria-label="Complete Course navigation" hidden>
-    <div class="complete-sidebar-header">
-      <div>
-        <p class="complete-sidebar-kicker">Complete Course</p>
-        <h3>Module navigation</h3>
-      </div>
-      <button type="button" id="complete-nav-close" class="js-control complete-nav-close" hidden aria-label="Close course navigation">×</button>
-    </div>
-    <section class="complete-sidebar-secondary" aria-label="Other academy sections">
-      <nav>{sections}</nav>
-    </section>
-    <div class="complete-sidebar-scroll">{complete_sidebar(stages)}</div>
-  </aside>'''
 
 
 def complete_cards(stages):
@@ -918,8 +881,6 @@ def complete_view(data, stages, filters_markup, template_markup):
     modules = [module for group in stages.values() for module in group]
     core, all_topics = data["paths"]["A"], data["paths"]["G"]
     return f'''<div id="complete-course" class="complete-course">
-  <button type="button" id="complete-nav-open" class="js-control complete-nav-open" hidden aria-controls="complete-sidebar" aria-expanded="false">Module navigation</button>
-  <div id="complete-sidebar-backdrop" class="complete-sidebar-backdrop" hidden></div>
   <div class="complete-main">
     <section id="complete-overview" class="complete-overview">
       <header class="complete-overview-header">
@@ -1245,7 +1206,6 @@ def render(title, sections, stages, data, experiment_catalog):
       {ACADEMY_MENU}
       <nav id="tabs" aria-label="Curriculum views">{academy_navigation()}</nav>
     </details>
-    {complete_sidebar_shell(stages)}
     <aside class="navigator-dock" aria-label="Learning Navigator" hidden>
       <button type="button" id="navigator-launch" aria-label="Learning Navigator" aria-haspopup="dialog" aria-controls="navigator-dialog">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -1699,12 +1659,7 @@ function activate(tab) {
     if (link.hash === tab.hash) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
-  const detailMode = tab.hash === "#detail";
-  const mainSidebar = document.getElementById("academy-sidebar-main");
-  const courseSidebar = document.getElementById("complete-sidebar");
-  if (mainSidebar) mainSidebar.hidden = detailMode;
-  if (courseSidebar) courseSidebar.hidden = !detailMode;
-  if (!detailMode) globalThis.completeCourse?.hideDrawer?.();
+  if (tab.hash !== "#detail") globalThis.completeCourse?.hideDrawer?.();
   document.dispatchEvent(new CustomEvent("curriculum-tab", {detail: tab.hash}));
 }
 

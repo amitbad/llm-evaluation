@@ -14,16 +14,17 @@ test("complete course overview renders one compact card per module with start ac
   assert.deepEqual(cards.slice(0, 3).map(match => match[1]), ["m01", "m02", "m03"]);
 });
 
-test("complete course sidebar lists all modules and lessons", () => {
+test("complete course uses single Academy sidebar (no separate module sidebar)", () => {
+  /* Module sidebar removed — the main Academy sidebar is always visible */
   assert.match(html, /id="academy-sidebar-main"/);
-  assert.match(html, /id="complete-sidebar"/);
-  assert.match(html, /mainSidebar\.hidden = detailMode/);
-  assert.match(html, /courseSidebar\.hidden = !detailMode/);
-  assert.equal((html.match(/data-complete-module="M\d{2}"/g) || []).length, 18);
-  assert.equal((html.match(/data-complete-lesson-link="M\d{2}-T\d{2}"/g) || []).length, 54);
-  assert.match(html, /data-complete-module-link="M01"/);
-  assert.match(html, /data-complete-lesson-link="M01-T01"/);
-  assert.match(html, /data-complete-lesson-link="M18-T03"/);
+  assert.doesNotMatch(html, /id="complete-sidebar"/);
+  /* Tab switcher no longer hides the main sidebar when entering Complete Course */
+  assert.doesNotMatch(html, /mainSidebar\.hidden = detailMode/);
+  assert.doesNotMatch(html, /courseSidebar\.hidden/);
+  /* 18 module cards and 54 lesson templates still exist in the content area */
+  assert.equal((html.match(/data-complete-card="M\d{2}"/g) || []).length, 18);
+  assert.equal((html.match(/class="module" id="m\d{2}"/g) || []).length, 18);
+  assert.equal((html.match(/class="topic" id="m\d{2}-t\d{2}"/g) || []).length, 54);
 });
 
 test("complete course provides dedicated module and lesson views plus hidden templates", () => {

@@ -236,12 +236,6 @@ const completeCourse = (() => {
   const moduleView = document.getElementById("complete-module-view");
   const lessonView = document.getElementById("complete-lesson-view");
   const lessonHolder = document.getElementById("complete-lesson-material");
-  const sidebar = document.getElementById("complete-sidebar");
-  const backdrop = document.getElementById("complete-sidebar-backdrop");
-  const openButton = document.getElementById("complete-nav-open");
-  const closeButton = document.getElementById("complete-nav-close");
-  const moduleButtons = Array.from(document.querySelectorAll("[data-complete-module-link]"));
-  const lessonLinks = Array.from(document.querySelectorAll("[data-complete-lesson-link]"));
   const moduleCards = Array.from(document.querySelectorAll("[data-complete-card]"));
   const moduleOrder = Object.keys(data.modules);
   const topicOrder = Object.keys(data.topics);
@@ -250,21 +244,8 @@ const completeCourse = (() => {
   let mounted = null;
   let activeRoute = null;
   let filtersState = null;
-  let navigationMode = "single";
 
-  function hideDrawer() {
-    sidebar.classList.remove("is-open");
-    backdrop.hidden = true;
-    openButton?.setAttribute("aria-expanded", "false");
-  }
-  function showDrawer() {
-    sidebar.classList.add("is-open");
-    backdrop.hidden = false;
-    openButton?.setAttribute("aria-expanded", "true");
-  }
-  openButton?.addEventListener("click", showDrawer);
-  closeButton?.addEventListener("click", hideDrawer);
-  backdrop?.addEventListener("click", hideDrawer);
+  function hideDrawer() { /* no-op: sidebar removed */ }
 
   function resolve(hash) {
     if (hash === "#detail" || hash === "") return {kind: "overview"};
@@ -327,28 +308,7 @@ const completeCourse = (() => {
   }
 
   function syncSidebar(statuses) {
-    const activeModule = activeRoute?.moduleId || rememberedModule();
-    for (const button of moduleButtons) {
-      const moduleId = button.dataset.completeModuleLink;
-      const progress = progressForModule(moduleId, statuses);
-      const module = button.closest(".complete-nav-module");
-      module.classList.toggle("is-active", moduleId === activeModule);
-      const meta = button.querySelector("[data-complete-module-progress]");
-      if (meta) meta.textContent = progress.percent + "% complete";
-      const lessons = module.querySelector(".complete-nav-lessons");
-      if (lessons) {
-        if (navigationMode === "all") lessons.style.display = "block";
-        else if (navigationMode === "none") lessons.style.display = "none";
-        else lessons.style.display = "";  /* fall back to CSS is-active rule */
-      }
-    }
-    for (const link of lessonLinks) {
-      const topicId = link.dataset.completeLessonLink;
-      const complete = statuses[topicId] === "Completed";
-      link.classList.toggle("is-complete", complete);
-      if (topicId === activeRoute?.topicId) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    }
+    /* Sidebar removed — only module cards need progress updates */
     for (const card of moduleCards) {
       const moduleId = card.dataset.completeCard;
       card.hidden = Boolean(filtersState && filtersState.visibleModules && !filtersState.visibleModules.has(moduleId));
@@ -387,7 +347,6 @@ const completeCourse = (() => {
     clearViews();
     moduleView.hidden = false;
     activeRoute = route;
-    navigationMode = "single";
     remember(route);
     const module = data.modules[route.moduleId];
     const progress = progressForModule(route.moduleId, progressState.current().statuses);
@@ -411,7 +370,6 @@ const completeCourse = (() => {
     clearViews();
     lessonView.hidden = false;
     activeRoute = route;
-    navigationMode = "single";
     remember(route);
     mountLesson(route.topicId);
     const statuses = progressState.current().statuses;
@@ -456,7 +414,6 @@ const completeCourse = (() => {
     mark.setAttribute("aria-disabled", String(complete));
     mark.textContent = complete ? "Completed" : "Mark as Completed";
     sync();
-    hideDrawer();
     return lessonView;
   }
 
@@ -476,18 +433,10 @@ const completeCourse = (() => {
   function applyFilters(visibleTopics) {
     const visibleModules = new Set(moduleOrder.filter(id => data.modules[id].topics.some(topicId => visibleTopics.has(topicId))));
     filtersState = {visibleModules, visibleTopics};
-    for (const button of moduleButtons) {
-      const moduleId = button.dataset.completeModuleLink;
-      button.closest(".complete-nav-module").hidden = !visibleModules.has(moduleId);
-    }
-    for (const link of lessonLinks) link.hidden = !visibleTopics.has(link.dataset.completeLessonLink);
     sync();
   }
 
-  function expandAll(open) {
-    navigationMode = open ? "all" : "single";
-    sync();
-  }
+  function expandAll() { /* no-op: sidebar removed */ }
 
   document.getElementById("complete-lesson-complete").addEventListener("click", () => {
     if (!activeRoute || activeRoute.kind !== "lesson") return;
@@ -502,7 +451,6 @@ const completeCourse = (() => {
     if (activeRoute?.kind === "lesson") mountLesson(activeRoute.topicId);
   });
   document.addEventListener("curriculum-progress", sync);
-  for (const control of [openButton, closeButton]) if (control) control.hidden = false;
   sync();
   return {resolve, show, applyFilters, expandAll, hideDrawer};
 })();
