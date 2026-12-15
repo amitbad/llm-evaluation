@@ -336,7 +336,11 @@ const completeCourse = (() => {
       const meta = button.querySelector("[data-complete-module-progress]");
       if (meta) meta.textContent = progress.percent + "% complete";
       const lessons = module.querySelector(".complete-nav-lessons");
-      lessons.hidden = navigationMode === "all" ? false : navigationMode === "none" ? true : moduleId !== activeModule;
+      if (lessons) {
+        if (navigationMode === "all") lessons.style.display = "block";
+        else if (navigationMode === "none") lessons.style.display = "none";
+        else lessons.style.display = "";  /* fall back to CSS is-active rule */
+      }
     }
     for (const link of lessonLinks) {
       const topicId = link.dataset.completeLessonLink;
@@ -476,7 +480,7 @@ const completeCourse = (() => {
       const moduleId = button.dataset.completeModuleLink;
       button.closest(".complete-nav-module").hidden = !visibleModules.has(moduleId);
     }
-    for (const link of lessonLinks) link.parentElement.hidden = !visibleTopics.has(link.dataset.completeLessonLink);
+    for (const link of lessonLinks) link.hidden = !visibleTopics.has(link.dataset.completeLessonLink);
     sync();
   }
 

@@ -861,23 +861,23 @@ def complete_sidebar(stages):
         items = []
         for module in modules:
             lessons = "".join(
-                f'''<li><a href="#{topic["id"].lower()}" data-complete-lesson-link="{topic["id"]}"><span class="complete-nav-lesson-code">{topic["id"]}</span><span class="complete-nav-lesson-title">{escape(topic["title"])}</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a></li>'''
+                f'''<a class="complete-nav-lesson" href="#{topic["id"].lower()}" data-complete-lesson-link="{topic["id"]}"><span class="complete-nav-lesson-code">{topic["id"]}</span><span class="complete-nav-lesson-title">{escape(topic["title"])}</span><span class="complete-nav-lesson-check" aria-hidden="true">✓</span></a>'''
                 for topic in module["topics"]
             )
-            items.append(f'''<li class="complete-nav-module" data-complete-module="{module["id"]}">
-  <a class="complete-nav-module-button" href="#{module["id"].lower()}" data-complete-module-link="{module["id"]}">
+            items.append(f'''<div class="complete-nav-module" data-complete-module="{module["id"]}">
+  <a class="complete-nav-module-row" href="#{module["id"].lower()}" data-complete-module-link="{module["id"]}">
     <span class="complete-nav-module-main"><span class="complete-nav-code">{module["id"]}</span><span class="complete-nav-title">{escape(module["title"])}</span></span>
     <span class="complete-nav-meta"><span>{len(module["topics"])} lessons · {duration(module["hours"][4])}</span><span data-complete-module-progress></span></span>
   </a>
-  <ol class="complete-nav-lessons">{lessons}</ol>
-</li>''')
-        groups.append(f'''<section class="complete-nav-stage"><h3>{stage_name}</h3><ol class="complete-nav-stage-list">{"".join(items)}</ol></section>''')
+  <div class="complete-nav-lessons">{lessons}</div>
+</div>''')
+        groups.append(f'''<section class="complete-nav-stage"><h3>{stage_name}</h3><div class="complete-nav-stage-list">{"".join(items)}</div></section>''')
     return "".join(groups)
 
 
 def complete_sidebar_shell(stages):
     sections = "".join(
-        f'<a href="#{key}" data-complete-section-link="{key}">{label}</a>'
+        f'<a class="complete-section-link" href="#{key}" data-complete-section-link="{key}">{label}</a>'
         for key, label, _, _ in ACADEMY_NAVIGATION if key != "detail"
     )
     return f'''<aside id="complete-sidebar" class="complete-sidebar" aria-label="Complete Course navigation" hidden>
@@ -888,11 +888,10 @@ def complete_sidebar_shell(stages):
       </div>
       <button type="button" id="complete-nav-close" class="js-control complete-nav-close" hidden aria-label="Close course navigation">×</button>
     </div>
-    <div class="complete-sidebar-scroll">{complete_sidebar(stages)}</div>
     <section class="complete-sidebar-secondary" aria-label="Other academy sections">
-      <h3>Other sections</h3>
       <nav>{sections}</nav>
     </section>
+    <div class="complete-sidebar-scroll">{complete_sidebar(stages)}</div>
   </aside>'''
 
 
